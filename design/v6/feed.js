@@ -75,16 +75,9 @@ window.NestFeed = (function () {
       place(c);
     };
     const live = () => cur && vid && cur.classList.contains("v-play") ? vid : null;
-    const flash = (pic, paused) => {
-      const old = $(".vflash", pic); if (old) old.remove();
-      if (still()) return;
-      pic.insertAdjacentHTML("beforeend", `<span class="vflash" aria-hidden="true">${ic(paused ? "pause" : "play")}</span>`);
-      const f = $(".vflash", pic); f.addEventListener("animationend", () => f.remove(), { once: true });
-    };
     const toggle = () => {
       const v = live(); if (!v) return;
       if (v.paused || v.ended) v.play().catch(() => {}); else v.pause();
-      flash($(".pc__pic", cur), v.paused);
     };
     const seekTo = (v, t) => { if (v.duration) v.currentTime = Math.max(0, Math.min(v.duration - 0.05, t)); };
     const seekAt = (pr, x) => { const v = live(), b = pr.getBoundingClientRect(); if (v && b.width) seekTo(v, (x - b.left) / b.width * v.duration); };
@@ -116,11 +109,7 @@ window.NestFeed = (function () {
     grid.addEventListener("pointerup", endDrag);
     grid.addEventListener("pointercancel", endDrag);
     grid.addEventListener("click", (e) => { const m = e.target.closest(".pc__more"); if (m) { const l = $(".pc__link", m.closest(".pc")); if (l) l.click(); } });
-    grid.addEventListener("click", (e) => {
-      const pic = e.target.closest(".pc__pic"); if (!pic || !cur || !cur.contains(pic) || !live()) return;
-      e.preventDefault();
-      if (!e.target.closest(".pc__prog")) toggle();
-    });
+    grid.addEventListener("click", (e) => { if (e.target.closest(".pc__prog")) e.preventDefault(); });
     grid.addEventListener("keydown", (e) => {
       const l = e.target.closest(".pc__link"), v = live(); if (!l || !v || !cur.contains(l) || e.altKey || e.ctrlKey || e.metaKey) return;
       const k = e.key.toLowerCase();
