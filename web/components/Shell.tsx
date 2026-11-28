@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/NestLink";
 import { usePathname, useRouter } from "next/navigation";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -14,6 +14,10 @@ import { search } from "@/lib/search";
 import { Nav, initNav, onRoute } from "@/lib/back";
 import { works, ROOM_NAMES } from "@/lib/data/works";
 import { thaiLang } from "@/lib/i18n";
+import { fwd, motionOn, E, D } from "@/lib/motion";
+import { startReveal } from "@/lib/reveal";
+import { watchMorph } from "@/lib/morph";
+import { wireLogo } from "@/lib/logo";
 import { Ico, Mark, Avatar, Art, LangGroup } from "./atoms";
 
 type Mode = "full" | "mini" | "none";
@@ -41,7 +45,7 @@ function SearchForms({ onOpenClose }: { onOpenClose: (open: boolean) => void }) 
     e.preventDefault();
     const v = search.value.trim();
     if (search.onSubmit) return search.onSubmit(v);
-    if (v) router.push(Paths.browse({ q: v }));
+    if (v) router.push(Paths.browse({ q: v }), { transitionTypes: fwd() });
   };
   const esc = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== "Escape") return;
@@ -206,16 +210,17 @@ export function Shell({ children }: { children: ReactNode }) {
     lastFocus.current = document.activeElement as HTMLElement | null;
     drawerRef.current = true;
     const b = document.body;
-    b.classList.add("m-drawer"); b.classList.remove("m-none", "m-mini");
+    b.classList.add("m-drawer"); b.classList.remove("m-none", "m-mini", "d-out");
     setDrawer(true);
   }, []);
   const closeDrawer = useCallback(() => {
     if (!drawerRef.current) return;
     drawerRef.current = false;
-    document.body.classList.remove("m-drawer");
-    setDrawer(false);
-    layout();
+    const b = document.body;
+    const finish = () => { b.classList.remove("m-drawer", "d-out"); setDrawer(false); layout(); };
     lastFocus.current?.focus?.();
+    if (motionOn()) { b.classList.add("d-out"); setTimeout(() => { if (!drawerRef.current) finish(); }, D.short); }
+    else finish();
   }, [layout]);
   useEffect(() => { if (drawer) document.querySelector<HTMLElement>('#side [data-act="menu-close"]')?.focus(); }, [drawer]);
   useEffect(() => { closeDrawer(); }, [pathname, closeDrawer]);
@@ -234,9 +239,32 @@ export function Shell({ children }: { children: ReactNode }) {
   const searchOpenClose = useCallback((open: boolean) => (open ? openSearch() : closeSearch()), [openSearch, closeSearch]);
 
   const closeAcct = useCallback((refocus?: boolean) => {
-    setAcct((cur) => { if (cur && refocus) setTimeout(() => cur.btn.focus(), 0); return null; });
+    const done = () => setAcct((cur) => { if (cur && refocus) setTimeout(() => cur.btn.focus(), 0); return null; });
+    const sh = document.querySelector<HTMLElement>(".acct-sheet");
+    if (!sh || !motionOn()) return done();
+    if (sh.dataset.out) return;
+    sh.dataset.out = "1";
+    sh.animate([{ translate: "0 0" }, { translate: "0 100%" }], { duration: D.short, easing: E.move, fill: "forwards" });
+    document.querySelector(".sheet-scrim")?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D.short, easing: E.soft, fill: "forwards" });
+    setTimeout(done, D.short);
   }, []);
   useEffect(() => { closeAcct(); }, [me, pathname, closeAcct]);
+
+  useEffect(() => {
+    const m = document.getElementById("main");
+    if (!m) return;
+    const r = startReveal(m);
+    const unmorph = watchMorph();
+    return () => { r.stop(); unmorph(); };
+  }, []);
+
+  const logoFirst = useRef(true);
+  useEffect(() => {
+    if (!ready) return;
+    const first = logoFirst.current && !Nav.came;
+    logoFirst.current = false;
+    return wireLogo(first);
+  }, [ready]);
 
   const showHistory = useCallback(() => {
     const h = document.getElementById("side-hist"); if (!h) return;
@@ -275,7 +303,7 @@ export function Shell({ children }: { children: ReactNode }) {
       if (el.matches("[data-in]")) { e.preventDefault(); Session.signIn(); toast(`Signed in as ${Session.user.name}`); return; }
       if (el.matches("[data-act=logout]")) { Session.signOut(); toast("Logged out"); return; }
       if (el.matches(".thm,.sw[data-sw=theme]")) return theme.set(!theme.dark);
-      if (el.matches(".sw[data-sw=anim]")) return motion.toggle();
+      if (el.matches(".sw[data-sw=anim]")) { const f = document.activeElement === el; motion.toggle(); if (f) setTimeout(() => document.querySelector<HTMLElement>(".sw[data-sw=anim]")?.focus(), 0); return; }
       if (el.matches(".lang button")) return langPref.set(el.dataset.lang === "th" ? "th" : "en");
     };
     const press = (el: Element | null) => {
@@ -439,7 +467,7 @@ export function Shell({ children }: { children: ReactNode }) {
         )}
       </nav>
       {drawer && <div className="d-scrim" onClick={closeDrawer} />}
-      <main className="main" id="main">{ready ? children : null}</main>
+      <main className="main" id="main" tabIndex={-1}>{ready ? children : null}</main>
       {acct && <AccountMenu btn={acct.btn} last={acct.last} onClose={closeAcct} />}
     </>
   );

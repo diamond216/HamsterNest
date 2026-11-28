@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/NestLink";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { Feed } from "@/components/Feed";
@@ -10,6 +10,8 @@ import { Paths, asset } from "@/lib/paths";
 import { works, type Work } from "@/lib/data/works";
 import { draw } from "@/lib/art";
 import { thaiLang } from "@/lib/i18n";
+import { motionOn, fwd } from "@/lib/motion";
+import { Back } from "@/lib/back";
 
 type Slide = { room: string; title: string; text: string; href: string; img?: string; alt?: string; art?: Work };
 
@@ -19,13 +21,11 @@ const SLIDES: Slide[] = [
     .map((w) => ({ room: w.room, title: w.name, text: w.blurb, href: Paths.project(w.id), art: w })),
 ];
 const AUTO = 6000;
-const motionOn = () => !document.documentElement.classList.contains("calm");
-const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const autoOk = () => motionOn() && !reduced();
+const autoOk = () => motionOn();
 
-function SlideImg({ s, t }: { s: Slide; t: (x: string) => string }) {
+function SlideImg({ s, t, cls = "" }: { s: Slide; t: (x: string) => string; cls?: string }) {
   return (
-    <div className="hero__img">
+    <div className={`hero__img${cls}`}>
       {s.img
         ? <img src={s.img} alt={t(s.alt || "")} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         : <span role="img" aria-label={s.title} style={{ display: "block", width: "100%", height: "100%" }}
@@ -34,9 +34,9 @@ function SlideImg({ s, t }: { s: Slide; t: (x: string) => string }) {
   );
 }
 
-function SlideIn({ s, t }: { s: Slide; t: (x: string) => string }) {
+function SlideIn({ s, t, cls = "" }: { s: Slide; t: (x: string) => string; cls?: string }) {
   return (
-    <div className="hero__in">
+    <div className={`hero__in${cls}`}>
       <span className="tag">{t(s.room)}</span>
       <h2 lang={thaiLang(s.title)}>{s.title}</h2>
       <p>{t(s.text)}</p>
@@ -49,19 +49,20 @@ function SlideIn({ s, t }: { s: Slide; t: (x: string) => string }) {
 
 function Hero() {
   const { t } = useNest();
-  const [view, setView] = useState({ cur: 0, n: 0 });
+  const [view, setView] = useState({ cur: 0, n: 0, anim: false });
   const [ghost, setGhost] = useState<{ k: number; i: number } | null>(null);
   const [, repaint] = useReducer((x: number) => x + 1, 0);
   const hero = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const flags = useRef({ stopped: true, hovered: false, focused: false, timer: 0 });
   const curRef = useRef(0);
+  const [intro] = useState(() => typeof document !== "undefined" && !Back.came && motionOn());
   curRef.current = view.cur;
 
   const swap = useCallback((i: number) => {
-    if (motionOn() && !reduced()) setGhost({ k: Date.now(), i: curRef.current });
+    if (motionOn()) setGhost({ k: Date.now(), i: curRef.current });
     else setGhost(null);
-    setView((v) => ({ cur: i, n: v.n + 1 }));
+    setView((v) => ({ cur: i, n: v.n + 1, anim: motionOn() }));
   }, []);
   const go = useCallback((d: number) => swap((curRef.current + d + SLIDES.length) % SLIDES.length), [swap]);
   const goRef = useRef(go);
@@ -126,8 +127,8 @@ function Hero() {
         <source src={asset("/hero/video/hero-1920.mp4")} type="video/mp4" />
         <source src={asset("/hero/video/hero-1920.webm")} type="video/webm" />
       </video>
-      <SlideImg s={s} t={t} />
-      <SlideIn s={s} t={t} />
+      <SlideImg key={`i${view.n}`} s={s} t={t} cls={view.n ? (view.anim ? " h-settle" : "") : intro ? " h-intro" : ""} />
+      <SlideIn key={`t${view.n}`} s={s} t={t} cls={view.n ? (view.anim ? " h-rise" : "") : intro ? " h-rise h-first" : ""} />
       {ghost && (
         <div key={ghost.k} className="hero__ghost" aria-hidden="true" inert onAnimationEnd={() => setGhost(null)}>
           <SlideImg s={SLIDES[ghost.i]} t={t} />
@@ -154,7 +155,7 @@ export default function Home() {
       <Hero />
       <div id="feed">
         <Feed title="Projects" h="h2" per={() => (innerWidth < 900 ? 3 : 12)}
-          onSubmit={(q) => { if (q) router.push(Paths.browse({ q })); }} />
+          onSubmit={(q) => { if (q) router.push(Paths.browse({ q }), { transitionTypes: fwd() }); }} />
       </div>
     </>
   );
