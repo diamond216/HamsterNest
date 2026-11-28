@@ -28,12 +28,12 @@
 .gd__list b{font-size:15px}.gd__list p{font-size:14px;color:#2E4E55;margin-top:2px;line-height:1.55}
 .gd__intro{font-size:14.5px;color:#2E4E55;margin-bottom:12px}
 .gd__rules{list-style:none;display:grid;gap:8px}
-.gd__rules details{border:1px solid var(--line);border-radius:12px;background:#fff;transition:border-color .2s}
+.gd__rules details{border:1px solid var(--line);border-radius:12px;background:#fff;transition:border-color var(--dur-short) var(--ease-soft)}
 .gd__rules details[open]{border-color:#9DB6BB}
 .gd__rules summary{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
 .gd__rules summary::-webkit-details-marker{display:none}
-.gd__rules summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:1.8px solid var(--mute);border-bottom:1.8px solid var(--mute);transform:rotate(45deg);transition:transform .2s;flex:none}
-.gd__rules details[open] summary::after{transform:rotate(-135deg)}
+.gd__rules summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:1.8px solid var(--mute);border-bottom:1.8px solid var(--mute);rotate:45deg;transition:rotate var(--dur-short) var(--ease-move);flex:none}
+.gd__rules details[open] summary::after{rotate:-135deg}
 .gd__rules summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:12px}
 .gd__no{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:#0D2B33;color:#fff;font:700 13px/1 var(--f)}
 .gd__rules b{display:block;font-size:15px}.gd__rules i{display:block;font-style:normal;font-size:13px;color:var(--mute)}
@@ -48,4 +48,14 @@
 .gd__foot .post{margin-left:auto}
 .guide-btn{display:inline-flex;align-items:center;gap:6px}
 @media (max-width:720px){.gd__ex{grid-template-columns:1fr}.gd__card{position:static}.gd__foot{flex-wrap:wrap}}
-html.calm {.gd__rules summary::after,.gd__rules details {transition:none}}
+
+[data-theme=dark] .gd__x,[data-theme=dark] .gd__card,[data-theme=dark] .gd__foot{background:var(--raised)}
+[data-theme=dark] .gd__x:hover,[data-theme=dark] .gd__tabs em{background:var(--raised2)}
+[data-theme=dark] .gd__rules details{background:var(--card)}
+[data-theme=dark] .gd__rules details[open]{border-color:var(--t3)}
+[data-theme=dark] :is(.gd__list p,.gd__intro,.gd__more,.gd__after p){color:var(--t2)}
+[data-theme=dark] .gd__fix{background:rgba(35,104,216,.16)}
+[data-theme=dark] .gd__dl{color:#7FAAF0}
+[data-theme=dark] .gd__no{background:var(--t1);color:var(--page)}
+[data-theme=dark] .pin{box-shadow:0 0 0 3px var(--card)}
+[data-theme=dark] .gd__team span{box-shadow:0 0 0 2px var(--raised)}

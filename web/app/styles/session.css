@@ -68,3 +68,7 @@ html.calm .gnav__pill{transition:none}
 .nest-foot .foot__contact a:hover svg{color:#fff}
 .nest-foot .foot__contact a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 html.calm .nest-foot .foot__contact a{transition:none}
+[data-theme=dark] .gate{background:var(--card);border-color:var(--line);box-shadow:none}
+[data-theme=dark] .gate__ic{background:rgba(35,104,216,.18);color:#7FAAF0}
+[data-theme=dark] .gate h1{color:var(--t1)}
+[data-theme=dark] .gate p{color:var(--t2)}
