@@ -547,8 +547,8 @@ html.calm *,html.calm *::before,html.calm *::after{transition:none!important;ani
 .pc__vtag svg{width:12px;height:12px}
 .pc__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .15s var(--ease)}
 .pc__vid.on{opacity:1}
-.pc__prog,.gal__prog{position:absolute;left:0;right:0;bottom:0;z-index:3;height:3px;background:rgba(255,255,255,.24);pointer-events:none}
-.pc__prog i,.gal__prog i{display:block;width:100%;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:left center}
+.pc__prog,.gal__prog,.sl__prog{position:absolute;left:0;right:0;bottom:0;z-index:3;height:3px;background:rgba(255,255,255,.24);pointer-events:none}
+.pc__prog i,.gal__prog i,.sl__prog i{display:block;width:100%;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:left center}
 .pc__prog{height:16px;background:none;pointer-events:auto;cursor:pointer;touch-action:none}
 .pc__prog::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.24);transition:height .12s var(--ease)}
 .pc__prog i{position:absolute;left:0;bottom:0;height:3px;transform:scaleX(var(--p,0));transition:height .12s var(--ease)}
@@ -565,6 +565,13 @@ html.calm *,html.calm *::before,html.calm *::after{transition:none!important;ani
 .lc:focus-visible{outline:none}
 .lc:focus-visible::before{opacity:1;outline:2px solid var(--acc);outline-offset:0}
 @media (hover:hover) and (pointer:fine) and (min-width:600px){.lc:hover::before{opacity:1}}
+.sl{position:relative;isolation:isolate;color:inherit}
+.sl::before{content:"";position:absolute;inset:-6px;z-index:-1;border:1px solid var(--line);border-radius:12px;background:var(--card);opacity:0;pointer-events:none;transition:opacity .15s var(--ease)}
+.sl:focus-visible{outline:none}
+.sl:focus-visible::before{opacity:1;outline:2px solid var(--acc);outline-offset:0}
+.sl:focus-visible b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+@media (hover:hover) and (pointer:fine){.sl:hover::before{opacity:1}.sl:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}
+.sl .p .sl__prog{margin:0}
 .hero__side{position:absolute;top:50%;translate:0 -50%;z-index:3;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(14,12,10,.55);color:#fff;cursor:pointer;opacity:0;transition:opacity .2s var(--ease),background-color .15s var(--ease)}
 .hero__side svg{width:22px;height:22px}.hero__side:hover{background:rgba(14,12,10,.78)}
 .hero__side--prev{left:16px}.hero__side--next{right:16px}

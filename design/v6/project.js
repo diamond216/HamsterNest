@@ -39,7 +39,7 @@
           <section class="box"><h3>Team</h3>${team.map(([n, r]) => `<div class="tm tm--av">${face(n)}<span class="tmw"><a class="tmn" href="${Paths.page(`profile.html#${n.toLowerCase()}`)}">${esc(n)}</a><span>${esc(r)}</span></span></div>`).join("")}</section>
           ${ch.length ? `<section class="box cbox" id="contact" aria-labelledby="contact-h"><h3 id="contact-h">Contact</h3>${this.contactRows()}</section>` : ""}
           <section class="box"><h3>Awards</h3>${d.awards().map(([a, s]) => `<div class="tm" style="display:block"><b>${esc(a)}</b><br><span>${esc(s)}</span></div>`).join("")}</section>
-          <div class="side-list"><h3>More projects</h3>${more.map((x, i) => `<a class="sl" href="${Paths.page(`project.html#${x.id}`)}"><span class="p" aria-hidden="true">${window.Art.draw(x, i % 7)}</span><span><span class="slr"><b>${esc(x.name)}</b><span class="tag">${esc(x.room)}</span></span><span>${esc(x.maker)}</span><span>Updated ${esc(x.update.when)}</span></span></a>`).join("")}</div>
+          <div class="side-list"><h3>More projects</h3>${more.map((x, i) => `<a class="sl" data-id="${esc(x.id)}" href="${Paths.page(`project.html#${x.id}`)}"><span class="p" aria-hidden="true">${window.Art.draw(x, i % 7)}</span><span><span class="slr"><b>${esc(x.name)}</b><span class="tag">${esc(x.room)}</span></span><span>${esc(x.maker)}</span><span>Updated ${esc(x.update.when)}</span></span></a>`).join("")}</div>
         </aside></div>`;
       this.gallery(w);
       thai(this.root);
@@ -109,7 +109,46 @@
       return works.filter((x) => x.id !== w.id).map((x) => [x, score(x)]).sort((a, b) => b[1] - a[1] || tiers.findIndex((t) => t.id === a[0].tier) - tiers.findIndex((t) => t.id === b[0].tier)).map(([x]) => x);
     }
     contactRows() { return this.ch.map(([, k, v]) => `<div class="crow"><b>${esc(k)}</b><span>${wb(v)}</span><button type="button" class="cp" data-v="${esc(v)}">${ic("copy")}<span>Copy</span></button></div>`).join(""); }
+    side() {
+      const fine = matchMedia("(hover: hover) and (pointer: fine)");
+      const still = () => document.documentElement.classList.contains("calm") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let cur = null, t = 0, vid = null;
+      const stop = () => {
+        clearTimeout(t);
+        if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); vid.remove(); vid = null; }
+        const pr = cur && $(".sl__prog", cur); if (pr) pr.remove();
+        cur = null;
+      };
+      const start = (a) => {
+        if (a === cur) return;
+        stop(); cur = a;
+        const x = works.find((w) => w.id === a.dataset.id); if (!x || !x.video) return;
+        t = setTimeout(() => {
+          if (cur !== a || still()) return;
+          const pic = $(".p", a), v = document.createElement("video");
+          vid = v; v.className = "pc__vid"; v.muted = true; v.playsInline = true; v.preload = "auto";
+          v.setAttribute("disablepictureinpicture", ""); v.setAttribute("aria-hidden", "true"); v.src = x.video;
+          pic.append(v);
+          v.addEventListener("playing", () => {
+            if (v !== vid) return;
+            v.classList.add("on");
+            pic.insertAdjacentHTML("beforeend", '<span class="sl__prog" aria-hidden="true"><i></i></span>');
+            const bar = $(".sl__prog i", pic);
+            const tick = () => { if (v !== vid) return; if (v.duration) bar.style.transform = `scaleX(${Math.min(1, v.currentTime / v.duration)})`; requestAnimationFrame(tick); };
+            tick();
+          }, { once: true });
+          v.play().catch(() => {});
+        }, 300);
+      };
+      this.root.addEventListener("pointerover", (e) => { const a = e.target.closest(".sl"); if (a && e.pointerType === "mouse" && fine.matches) start(a); });
+      this.root.addEventListener("pointerout", (e) => { if (cur && e.target.closest(".sl") === cur && !cur.contains(e.relatedTarget) && !cur.matches(":focus-visible")) stop(); });
+      this.root.addEventListener("focusin", (e) => { const a = e.target.closest(".sl"); if (a && a.matches(":focus-visible")) start(a); else if (cur) stop(); });
+      this.root.addEventListener("focusout", (e) => { if (cur && e.target === cur && !cur.matches(":hover")) stop(); });
+      addEventListener("nest:motion", (e) => { if (!e.detail.on) stop(); });
+      this.sideStop = stop;
+    }
     wire() {
+      this.side();
       document.addEventListener("click", (e) => {
         const b = e.target.closest("[data-act], .cp");
         if (!b) return;
@@ -122,7 +161,7 @@
         if (a === "allups") { $$(".ups li", this.root).forEach((li) => (li.hidden = false)); b.remove(); }
       });
     }
-    stop() { if (this.preview) this.preview.stop(); }
+    stop() { if (this.preview) this.preview.stop(); if (this.sideStop) this.sideStop(); }
   }
 
   const page = new ProjectPage($("#proj"));
