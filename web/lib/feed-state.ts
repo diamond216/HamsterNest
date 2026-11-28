@@ -16,7 +16,7 @@ export function saveFeedState(path: string, data: unknown) {
 
 export function watchFeedState(path: string, get: () => unknown) {
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  const save = () => saveFeedState(path, get());
+  const save = () => { const d = get(); if (d) saveFeedState(path, d); };
   addEventListener("pagehide", save);
   return () => { removeEventListener("pagehide", save); save(); };
 }
