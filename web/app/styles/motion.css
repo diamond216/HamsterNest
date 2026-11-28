@@ -1,0 +1,72 @@
+html.calm::view-transition-group(*),html.calm::view-transition-image-pair(*),html.calm::view-transition-old(*),html.calm::view-transition-new(*){animation:none!important}
+html.calm [data-rv]{opacity:1!important;animation:none!important}
+
+#main:focus{outline:none}
+
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+html.vt-theme::view-transition-old(root){animation:vt-out var(--dur-medium) var(--ease-soft) both}
+html.vt-theme::view-transition-new(root){animation:vt-in var(--dur-medium) var(--ease-soft) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
+
+.tb{view-transition-name:nest-tb}
+#side{view-transition-name:nest-side}
+::view-transition-group(nest-tb),::view-transition-group(nest-side),::view-transition-old(nest-tb),::view-transition-new(nest-tb),::view-transition-old(nest-side),::view-transition-new(nest-side){animation:none}
+html.vt-theme::view-transition-old(nest-tb),html.vt-theme::view-transition-old(nest-side){animation:vt-out var(--dur-medium) var(--ease-soft) both}
+html.vt-theme::view-transition-new(nest-tb),html.vt-theme::view-transition-new(nest-side){animation:vt-in var(--dur-medium) var(--ease-soft) both}
+
+::view-transition-old(.page-out){animation:page-out var(--dur-short) var(--ease-soft) both}
+::view-transition-new(.page-in){animation:page-in var(--dur-medium) var(--ease-move) 50ms both}
+@keyframes page-out{to{opacity:0}}
+@keyframes page-in{from{opacity:0;translate:0 var(--rise)}}
+
+::view-transition-group(nest-morph){animation-duration:var(--dur-long);animation-timing-function:var(--ease-move)}
+::view-transition-old(nest-morph),::view-transition-new(nest-morph){height:100%;object-fit:cover;animation-duration:var(--dur-long);animation-timing-function:var(--ease-soft)}
+
+[data-rv=wait]{opacity:0}
+[data-rv=in]{animation:rv-in var(--dur-long) var(--ease-move) var(--rv-d,0ms) both}
+@keyframes rv-in{from{opacity:0;translate:0 var(--rise)}}
+
+:is(.btn,.ibtn,.backl,.heart,.chip){transition:background-color var(--dur-short) var(--ease-soft),border-color var(--dur-short) var(--ease-soft),color var(--dur-short) var(--ease-soft),scale var(--dur-short) var(--ease-move)}
+:is(.btn,.backl,.heart,.chip):not(:disabled):active{scale:.98}
+.ibtn:not(:disabled):active{scale:.96}
+.sortd__o{transition:background-color var(--dur-short) var(--ease-soft)}
+.backl svg{transition:translate var(--dur-short) var(--ease-move)}
+.backl:hover svg{translate:-2px 0}
+.thumbs button span{transition:opacity var(--dur-short) var(--ease-soft)}
+.hero__dots button i{transition:background-color var(--dur-medium) var(--ease-soft)}
+.gal__old{position:absolute;inset:0;pointer-events:none}
+
+.sheet-scrim{animation:fade-in var(--dur-medium) var(--ease-soft)}
+@keyframes fade-in{from{opacity:0}}
+@keyframes fade-out{to{opacity:0}}
+
+body.m-drawer .side{box-shadow:var(--float);animation:d-in var(--dur-medium) var(--ease-move)}
+.d-scrim{background:var(--scrim);animation:fade-in var(--dur-medium) var(--ease-soft)}
+body.d-out .side{animation:d-out var(--dur-short) var(--ease-move) forwards}
+body.d-out .d-scrim{animation:fade-out var(--dur-short) var(--ease-soft) forwards}
+@keyframes d-in{from{translate:-100% 0}}
+@keyframes d-out{to{translate:-100% 0}}
+
+.thm{display:grid}
+.thm .ico{grid-area:1/1;transition:opacity var(--dur-medium) var(--ease-move),rotate var(--dur-medium) var(--ease-move),scale var(--dur-medium) var(--ease-move)}
+[data-theme=dark] .thm .thm__sun,:root:not([data-theme=dark]) .thm .thm__moon{display:block;opacity:0;scale:.6;transition-duration:var(--dur-short)}
+[data-theme=dark] .thm .thm__sun{rotate:90deg}
+:root:not([data-theme=dark]) .thm .thm__moon{rotate:-90deg}
+
+.hero__ghost .hero__in{animation:fade-out var(--dur-short) var(--ease-soft) forwards}
+.hero__img.h-settle{animation:h-settle var(--dur-hero) var(--ease-glide)}
+.hero__img.h-intro{animation:fade-in var(--dur-hero) var(--ease-soft)}
+@keyframes h-settle{from{scale:1.04}}
+.hero__in.h-rise>*{--h0:120ms;animation:h-rise var(--dur-long) var(--ease-move) calc(var(--h0) + var(--k,0) * var(--stagger-text)) both}
+.hero__in.h-first>*{--h0:200ms}
+.hero__in.h-rise>:nth-child(2){--k:1}
+.hero__in.h-rise>:nth-child(3){--k:2}
+.hero__in.h-rise>:nth-child(4){--k:3}
+@keyframes h-rise{from{opacity:0;translate:0 var(--rise)}}
+
+.logo--stack{position:relative;display:block;width:46px;height:36px;transform-origin:50% 100%;transition:translate var(--dur-medium) var(--ease-move),rotate var(--dur-medium) var(--ease-move),scale var(--dur-short) var(--ease-move)}
+.logo--stack img{position:absolute;inset:0;width:100%;height:100%}
+@media (hover:hover) and (pointer:fine){.mark:hover .logo--stack{translate:0 -2px;rotate:-2deg}}
+.mark:active .logo--stack{scale:.96}

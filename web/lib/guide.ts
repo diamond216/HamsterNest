@@ -2,11 +2,12 @@ import { RULES } from "./rules";
 import { works } from "./data/works";
 import { draw } from "./art";
 import { esc } from "./card-html";
+import { motionOn, E as EM, D } from "./motion";
 
 type T = (s: string) => string;
 type Tab = "good" | "rules" | "after";
 
-const E = "cubic-bezier(.2,.8,.2,1)", KEY = "nest-guide-hide";
+const KEY = "nest-guide-hide";
 
 const GOOD: [string, string, string][] = [
   ["name", "A name and one line", "Say what it is in one sentence a classmate would get. “Dig, fight and get lost underground with a friend” beats “An innovative co-op experience.”"],
@@ -24,7 +25,7 @@ const AFTER: [string, string][] = [
 ];
 
 const hidden = () => { try { return localStorage.getItem(KEY) === "1"; } catch { return false; } };
-const calm = () => document.documentElement.classList.contains("calm") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calm = () => !motionOn();
 
 export class Guide {
   el: HTMLElement | null = null;
@@ -90,7 +91,7 @@ export class Guide {
     if (!this.el) this.build();
     const el = this.el!;
     this.back = document.activeElement; el.hidden = false; document.documentElement.classList.add("gd-on"); this.tab(which, rule);
-    if (!calm()) (el.querySelector(".gd__box") as HTMLElement).animate([{ opacity: 0, transform: "translateY(16px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: E });
+    if (!calm()) (el.querySelector(".gd__box") as HTMLElement).animate([{ opacity: 0, translate: "0 8px" }, { opacity: 1, translate: "0 0" }], { duration: D.medium, easing: EM.move });
     el.querySelector<HTMLElement>(`[data-g="${which}"]`)!.focus();
   }
 

@@ -69,6 +69,9 @@ export function NestProvider({ children }: { children: ReactNode }) {
     const darkMQ = matchMedia("(prefers-color-scheme: dark)");
     const onDark = () => { if (theme.pick === "device") theme.paint(darkMQ.matches); else sync(); };
     darkMQ.addEventListener("change", onDark);
+    const calmMQ = matchMedia("(prefers-reduced-motion: reduce)");
+    const onCalm = () => { if (Store.get("nest-motion") === null) motion.apply(); else sync(); };
+    calmMQ.addEventListener("change", onCalm);
     const onStorage = (e: StorageEvent) => {
       if (e.key === "nest-theme" || e.key === null) theme.paint(e.newValue === "dark" || (e.newValue !== "light" && darkMQ.matches));
       if (e.key === "nest-motion") motion.apply();
@@ -82,6 +85,7 @@ export function NestProvider({ children }: { children: ReactNode }) {
     return () => {
       evs.forEach((e) => removeEventListener(e, sync));
       darkMQ.removeEventListener("change", onDark);
+      calmMQ.removeEventListener("change", onCalm);
       removeEventListener("storage", onStorage);
       mo.disconnect();
     };

@@ -1,4 +1,5 @@
 import { workOf } from "./feed";
+import { motionOn } from "./motion";
 import type { Work } from "./data/works";
 
 const $ = <E extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<E & Element>(s) as E | null;
@@ -6,7 +7,7 @@ const esc = (s: string) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;",
 
 export function wireCards(grid: HTMLElement, t: () => (s: string) => string) {
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
-  const still = () => document.documentElement.classList.contains("calm") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = () => !motionOn();
   const rich = () => fine.matches && innerWidth >= 600;
   let cur: HTMLElement | null = null, how = "", t1 = 0, t2 = 0, vid: HTMLVideoElement | null = null, drag: HTMLElement | null = null;
   const ac = new AbortController(), sig = { signal: ac.signal };

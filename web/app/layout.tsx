@@ -6,6 +6,7 @@ import { asset } from "@/lib/paths";
 import "./styles/nest.css";
 import "./styles/session.css";
 import "./styles/guide.css";
+import "./styles/motion.css";
 
 const HEAD = `try{var d=document.documentElement,t=localStorage.getItem("nest-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=t;var m=localStorage.getItem("nest-motion");if(m==="off"||(m===null&&matchMedia("(prefers-reduced-motion: reduce)").matches))d.classList.add("calm");var l=localStorage.getItem("nest-lang");if(l==="th")d.lang="th";var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="back_forward")d.classList.add("ld")}catch(e){}`;
 

@@ -1,5 +1,6 @@
 import { Store, emit } from "./store";
 import type { Lang } from "./i18n";
+import { viewTransition } from "./motion";
 
 const root = () => document.documentElement;
 const darkMQ = () => matchMedia("(prefers-color-scheme: dark)");
@@ -14,8 +15,12 @@ export const theme = {
   },
   get device(): "dark" | "light" { return darkMQ().matches ? "dark" : "light"; },
   paint(dark: boolean) {
-    root().dataset.theme = dark ? "dark" : "light";
-    emit("nest:theme", { pick: this.pick, dark });
+    const pick = this.pick;
+    if ((root().dataset.theme === "dark") === dark) return emit("nest:theme", { pick, dark });
+    viewTransition(() => {
+      root().dataset.theme = dark ? "dark" : "light";
+      emit("nest:theme", { pick, dark });
+    }, "theme");
   },
   set(dark: boolean) {
     themeMem = dark ? "dark" : "light";
