@@ -14,8 +14,8 @@
 .me__menu [role=menuitem]:hover,.me__menu [role=menuitem]:focus-visible{background:#EEF5F6;outline:none}
 .me__menu [aria-current=page]{font-weight:600;background:#F2F8F9}
 .me__menu hr{border:0;border-top:1px solid var(--me-line);margin:6px 4px}
-.acct{display:flex;align-items:center;gap:10px}
-@media (max-width:480px){.acct{gap:6px}}
+div.acct{display:flex;align-items:center;gap:10px}
+@media (max-width:480px){div.acct{gap:6px}}
 
 /* footer: Hamster Hub contacts and link columns, the same dark as the top bar */
 .nest-foot{--ft-wh:#F5F5F7;--ft-tx:#A1A1AA;--ft-or:#FF6A1A;--ft-edge:rgba(255,255,255,.08);background:#111116;color:#D4D4D8;padding:64px 0 0;border:0;font-family:var(--f,"IBM Plex Sans Thai Looped",system-ui,sans-serif);font-size:15px;scroll-margin-top:88px}
