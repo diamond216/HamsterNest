@@ -46,7 +46,7 @@ window.NestShell = (function () {
   const IMG = new URL("img/", document.currentScript.src).href;
   const MARK = `<img class="logo" src="${IMG}logo-mark.png" width="52" height="40" alt="" decoding="async">`;
   const rankIcon = (id, size = 16) => `<img class="rki" src="${IMG}rank-${id}.png" srcset="${IMG}rank-${id}@2x.png 2x" width="${size}" height="${size}" alt="" decoding="async">`;
-  const SIL = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="7" fill="var(--sil)"/><path d="M6 38c1.6-8.4 7.2-13 14-13s12.4 4.6 14 13z" fill="var(--sil)"/></svg>';
+  const SIL = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="7" fill="var(--sil)"/><path d="M6 41c1.4-8.8 7-13.6 14-13.6s12.6 4.8 14 13.6z" fill="var(--sil)"/></svg>';
   const AVATAR_WORK = "cheek-pouch";
   const Me = {
     KEY: "nest-me",
