@@ -289,7 +289,12 @@
   }
 
   // ---------- sort ----------
-  const SORTS = { new: (a, b) => b.posted.localeCompare(a.posted), old: (a, b) => a.posted.localeCompare(b.posted), pop: (a, b) => b.favs - a.favs };
+  const UNIT = { day: 1, week: 7, month: 30, year: 365 };
+  const age = (w) => {
+    const s = String((w.update && w.update.when) || "").toLowerCase(), m = s.match(/^(\d+) (day|week|month|year)s? ago$/), l = s.match(/^last (week|month|year)$/);
+    return s === "today" ? 0 : s === "yesterday" ? 1 : m ? +m[1] * UNIT[m[2]] : l ? UNIT[l[1]] : 1e6;
+  };
+  const SORTS = { new: (a, b) => b.posted.localeCompare(a.posted), old: (a, b) => a.posted.localeCompare(b.posted), pop: (a, b) => b.favs - a.favs, upd: (a, b) => age(a) - age(b) };
   const sortWorks = (list, by) => { const f = SORTS[by] || SORTS.new; return [...list].sort((a, b) => f(a, b) || a.name.localeCompare(b.name)); };
 
   // ---------- page chrome: count in the heading, sort box, white frame on the bar and toolbar once they stick ----------

@@ -155,7 +155,7 @@ window.NestFeed = (function () {
       chipsEl.innerHTML = `<div class="chips__g" role="group" aria-label="Categories">${["All", ...ROOMS].map((r) => `<button type="button" class="chip" data-room="${r}" aria-pressed="${state.tab === r}">${r === "All" ? "All categories" : r}</button>`).join("")}</div>${cfg.noRank ? "" : `<div class="chips__g chips__g--rk" role="group" aria-label="Ranks"><button type="button" class="chip" data-rank="all" aria-pressed="${!state.ranks.size}">All ranks</button>${tiers.map((t) => `<button type="button" class="chip" data-rank="${t.id}" aria-pressed="${state.ranks.has(t.id)}">${rankIcon(t.id)}${t.name}</button>`).join("")}</div>`}`;
     }
 
-    const SORTS = [["new", "Newest"], ["old", "Oldest"], ["pop", "Popular"]], sid = `sortd-${++seq}`;
+    const SORTS = [["new", "Newest"], ["old", "Oldest"], ["pop", "Popular"], ["upd", "Latest update"]], sid = `sortd-${++seq}`;
     let sortOpen = false;
     function sortSync() {
       const sh = $(".sort-host", host);
