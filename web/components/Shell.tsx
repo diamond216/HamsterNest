@@ -225,28 +225,67 @@ export function Shell({ children }: { children: ReactNode }) {
   useEffect(() => { if (drawer) document.querySelector<HTMLElement>('#side [data-act="menu-close"]')?.focus(); }, [drawer]);
   useEffect(() => { closeDrawer(); }, [pathname, closeDrawer]);
 
+  const sbFold = useRef(0);
+  const sbEnd = useRef(0);
   const toggleMenu = useCallback(() => {
-    const w = innerWidth;
+    const w = innerWidth, b = document.body;
     if (w < 900 || page === "project") return drawerRef.current ? closeDrawer() : openDrawer();
-    if (w >= 1280) { const full = modeRef.current === "full"; expanded.current = !full; Store.set("nest-menu", full ? "mini" : "full"); }
-    else expanded.current = modeRef.current !== "full";
-    layout();
-    dispatchEvent(new Event("resize"));
+    const settle = () => { clearTimeout(sbEnd.current); sbEnd.current = window.setTimeout(() => b.classList.remove("sb-anim"), D.medium + 50); };
+    if (sbFold.current) {
+      clearTimeout(sbFold.current); sbFold.current = 0;
+      expanded.current = true; if (w >= 1280) Store.set("nest-menu", "full");
+      b.classList.remove("sb-narrow", "sb-out"); settle();
+      return;
+    }
+    const toMini = modeRef.current === "full";
+    if (w >= 1280) { expanded.current = !toMini; Store.set("nest-menu", toMini ? "mini" : "full"); }
+    else expanded.current = !toMini;
+    if (!motionOn()) { b.classList.remove("sb-anim", "sb-narrow", "sb-out"); layout(); dispatchEvent(new Event("resize")); return; }
+    const flip = (change: () => void) => {
+      const ic = $$("#side > .si .ico"), r0 = ic.map((i) => i.getBoundingClientRect());
+      change();
+      ic.forEach((i, k) => {
+        const r = i.getBoundingClientRect(), dx = r0[k].left - r.left, dy = r0[k].top - r.top;
+        if (dx || dy) i.animate([{ translate: `${dx}px ${dy}px` }, { translate: "0 0" }], { duration: D.medium, easing: E.move });
+      });
+    };
+    const reveal = () => { void b.offsetWidth; b.classList.remove("sb-nt"); requestAnimationFrame(() => b.classList.remove("sb-out")); };
+    clearTimeout(sbEnd.current);
+    b.classList.add("sb-anim");
+    if (toMini) {
+      b.classList.add("sb-narrow", "sb-out");
+      sbFold.current = window.setTimeout(() => {
+        sbFold.current = 0;
+        flip(() => { b.classList.add("sb-nt"); layout(); b.classList.remove("sb-narrow"); });
+        reveal(); dispatchEvent(new Event("resize")); settle();
+      }, D.medium);
+    } else {
+      flip(() => { b.classList.add("sb-out", "sb-nt"); layout(); });
+      reveal(); dispatchEvent(new Event("resize")); settle();
+    }
   }, [page, layout, openDrawer, closeDrawer]);
 
   const openSearch = useCallback(() => { document.body.classList.add("srch-open"); document.getElementById("srch-alt")?.focus(); }, []);
   const closeSearch = useCallback(() => { document.body.classList.remove("srch-open"); document.querySelector<HTMLElement>('[data-act="search"]')?.focus(); }, []);
   const searchOpenClose = useCallback((open: boolean) => (open ? openSearch() : closeSearch()), [openSearch, closeSearch]);
 
+  const acctOut = useRef(0);
   const closeAcct = useCallback((refocus?: boolean) => {
-    const done = () => setAcct((cur) => { if (cur && refocus) setTimeout(() => cur.btn.focus(), 0); return null; });
-    const sh = document.querySelector<HTMLElement>(".acct-sheet");
-    if (!sh || !motionOn()) return done();
-    if (sh.dataset.out) return;
-    sh.dataset.out = "1";
-    sh.animate([{ translate: "0 0" }, { translate: "0 100%" }], { duration: D.short, easing: E.move, fill: "forwards" });
-    document.querySelector(".sheet-scrim")?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D.short, easing: E.soft, fill: "forwards" });
-    setTimeout(done, D.short);
+    const done = () => { acctOut.current = 0; setAcct((cur) => { if (cur && refocus) setTimeout(() => cur.btn.focus(), 0); return null; }); };
+    const el = document.getElementById("acct-menu");
+    if (!el || !motionOn()) { clearTimeout(acctOut.current); return done(); }
+    if (el.dataset.out) return;
+    el.dataset.out = "1";
+    const sc = document.querySelector<HTMLElement>("[data-am=scrim]"); if (sc) sc.dataset.out = "1";
+    acctOut.current = window.setTimeout(done, D.short);
+  }, []);
+  const reopenAcct = useCallback(() => {
+    const el = document.getElementById("acct-menu");
+    if (!el?.dataset.out || !acctOut.current) return false;
+    clearTimeout(acctOut.current); acctOut.current = 0;
+    delete el.dataset.out;
+    const sc = document.querySelector<HTMLElement>("[data-am=scrim]"); if (sc) delete sc.dataset.out;
+    return true;
   }, []);
   useEffect(() => { closeAcct(); }, [me, pathname, closeAcct]);
 
@@ -317,7 +356,7 @@ export function Shell({ children }: { children: ReactNode }) {
       if (document.getElementById("acct-menu")) return;
       if (e.key === "Enter" || e.key === " ") press(sideBtn(e.target));
       const ab = (e.target as Element | null)?.closest?.('[data-act="acct"]') as HTMLElement | null;
-      if (ab && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); setAcct({ btn: ab, last: e.key === "ArrowUp" }); return; }
+      if (ab && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); if (!reopenAcct()) setAcct({ btn: ab, last: e.key === "ArrowUp" }); return; }
       if (e.key === "Escape" && drawerRef.current) { closeDrawer(); return; }
       if (e.key === "Tab" && drawerRef.current) {
         const f = $$("#side a[href], #side button").filter(visible);
@@ -360,7 +399,7 @@ export function Shell({ children }: { children: ReactNode }) {
       removeEventListener("resize", layout);
       removeEventListener("scroll", scroll);
     };
-  }, [layout, closeDrawer, openSearch, showAbout]);
+  }, [layout, closeDrawer, openSearch, showAbout, reopenAcct]);
 
   const cur = ({ home: "home", browse: "browse", devlogs: "logs" } as Record<string, string>)[page] || "";
   const si = (k: "home" | "browse" | "logs", label: string, href: string) => (
@@ -370,7 +409,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const name = me.name || user.name;
   const acctBtn = (cls: string) => (
     <button type="button" className={cls} data-act="acct" aria-haspopup="menu" aria-expanded={!!acct} aria-controls="acct-menu" aria-label={t(`Account menu, ${user.name}`)}
-      onClick={(e) => { const b = e.currentTarget; setAcct((c) => (c ? (setTimeout(() => b.focus(), 0), null) : { btn: b, last: false })); }}>
+      onClick={(e) => { const b = e.currentTarget; if (reopenAcct()) return; if (acct) closeAcct(true); else setAcct({ btn: b, last: false }); }}>
       <Avatar size={32} />
     </button>
   );

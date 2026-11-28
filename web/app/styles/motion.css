@@ -38,7 +38,19 @@ html.vt-theme::view-transition-new(nest-tb),html.vt-theme::view-transition-new(n
 .hero__dots button i{transition:background-color var(--dur-medium) var(--ease-soft)}
 .gal__old{position:absolute;inset:0;pointer-events:none}
 
-.sheet-scrim{animation:fade-in var(--dur-medium) var(--ease-soft)}
+.sheet-scrim{animation:fade-in var(--dur-medium) var(--ease-soft);transition:opacity var(--dur-short) var(--ease-soft)}
+.sheet-scrim[data-out]{opacity:0;pointer-events:none}
+
+.side{overflow-x:hidden}
+.side>.si>span,.side>.full-only,.side>.mini-only{transition:translate var(--dur-medium) var(--ease-move),opacity var(--dur-medium) var(--ease-soft)}
+body.sb-out .side>.si>span,body.sb-out .side>.full-only,body.sb-out .side>.mini-only{translate:-16px 0;opacity:0;transition-duration:var(--dur-short)}
+body.sb-nt .side>.si>span,body.sb-nt .side>.full-only,body.sb-nt .side>.mini-only{transition:none}
+body.sb-anim .side{transition:width var(--dur-medium) var(--ease-move),padding var(--dur-medium) var(--ease-move)}
+body.sb-anim .side .si{transition:background-color var(--dur-short) var(--ease-soft),height var(--dur-medium) var(--ease-move)}
+body.sb-anim .main{transition:margin-left var(--dur-medium) var(--ease-move)}
+body.sb-anim:not(.m-mini) .side>:is(.si,.full-only,.mini-only){min-width:calc(var(--side) - 24px)}
+body.sb-narrow .side{width:var(--mini)}
+body.sb-narrow .main{margin-left:var(--mini)}
 @keyframes fade-in{from{opacity:0}}
 @keyframes fade-out{to{opacity:0}}
 

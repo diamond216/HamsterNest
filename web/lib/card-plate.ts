@@ -1,5 +1,5 @@
 import { workOf } from "./feed";
-import { motionOn } from "./motion";
+import { D, motionOn } from "./motion";
 import type { Work } from "./data/works";
 
 const $ = <E extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<E & Element>(s) as E | null;
@@ -17,13 +17,25 @@ export function wireCards(grid: HTMLElement, t: () => (s: string) => string) {
     if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); vid.remove(); vid = null; }
     if (cur) { cur.classList.remove("v-play"); $(".pc__prog", cur)?.remove(); }
   };
+  const later = (fn: () => void) => { if (still()) fn(); else window.setTimeout(fn, D.short); };
+  const settle = (c: HTMLElement) => later(() => {
+    if (c.classList.contains("s-open")) return;
+    c.classList.remove("s-up");
+    const m = $(".pc__more", c); if (m) m.innerHTML = "";
+  });
   const shut = () => {
     clearTimeout(t2); stopVid();
     if (!cur) return;
-    cur.classList.remove("s-open", "s-up");
-    const m = $(".pc__more", cur); if (m) m.innerHTML = "";
+    cur.classList.remove("s-open");
+    settle(cur);
   };
-  const hide = () => { shut(); cur?.classList.remove("s-hl"); cur = null; how = ""; };
+  const hide = () => {
+    const c = cur, was = !!c?.classList.contains("s-open");
+    shut(); cur = null; how = "";
+    if (!c) return;
+    const off = () => { if (c !== cur) c.classList.remove("s-hl"); };
+    if (was) later(off); else off();
+  };
   const startVid = (c: HTMLElement, w: Work) => {
     const pic = $(".pc__pic", c); if (!pic || !w.video || still()) return;
     const v = document.createElement("video");
@@ -46,17 +58,19 @@ export function wireCards(grid: HTMLElement, t: () => (s: string) => string) {
   };
   const edge = () => Math.max(0, ...[".tb", ".tabs2", ".chips"].map((q) => { const e = $(q); return e && e.offsetParent !== null ? e.getBoundingClientRect().bottom : 0; }));
   const place = (c: HTMLElement) => {
-    const r = c.getBoundingClientRect(), h = ($(".pc__more", c)?.offsetHeight || 0) + 8;
+    const r = c.getBoundingClientRect(), h = ($(".pc__mc", c)?.offsetHeight || 0) + 8;
     c.classList.toggle("s-up", r.bottom + h > innerHeight && r.top - h >= edge() + 6);
   };
   const open = (c: HTMLElement, w: Work) => {
     const more = $(".pc__more", c); if (!more) return;
     const tr = t(), th = document.documentElement.lang === "th";
     const p = (cls: string, s: string, raw = false) => `<p class="${cls}"${th && /[฀-๿]/.test(tr(s)) ? ' lang="th"' : ""}>${raw ? s : esc(tr(s))}</p>`;
-    more.innerHTML = p("bl", w.blurb) + p("fx", w.genre) + p("lu", `<i></i>${esc(tr("Latest update"))}`, true) + p("ut", w.update.what);
+    more.innerHTML = `<span class="pc__mw"><span class="pc__mc">${p("bl", w.blurb) + p("fx", w.genre) + p("lu", `<i></i>${esc(tr("Latest update"))}`, true) + p("ut", w.update.what)}</span></span>`;
     c.style.setProperty("--ch", `${c.offsetHeight + 16}px`);
-    c.classList.add("s-open");
     place(c);
+    const mc = $(".pc__mc", c);
+    if (mc) { mc.style.transition = "none"; void mc.offsetWidth; mc.style.transition = ""; }
+    c.classList.add("s-open");
   };
   const live = () => (cur && vid && cur.classList.contains("v-play") ? vid : null);
   const toggle = () => { const v = live(); if (!v) return; if (v.paused || v.ended) v.play().catch(() => {}); else v.pause(); };
@@ -67,6 +81,8 @@ export function wireCards(grid: HTMLElement, t: () => (s: string) => string) {
     hide();
     const w = workOf(c.dataset.id); if (!w) return;
     cur = c; how = mode;
+    const cw = c.offsetWidth, ch = c.offsetHeight;
+    if (cw && ch) { c.style.setProperty("--sx", String(cw / (cw + 16))); c.style.setProperty("--sy", String(ch / (ch + 16))); }
     if (mode === "mouse") c.classList.add("s-hl");
     t1 = window.setTimeout(() => { if (cur === c) startVid(c, w); }, 300);
     t2 = window.setTimeout(() => { if (cur === c) open(c, w); }, 500);
