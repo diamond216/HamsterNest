@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Stub from "@/components/pages/Stub";
+import NotFound from "@/components/pages/NotFound";
 
 export const metadata: Metadata = { title: "Not found · Hamster Nest" };
 
-export default function NotFound() {
-  return <Stub title="Not found" back />;
+export default function Page() {
+  return <NotFound />;
 }

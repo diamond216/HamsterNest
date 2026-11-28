@@ -70,3 +70,47 @@ export class SampleDetails {
     return [[`${t.name} rank`, `Hamster Nest, place ${tiers.indexOf(t) * 10 + this.w.place} of 50`, true], ...extra.map(([a, b]): [string, string, boolean] => [a, b, false])];
   }
 }
+
+const SURNAME = ["Chaiyaporn", "Srisuk", "Wongsa", "Thongdee", "Kaewmanee", "Boonmee", "Rattanakul", "Sukprasert", "Phromma", "Intarasuk"];
+const GRADE = ["Grade 10", "Grade 11", "Grade 12"];
+const ROOM_ROLE: Record<Room, string> = { Game: "Game maker", IoT: "Hardware tinkerer", Web: "Web builder", Idea: "Idea person" };
+const MOTTO: Record<Room, string[]> = {
+  Game: ["Make it fun for two people first. Then make it work.", "If the jump feels wrong, nothing else matters.", "Ship the small version on Friday."],
+  IoT: ["If it can't survive the rain, it isn't done.", "Measure first, then argue.", "Cheap parts, careful code."],
+  Web: ["It has to work on the oldest phone in class.", "Fewer pages, faster pages.", "Ask the user, not the group chat."],
+  Idea: ["Try it with ten people before telling a hundred.", "A plan on one page beats a deck of thirty.", "Start with the people, not the app."],
+};
+const INTO: Record<Room, string> = { Game: "Co-op games, pixel art, level design", IoT: "Sensors, 3D printing, field tests", Web: "Fast sites, Thai search, small tools", Idea: "Clubs, saving schemes, school projects" };
+const TOOLS: Record<Room, string> = { Game: "Godot, Aseprite, a lot of paper", IoT: "ESP32, Fusion 360, a multimeter", Web: "HTML, a bit of Python, Figma", Idea: "Google Forms, spreadsheets, posters" };
+const OPEN = ["Team-ups, playtests, a summer internship", "Mentors, testers, small grants", "Feedback, a co-founder, school partners"];
+const MAKES: Record<Room, string> = { Game: "small games you can play on a school laptop", IoT: "gadgets that measure things around school", Web: "small sites people at school actually use", Idea: "plans for things the school is missing" };
+const ORDER = ["today", "yesterday", "2 days ago", "3 days ago", "5 days ago", "last week", "1 week ago", "2 weeks ago", "3 weeks ago", "last month", "2 months ago"];
+
+export type PersonWork = { w: Work; role: string; lead: boolean };
+export type PersonUpdate = { when: string; what: string; more: string; w: Work };
+export type PersonProfile = { full: string; role: string; motto: string; about: string; into: string; tools: string; open: string; followers: number; joined: string };
+
+export class Person {
+  constructor(public name: string) {}
+  static all() { return [...new Set(works.flatMap((w) => new SampleDetails(w).team().map(([n]) => n)))]; }
+  static find(handle: string) { return Person.all().find((n) => n.toLowerCase() === String(handle).toLowerCase()); }
+  get handle() { return this.name.toLowerCase(); }
+  works(): PersonWork[] {
+    const rankOf = (w: Work) => tiers.findIndex((t) => t.id === w.tier) * 100 + w.place;
+    return works.map((w): PersonWork | null => { const r = new SampleDetails(w).team().find(([n]) => n === this.name); return r ? { w, role: r[1], lead: w.maker === this.name } : null; })
+      .filter((x): x is PersonWork => !!x).sort((a, b) => rankOf(a.w) - rankOf(b.w));
+  }
+  get room(): Room { const m = this.works(); return (m.find((x) => x.lead) || m[0]).w.room; }
+  profile(): PersonProfile {
+    const room = this.room, i = seed(this.name, 3);
+    return { full: `${this.name} ${SURNAME[seed(this.name, SURNAME.length)]}`, role: `${ROOM_ROLE[room]} · ${GRADE[i]}, Hamster Hub`, motto: MOTTO[room][i],
+      about: `I make ${MAKES[room]}. I started in ${GRADE[Math.max(0, i - 1)].toLowerCase()} and haven't stopped. Ask me anything about the projects below.`,
+      into: INTO[room], tools: TOOLS[room], open: OPEN[i], followers: 40 + seed(this.name, 220), joined: ["Jun 2025", "Nov 2025", "Feb 2026"][i] };
+  }
+  contact() { const m = this.works(); return SampleDetails.contactFor(this.name, (m.find((x) => x.lead) || m[0]).w); }
+  updates(): PersonUpdate[] {
+    return this.works().flatMap(({ w }) => new SampleDetails(w).updates().map(([when, what, more]) => ({ when, what, more, w })))
+      .sort((a, b) => ORDER.indexOf(a.when) - ORDER.indexOf(b.when));
+  }
+  awards(): [string, string, boolean, Work][] { return this.works().flatMap(({ w }) => new SampleDetails(w).awards().filter((a) => !a[2]).map((a): [string, string, boolean, Work] => [...a, w])); }
+}

@@ -14,6 +14,7 @@ import { NestHistory } from "@/lib/history";
 import { hue } from "@/lib/session";
 import { myPic } from "@/components/atoms";
 import { hasThai } from "@/lib/i18n";
+import { routeLinks } from "@/lib/route-links";
 
 type T = (s: string) => string;
 type Ctx = { t: T; userName: string; pic: [string, boolean] };
@@ -288,6 +289,7 @@ export default function Project() {
     const p = new ProjectPage(ref.current!);
     page.current = p;
     p.wire(() => ctx.current.t, (to) => router.push(to));
+    const unroute = routeLinks(ref.current!, (to) => router.push(to));
     const show = () => {
       if (shown.current === location.hash) return;
       shown.current = location.hash;
@@ -313,6 +315,7 @@ export default function Project() {
       removeEventListener("hashchange", show);
       removeEventListener("popstate", show);
       document.removeEventListener("click", later);
+      unroute();
       keepTitle.disconnect();
       title.current = "";
       p.destroy();

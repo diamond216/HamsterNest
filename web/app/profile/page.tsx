@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Stub from "@/components/pages/Stub";
+import Profile from "@/components/pages/Profile";
 
 export const metadata: Metadata = { title: "Profile · Hamster Nest" };
 
 export default function Page() {
-  return <Stub title="Profile" back />;
+  return <Profile />;
 }
