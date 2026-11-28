@@ -68,7 +68,7 @@ window.NestFeed = (function () {
     };
     const open = (c, w) => {
       const more = $(".pc__more", c);
-      more.innerHTML = `<p class="bl">${esc(w.blurb)}</p><p class="fx">${esc(w.genre)} · Runs on ${esc(w.platforms.join(", "))}</p><p class="lu"><i></i>Latest update</p><p class="ut">${esc(w.update.what)}</p>`;
+      more.innerHTML = `<p class="bl">${esc(w.blurb)}</p><p class="fx">${esc(w.genre)}</p><p class="lu"><i></i>Latest update</p><p class="ut">${esc(w.update.what)}</p>`;
       thai(more);
       c.style.setProperty("--ch", `${c.offsetHeight + 16}px`);
       c.classList.add("s-open");

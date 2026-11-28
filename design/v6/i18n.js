@@ -60,7 +60,6 @@ window.NestI18n = (function () {
   const P = [
     [/^(.+) \(opens in a new tab\)$/, (m) => `${tr(m[1]) || m[1]} ${TAB}`],
     [/^(.+) · Hamster Nest$/, (m) => `${tr(m[1]) || m[1]} · Hamster Nest`],
-    [/^(.+) · Runs on (.+)$/, (m) => `${tr(m[1]) || m[1]} · ใช้งานบน ${m[2]}`],
     [/^All followed \((\d+)\)$/, (m) => `ที่ติดตามทั้งหมด (${m[1]})`],
     [/^(\d+) (projects?|logs?)$/, (m) => `${m[1]} ${/^p/.test(m[2]) ? "โปรเจกต์" : "บันทึก"}`],
     [/^Show (\d+) (projects?|logs?)$/, (m) => `แสดง ${m[1]} ${/^p/.test(m[2]) ? "โปรเจกต์" : "บันทึก"}`],
