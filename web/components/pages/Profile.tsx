@@ -12,6 +12,7 @@ import { myPic } from "@/components/atoms";
 import { cardHtml, esc, th } from "@/lib/card-html";
 import { wireCards } from "@/lib/card-plate";
 import { routeLinks, watchHash } from "@/lib/route-links";
+import { fwd } from "@/lib/motion";
 
 type T = (s: string) => string;
 type Ctx = { t: T; signedIn: boolean; me: MeData };
@@ -210,7 +211,7 @@ export default function Profile() {
     const p = new ProfilePage(ref.current!, () => ctx.current);
     page.current = p;
     p.wire();
-    const unroute = routeLinks(ref.current!, (to) => router.push(to));
+    const unroute = routeLinks(ref.current!, (to) => router.push(to, { transitionTypes: fwd() }));
     const show = () => {
       if (shown.current === location.hash) return;
       let [h, tab] = decodeURIComponent(location.hash.slice(1)).split("/");

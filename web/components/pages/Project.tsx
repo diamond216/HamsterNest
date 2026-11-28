@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useNest } from "@/lib/nest";
 import { works, tiers, type Work } from "@/lib/data/works";
@@ -15,6 +15,8 @@ import { hue } from "@/lib/session";
 import { myPic } from "@/components/atoms";
 import { hasThai } from "@/lib/i18n";
 import { routeLinks } from "@/lib/route-links";
+import { motionOn, fwd, E, D } from "@/lib/motion";
+import { takeMorph } from "@/lib/morph";
 
 type T = (s: string) => string;
 type Ctx = { t: T; userName: string; pic: [string, boolean] };
@@ -30,7 +32,7 @@ const wb = (s: string) => esc(s).replace(s.includes("@") ? /@/ : /([\/.])/g, s.i
 const th = (s: string) => (hasThai(s) ? ' lang="th"' : "");
 const ic = (k: Parameters<typeof icHtml>[0]) => icHtml(k);
 const isPhone = () => innerWidth < 900;
-const calmNow = () => document.documentElement.classList.contains("calm") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calmNow = () => !motionOn();
 const dday = (when: string) => { if (!(when in DAYS)) return ""; const d = new Date(); d.setDate(d.getDate() - DAYS[when]); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
 const rankIcon = (id: string, size = 16) => `<img class="rki" src="${asset(`/img/rank-${id}.png`)}" srcset="${asset(`/img/rank-${id}@2x.png`)} 2x" width="${size}" height="${size}" alt="" decoding="async">`;
 const href = (p: string) => esc(BASE + p);
@@ -41,12 +43,11 @@ function face(name: string, c: Ctx) {
 }
 
 function previewFor(box: HTMLElement, work: Work): Preview {
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (work.video) {
     const v = Object.assign(document.createElement("video"), { src: work.video, muted: true, loop: true, playsInline: true, preload: "none", className: "pv" });
     box.appendChild(v);
     return {
-      start: () => { v.classList.add("pv--on"); return calm ? Promise.resolve(false) : v.play().then(() => true, () => false); },
+      start: () => { v.classList.add("pv--on"); return calmNow() ? Promise.resolve(false) : v.play().then(() => true, () => false); },
       stop: () => { v.pause(); v.classList.remove("pv--on"); },
       progress: () => (v.duration ? Math.min(1, v.currentTime / v.duration) : 0),
     };
@@ -57,7 +58,7 @@ function previewFor(box: HTMLElement, work: Work): Preview {
   let i = 0, timer = 0, t = 0;
   return {
     start() {
-      if (calm) { layer.innerHTML = draw(work, 1); layer.classList.add("pv--on"); return; }
+      if (calmNow()) { layer.innerHTML = draw(work, 1); layer.classList.add("pv--on"); return; }
       const step = () => { i = (i % (work.frames - 1)) + 1; t = performance.now(); layer.innerHTML = draw(work, i); layer.classList.add("pv--on"); };
       step(); timer = window.setInterval(step, 700);
     },
@@ -152,7 +153,13 @@ class ProjectPage {
       gal.querySelectorAll(":scope > :not(.gal__art):not(.gal__play):not(.gal__nav):not(.gal__count):not(.gal__prog)").forEach((e) => e.remove());
       this.at = Math.max(0, Math.min(SLIDES.length - 1, i));
       const s = SLIDES[this.at];
+      const old = art.childElementCount && !calmNow() ? (art.cloneNode(true) as HTMLElement) : null;
       art.innerHTML = draw(bare, s.frame);
+      if (old) {
+        old.className = "gal__old";
+        art.after(old);
+        old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D.medium, easing: E.soft, fill: "forwards" }).finished.then(() => old.remove(), () => {});
+      }
       play.hidden = !s.clip;
       if (s.clip) {
         this.preview = previewFor(gal, bare);
@@ -285,11 +292,11 @@ export default function Project() {
   ctx.current = { t, userName: user.name, pic: myPic(me) };
   const pic = ctx.current.pic.join("|");
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const p = new ProjectPage(ref.current!);
     page.current = p;
-    p.wire(() => ctx.current.t, (to) => router.push(to));
-    const unroute = routeLinks(ref.current!, (to) => router.push(to));
+    p.wire(() => ctx.current.t, (to) => router.push(to, { transitionTypes: fwd() }));
+    const unroute = routeLinks(ref.current!, (to) => router.push(to, { transitionTypes: fwd() }));
     const show = () => {
       if (shown.current === location.hash) return;
       shown.current = location.hash;
@@ -299,6 +306,7 @@ export default function Project() {
       document.title = title.current;
       const ups = part === "updates" && document.getElementById("updates");
       scrollTo({ top: ups ? ups.getBoundingClientRect().top + scrollY - 72 : 0, behavior: "auto" });
+      takeMorph(ref.current!.querySelector<HTMLElement>(".gal"));
     };
     const later = (e: MouseEvent) => {
       const a = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;

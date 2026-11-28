@@ -6,6 +6,7 @@ import { works, type Work } from "@/lib/data/works";
 import { SampleDetails } from "@/lib/data/details";
 import { draw } from "@/lib/art";
 import { Paths, asset } from "@/lib/paths";
+import { fwd } from "@/lib/motion";
 
 type Post = { w: Work; when: string; title: string; excerpt: string; days: number; order: number; ratio: [number, number] | null; frame: number };
 
@@ -54,7 +55,7 @@ export default function Devlogs() {
     const a = (e.target as Element).closest<HTMLAnchorElement>("a.lc[data-go]");
     if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    router.push(a.dataset.go!);
+    router.push(a.dataset.go!, { transitionTypes: fwd() });
   };
   return (
     <div id="feed" onClick={go}>

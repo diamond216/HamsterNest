@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/NestLink";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useNest } from "@/lib/nest";
@@ -14,6 +14,8 @@ import { ROOMS, SORTS, defaultText, matches, sortWorks, type Filter, type SortKe
 import { wireCards } from "@/lib/card-plate";
 import { readFeedState, restoreScroll, watchFeedState } from "@/lib/feed-state";
 import { RankIcon } from "./atoms";
+import { motionOn, E, D } from "@/lib/motion";
+import { reveal } from "@/lib/reveal";
 
 type T = (s: string) => string;
 export type FeedConfig<I> = {
@@ -88,6 +90,7 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
   const tRef = useRef(t);
   tRef.current = t;
   const hv = useRef<ReturnType<typeof wireCards> | null>(null);
+  const fade = useRef(false);
 
   useEffect(() => {
     const P = new URLSearchParams(location.search);
@@ -122,10 +125,11 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
   useEffect(() => {
     if (!ready) return;
     if (firstQ.current) { firstQ.current = false; return; }
+    fade.current = true; reveal.settle();
     gen.current++; setSkel(0); setShown(per());
   }, [q, ready]);
 
-  const change = (fn: (x: Omit<Filter, "q">) => Omit<Filter, "q">) => { gen.current++; setSkel(0); setShown(per()); setF(fn); };
+  const change = (fn: (x: Omit<Filter, "q">) => Omit<Filter, "q">) => { fade.current = true; reveal.settle(); gen.current++; setSkel(0); setShown(per()); setF(fn); };
 
   useEffect(() => {
     const el = chipsRef.current; if (!el) return;
@@ -151,6 +155,13 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
   const visible = useMemo(() => list.slice(0, shown), [list, shown]);
 
   useLayoutEffect(() => { hv.current?.hide(); }, [visible, lang]);
+
+  useLayoutEffect(() => {
+    if (!fade.current) return;
+    fade.current = false;
+    const g = gridRef.current;
+    if (g && motionOn()) g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D.short, easing: E.soft });
+  }, [list]);
 
   useLayoutEffect(() => {
     const g = gridRef.current;

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/NestLink";
 import { useEffect, useRef } from "react";
 import { useNest } from "@/lib/nest";
 import { theme, lang as langPref, type ThemePick } from "@/lib/prefs";

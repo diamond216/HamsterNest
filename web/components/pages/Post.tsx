@@ -12,6 +12,7 @@ import { Session, ME } from "@/lib/session";
 import { cardHtml, esc, th } from "@/lib/card-html";
 import { Guide } from "@/lib/guide";
 import { routeLinks } from "@/lib/route-links";
+import { fwd } from "@/lib/motion";
 
 type T = (s: string) => string;
 type Member = { name: string; role: string; you?: boolean };
@@ -355,7 +356,7 @@ export default function Post() {
   useEffect(() => {
     const g = new Guide(() => tRef.current);
     guide.current = g;
-    const unroute = routeLinks(ref.current!, (to) => router.push(to));
+    const unroute = routeLinks(ref.current!, (to) => router.push(to, { transitionTypes: fwd() }));
     const hash = () => { if (page.current) g.fromHash(); };
     addEventListener("hashchange", hash);
     return () => { removeEventListener("hashchange", hash); unroute(); g.destroy(); guide.current = null; };

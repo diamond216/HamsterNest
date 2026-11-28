@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/NestLink";
 import { useNest } from "@/lib/nest";
 import { Paths } from "@/lib/paths";
 
