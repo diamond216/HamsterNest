@@ -395,8 +395,6 @@ html:not(.calm) .sortd__menu:not([hidden]){animation:sd-down var(--dur-short) va
   .tabs2{position:fixed;top:var(--top);left:0;right:0;z-index:35;display:grid;grid-template-columns:1fr 1fr;height:44px;background:var(--page);border-bottom:1px solid var(--line);transition:transform var(--dur-short) var(--ease-move)}
   .tabs2 a{display:grid;place-items:center;padding:0 8px;text-align:center;font:500 15px/1 var(--f);color:var(--t3);border-bottom:2px solid transparent}
   .tabs2 a[aria-current]{color:var(--t1);border-color:var(--t1)}
-  body.ph .main{padding-top:calc(var(--top) + 44px)}
-  body.ph .chips{top:calc(var(--top) + 44px)}
   body.scr-down .tabs2{transform:translateY(calc(-100% - 1px))}
   body.scr-down .chips{position:relative;top:auto}
   body.detail .tabs2{display:none}
