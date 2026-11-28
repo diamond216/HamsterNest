@@ -170,6 +170,8 @@ body.m-drawer.ph .drawer-extra{display:block}
 .lk{display:flex;align-items:center;gap:12px;padding:6px 0}
 .lk .li{width:32px;height:32px;border-radius:8px;background:var(--raised);display:grid;place-items:center;flex:none;color:var(--t2)}
 .lk .li svg{width:16px;height:16px}
+.lk .li .ico[style]{color:var(--bc)}
+[data-theme=dark] .lk .li .ico[style]{color:var(--bcd,var(--t1))}
 .lk b{display:block;font:500 14px/1.4 var(--f)}
 .lk span span{display:block;font-size:13px;color:var(--t3)}
 .tm{display:flex;align-items:center;justify-content:space-between;min-height:32px;font:500 14px/1.4 var(--f)}
