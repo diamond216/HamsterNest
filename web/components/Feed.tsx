@@ -34,7 +34,7 @@ export type FeedConfig<I> = {
 type Saved = { shown?: number; y?: number; tab?: string; ranks?: string[]; sort?: string };
 
 const isPhone = () => innerWidth < 900;
-const ROOM_ICON: Partial<Record<Tab, string>> = { Game: "game", Web: "web", IoT: "iot" };
+const ROOM_ICON: Partial<Record<Tab, string>> = { Game: "game", Web: "web", IoT: "iot", Idea: "idea" };
 const RoomIcon = ({ r }: { r: Tab }) => ROOM_ICON[r] ? <img className="rki" src={asset(`/img/room-${ROOM_ICON[r]}.png`)} srcSet={`${asset(`/img/room-${ROOM_ICON[r]}@2x.png`)} 2x`} width={16} height={16} alt="" decoding="async" /> : null;
 const tierName = (id: TierId) => tiers.find((x) => x.id === id)!.name;
 
