@@ -403,7 +403,8 @@ html:not(.calm) .sortd__menu:not([hidden]){animation:sd-down var(--dur-short) va
   .tabs2 a{display:grid;place-items:center;padding:0 8px;text-align:center;font:500 15px/1 var(--f);color:var(--t3);border-bottom:2px solid transparent}
   .tabs2 a[aria-current]{color:var(--t1);border-color:var(--t1)}
   body.scr-down .tabs2{transform:translateY(calc(-100% - 1px))}
-  body.scr-down .chips{position:relative;top:auto}
+  .chips{transition:transform var(--dur-short) var(--ease-move)}
+  body.scr-down .chips:not(:focus-within){transform:translateY(calc(-100% - 1px))}
   body.detail .tabs2{display:none}
   body.ph.detail .main{padding-top:var(--top)}
   body.m-drawer.ph.signed .dacct{display:block;padding:0 0 8px;margin-bottom:16px;border-bottom:1px solid var(--line)}
