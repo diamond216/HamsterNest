@@ -436,10 +436,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   <span className="acct-wrap">{acctBtn("acct")}</span>
                 </>
               ) : (
-                <>
-                  <a className="btn btn--ghost" href="#" data-in="">{t("Log in")}</a>
-                  <a className="btn btn--ink" href="#" data-in="">{t("Sign up")}</a>
-                </>
+                <a className="btn btn--ghost" href="#" data-in="">{t("Log in")}</a>
               )}
             </div>
           </>
@@ -483,7 +480,6 @@ export function Shell({ children }: { children: ReactNode }) {
                 {!signedIn && (
                   <div style={{ display: "flex", gap: 8, padding: 12 }}>
                     <a className="btn btn--line" href="#" data-in="" style={{ flex: 1 }}>{t("Log in")}</a>
-                    <a className="btn btn--acc" href="#" data-in="" style={{ flex: 1 }}>{t("Sign up")}</a>
                   </div>
                 )}
               </div>

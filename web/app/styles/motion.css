@@ -30,6 +30,20 @@ html.vt-theme::view-transition-new(nest-tb),html.vt-theme::view-transition-new(n
 
 :is(.btn,.ibtn,.backl,.heart,.chip){transition:background-color var(--dur-short) var(--ease-soft),border-color var(--dur-short) var(--ease-soft),color var(--dur-short) var(--ease-soft),scale var(--dur-short) var(--ease-move)}
 :is(.btn,.backl,.heart,.chip):not(:disabled):active{scale:.98}
+.chips .chip{transition:background-color var(--dur-short) var(--ease-soft),border-color var(--dur-short) var(--ease-soft),color var(--dur-medium) var(--ease-soft),scale var(--dur-short) var(--ease-move),translate var(--dur-short) var(--ease-move),box-shadow var(--dur-short) var(--ease-soft)}
+.chips__g::before{transition:background-color var(--dur-short) var(--ease-soft),translate var(--dur-short) var(--ease-move),box-shadow var(--dur-short) var(--ease-soft)}
+@media (hover:hover) and (pointer:fine){
+  .chips .chip:not(:disabled):hover{translate:0 calc(var(--nudge) / -2);box-shadow:var(--lift-shadow)}
+  .chips .chip[aria-pressed=true]:hover{box-shadow:none}
+  .chips__g:has(.chip[aria-pressed=true]:hover)::before{translate:0 calc(var(--nudge) / -2);background:color-mix(in srgb,var(--t1) 82%,var(--page));box-shadow:var(--lift-shadow)}
+  @supports not (anchor-name:--a){.chips .chip[aria-pressed=true]:hover{background:color-mix(in srgb,var(--t1) 82%,var(--page));box-shadow:var(--lift-shadow)}}
+  .chips .chip[data-room]:hover .rki{animation:chip-shake var(--dur-long) var(--ease-soft)}
+  .chips .chip[data-rank]:hover .rki{animation:chip-spin var(--dur-hero) var(--ease-move)}
+}
+@keyframes chip-shake{20%{rotate:-14deg}40%{rotate:11deg}60%{rotate:-7deg}80%{rotate:3deg}}
+@keyframes chip-spin{to{rotate:360deg}}
+html.calm .chips .chip,html.calm .chips__g::before{translate:none!important}
+html.calm .chips .chip .rki{animation:none!important}
 .ibtn:not(:disabled):active{scale:.96}
 .sortd__o{transition:background-color var(--dur-short) var(--ease-soft)}
 .backl svg{transition:translate var(--dur-short) var(--ease-move)}

@@ -4,7 +4,7 @@ import Link from "@/components/NestLink";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useNest } from "@/lib/nest";
-import { Paths } from "@/lib/paths";
+import { Paths, asset } from "@/lib/paths";
 import { search } from "@/lib/search";
 import { tiers, works, type TierId, type Work } from "@/lib/data/works";
 import { draw } from "@/lib/art";
@@ -34,6 +34,8 @@ export type FeedConfig<I> = {
 type Saved = { shown?: number; y?: number; tab?: string; ranks?: string[]; sort?: string };
 
 const isPhone = () => innerWidth < 900;
+const ROOM_ICON: Partial<Record<Tab, string>> = { Game: "game", Web: "web", IoT: "iot" };
+const RoomIcon = ({ r }: { r: Tab }) => ROOM_ICON[r] ? <img className="rki" src={asset(`/img/room-${ROOM_ICON[r]}.png`)} srcSet={`${asset(`/img/room-${ROOM_ICON[r]}@2x.png`)} 2x`} width={16} height={16} alt="" decoding="async" /> : null;
 const tierName = (id: TierId) => tiers.find((x) => x.id === id)!.name;
 
 function Card({ w, i, did, t }: { w: Work; i: number; did: string; t: T }) {
@@ -91,6 +93,11 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
   tRef.current = t;
   const hv = useRef<ReturnType<typeof wireCards> | null>(null);
   const fade = useRef(false);
+  const slideFrom = useRef<{ g: HTMLElement; l: number; w: number } | null>(null);
+  const slide = (b: HTMLElement) => {
+    const g = b.parentElement, on = g?.querySelector<HTMLElement>(".chip[aria-pressed=true]");
+    slideFrom.current = g && on && on !== b && motionOn() ? { g, l: on.offsetLeft, w: on.offsetWidth } : null;
+  };
 
   useEffect(() => {
     const P = new URLSearchParams(location.search);
@@ -120,6 +127,14 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
       document.documentElement.style.scrollPaddingTop = "";
     };
   }, []);
+
+  useLayoutEffect(() => {
+    const from = slideFrom.current; slideFrom.current = null;
+    const on = from?.g.querySelector<HTMLElement>(".chip[aria-pressed=true]");
+    if (!from || !on || !from.g.animate) return;
+    const box = (l: number, w: number) => ({ left: `${l}px`, right: "auto", width: `${w - 2}px` });
+    try { from.g.animate([box(from.l, from.w), box(on.offsetLeft, on.offsetWidth)], { duration: D.medium, easing: E.move, pseudoElement: "::before" }); } catch {}
+  }, [f.tab, f.ranks]);
 
   const firstQ = useRef(true);
   useEffect(() => {
@@ -234,15 +249,15 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
       <div className="chips" role="toolbar" aria-label={t("Categories and ranks")} ref={chipsRef}>
         <div className="chips__g" role="group" aria-label={t("Categories")}>
           {(["All", ...ROOMS] as Tab[]).map((r) => (
-            <button key={r} type="button" className="chip" data-room={r} aria-pressed={f.tab === r} onClick={() => change((x) => ({ ...x, tab: r }))}>{t(r === "All" ? "All categories" : r)}</button>
+            <button key={r} type="button" className="chip" data-room={r} aria-pressed={f.tab === r} onClick={(e) => { slide(e.currentTarget); change((x) => ({ ...x, tab: r })); }}><RoomIcon r={r} />{t(r === "All" ? "All categories" : r)}</button>
           ))}
         </div>
         {!cfg.noRank && (
           <div className="chips__g chips__g--rk" role="group" aria-label={t("Ranks")}>
-            <button type="button" className="chip" data-rank="all" aria-pressed={!f.ranks.length} onClick={() => { if (f.ranks.length) change((x) => ({ ...x, ranks: [] })); }}>{t("All ranks")}</button>
+            <button type="button" className="chip" data-rank="all" aria-pressed={!f.ranks.length} onClick={(e) => { slide(e.currentTarget); if (f.ranks.length) change((x) => ({ ...x, ranks: [] })); }}>{t("All ranks")}</button>
             {tiers.map((x) => (
               <button key={x.id} type="button" className="chip" data-rank={x.id} aria-pressed={f.ranks.includes(x.id)}
-                onClick={() => { if (!(f.ranks.length === 1 && f.ranks[0] === x.id)) change((y) => ({ ...y, ranks: [x.id] })); }}>
+                onClick={(e) => { slide(e.currentTarget); if (!(f.ranks.length === 1 && f.ranks[0] === x.id)) change((y) => ({ ...y, ranks: [x.id] })); }}>
                 <RankIcon id={x.id} />{t(x.name)}
               </button>
             ))}

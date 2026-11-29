@@ -95,7 +95,6 @@ export default function Settings() {
             </div>
             <div className="set__acts">
               <button type="button" className="btn btn--line" data-in="">{t("Log in")}</button>
-              <button type="button" className="btn btn--ink" data-in="">{t("Sign up")}</button>
             </div>
           </div>
         )}
