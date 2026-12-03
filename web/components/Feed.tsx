@@ -4,7 +4,7 @@ import Link from "@/components/NestLink";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useNest } from "@/lib/nest";
-import { Paths, asset } from "@/lib/paths";
+import { Paths } from "@/lib/paths";
 import { search } from "@/lib/search";
 import { tiers, works, type TierId, type Work } from "@/lib/data/works";
 import { draw } from "@/lib/art";
@@ -34,8 +34,6 @@ export type FeedConfig<I> = {
 type Saved = { shown?: number; y?: number; tab?: string; ranks?: string[]; sort?: string };
 
 const isPhone = () => innerWidth < 900;
-const ROOM_ICON: Partial<Record<Tab, string>> = { Game: "game", Web: "web", IoT: "iot", Idea: "idea" };
-const RoomIcon = ({ r }: { r: Tab }) => ROOM_ICON[r] ? <img className="rki" src={asset(`/img/room-${ROOM_ICON[r]}.png`)} srcSet={`${asset(`/img/room-${ROOM_ICON[r]}@2x.png`)} 2x`} width={16} height={16} alt="" decoding="async" /> : null;
 const tierName = (id: TierId) => tiers.find((x) => x.id === id)!.name;
 
 function Card({ w, i, did, t }: { w: Work; i: number; did: string; t: T }) {
@@ -249,7 +247,7 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
       <div className="chips" role="toolbar" aria-label={t("Categories and ranks")} ref={chipsRef}>
         <div className="chips__g" role="group" aria-label={t("Categories")}>
           {(["All", ...ROOMS] as Tab[]).map((r) => (
-            <button key={r} type="button" className="chip" data-room={r} aria-pressed={f.tab === r} onClick={(e) => { slide(e.currentTarget); change((x) => ({ ...x, tab: r })); }}><RoomIcon r={r} />{t(r === "All" ? "All categories" : r)}</button>
+            <button key={r} type="button" className="chip" data-room={r} aria-pressed={f.tab === r} onClick={(e) => { slide(e.currentTarget); change((x) => ({ ...x, tab: r })); }}>{t(r === "All" ? "All categories" : r)}</button>
           ))}
         </div>
         {!cfg.noRank && (

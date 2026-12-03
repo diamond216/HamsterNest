@@ -2,14 +2,14 @@ import { tiers, type Work } from "./data/works";
 import { draw } from "./art";
 import { icHtml } from "./icons";
 import { hasThai } from "./i18n";
-import { Paths, BASE, asset } from "./paths";
+import { Paths, BASE } from "./paths";
 
 type T = (s: string) => string;
 export type CardOpts = { noRank?: boolean; upd?: string; href?: string | null; room?: string };
 
 export const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 export const th = (s: string) => (hasThai(s) ? ' lang="th"' : "");
-const rankIcon = (id: string, size = 16) => `<img class="rki" src="${asset(`/img/rank-${id}.png`)}" srcset="${asset(`/img/rank-${id}@2x.png`)} 2x" width="${size}" height="${size}" alt="" decoding="async">`;
+const rankIcon = (id: string, size = 16) => `<span class="rkd" data-tier="${id}" style="--s:${size}px" aria-hidden="true"></span>`;
 
 let seq = 0;
 

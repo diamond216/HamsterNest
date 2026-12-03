@@ -8,7 +8,7 @@ import { SampleDetails } from "@/lib/data/details";
 import { draw } from "@/lib/art";
 import { brandOf, brandIcon } from "@/lib/brands";
 import { icHtml } from "@/lib/icons";
-import { Paths, BASE, asset } from "@/lib/paths";
+import { Paths, BASE } from "@/lib/paths";
 import { Back } from "@/lib/back";
 import { NestHistory } from "@/lib/history";
 import { hue } from "@/lib/session";
@@ -34,7 +34,7 @@ const ic = (k: Parameters<typeof icHtml>[0]) => icHtml(k);
 const isPhone = () => innerWidth < 900;
 const calmNow = () => !motionOn();
 const dday = (when: string) => { if (!(when in DAYS)) return ""; const d = new Date(); d.setDate(d.getDate() - DAYS[when]); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
-const rankIcon = (id: string, size = 16) => `<img class="rki" src="${asset(`/img/rank-${id}.png`)}" srcset="${asset(`/img/rank-${id}@2x.png`)} 2x" width="${size}" height="${size}" alt="" decoding="async">`;
+const rankIcon = (id: string, size = 16) => `<span class="rkd" data-tier="${id}" style="--s:${size}px" aria-hidden="true"></span>`;
 const href = (p: string) => esc(BASE + p);
 
 function face(name: string, c: Ctx) {
