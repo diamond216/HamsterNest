@@ -3,38 +3,36 @@ import { D, motionOn } from "./motion";
 import type { Work } from "./data/works";
 
 const $ = <E extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<E & Element>(s) as E | null;
-const esc = (s: string) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 
-export function wireCards(grid: HTMLElement, t: () => (s: string) => string) {
+export function wireCards(grid: HTMLElement) {
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
   const still = () => !motionOn();
   const rich = () => fine.matches && innerWidth >= 600;
-  let cur: HTMLElement | null = null, how = "", t1 = 0, t2 = 0, vid: HTMLVideoElement | null = null, drag: HTMLElement | null = null;
+  let cur: HTMLElement | null = null, how = "", t1 = 0, vid: HTMLVideoElement | null = null, drag: HTMLElement | null = null;
   const ac = new AbortController(), sig = { signal: ac.signal };
+  const outs = new WeakMap<HTMLElement, number>();
 
+  const later = (fn: () => void) => { if (still()) { fn(); return 0; } return window.setTimeout(fn, D.short); };
   const stopVid = () => {
     clearTimeout(t1);
-    if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); vid.remove(); vid = null; }
-    if (cur) { cur.classList.remove("v-play"); $(".pc__prog", cur)?.remove(); }
-  };
-  const later = (fn: () => void) => { if (still()) fn(); else window.setTimeout(fn, D.short); };
-  const settle = (c: HTMLElement) => later(() => {
-    if (c.classList.contains("s-open")) return;
-    c.classList.remove("s-up");
-    const m = $(".pc__more", c); if (m) m.innerHTML = "";
-  });
-  const shut = () => {
-    clearTimeout(t2); stopVid();
-    if (!cur) return;
-    cur.classList.remove("s-open");
-    settle(cur);
+    const v = vid, pr = cur ? $(".pc__prog", cur) : null;
+    vid = null;
+    cur?.classList.remove("v-play");
+    v?.classList.remove("on");
+    pr?.classList.remove("on");
+    later(() => {
+      if (v) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); }
+      pr?.remove();
+    });
   };
   const hide = () => {
-    const c = cur, was = !!c?.classList.contains("s-open");
-    shut(); cur = null; how = "";
+    const c = cur;
+    stopVid(); cur = null; how = "";
     if (!c) return;
-    const off = () => { if (c !== cur) c.classList.remove("s-hl"); };
-    if (was) later(off); else off();
+    c.classList.remove("s-hl");
+    c.classList.add("s-out");
+    clearTimeout(outs.get(c));
+    outs.set(c, later(() => c.classList.remove("s-out")));
   };
   const startVid = (c: HTMLElement, w: Work) => {
     const pic = $(".pc__pic", c); if (!pic || !w.video || still()) return;
@@ -51,26 +49,14 @@ export function wireCards(grid: HTMLElement, t: () => (s: string) => string) {
     v.addEventListener("playing", () => {
       if (v !== vid) return;
       v.classList.add("on"); c.classList.add("v-play");
-      if (!$(".pc__prog", pic)) pic.insertAdjacentHTML("beforeend", '<span class="pc__prog" aria-hidden="true"><i></i><b></b></span>');
+      $(".pc__prog", pic)?.remove();
+      pic.insertAdjacentHTML("beforeend", '<span class="pc__prog" aria-hidden="true"><i></i><b></b></span>');
+      const pr = $(".pc__prog", pic)!;
+      void pr.offsetWidth;
+      pr.classList.add("on");
       tick();
     }, { once: true });
     v.play().catch(() => {});
-  };
-  const edge = () => Math.max(0, ...[".tb", ".tabs2", ".chips"].map((q) => { const e = $(q); return e && e.offsetParent !== null ? e.getBoundingClientRect().bottom : 0; }));
-  const place = (c: HTMLElement) => {
-    const r = c.getBoundingClientRect(), h = ($(".pc__mc", c)?.offsetHeight || 0) + 8;
-    c.classList.toggle("s-up", r.bottom + h > innerHeight && r.top - h >= edge() + 6);
-  };
-  const open = (c: HTMLElement, w: Work) => {
-    const more = $(".pc__more", c); if (!more) return;
-    const tr = t(), th = document.documentElement.lang === "th";
-    const p = (cls: string, s: string, raw = false) => `<p class="${cls}"${th && /[฀-๿]/.test(tr(s)) ? ' lang="th"' : ""}>${raw ? s : esc(tr(s))}</p>`;
-    more.innerHTML = `<span class="pc__mw"><span class="pc__mc">${p("bl", w.blurb) + p("fx", w.genre) + p("lu", `<i></i>${esc(tr("Latest update"))}`, true) + p("ut", w.update.what)}</span></span>`;
-    c.style.setProperty("--ch", `${c.offsetHeight + 16}px`);
-    place(c);
-    const mc = $(".pc__mc", c);
-    if (mc) { mc.style.transition = "none"; void mc.offsetWidth; mc.style.transition = ""; }
-    c.classList.add("s-open");
   };
   const live = () => (cur && vid && cur.classList.contains("v-play") ? vid : null);
   const toggle = () => { const v = live(); if (!v) return; if (v.paused || v.ended) v.play().catch(() => {}); else v.pause(); };
@@ -81,16 +67,14 @@ export function wireCards(grid: HTMLElement, t: () => (s: string) => string) {
     hide();
     const w = workOf(c.dataset.id); if (!w) return;
     cur = c; how = mode;
-    const cw = c.offsetWidth, ch = c.offsetHeight;
-    if (cw && ch) { c.style.setProperty("--sx", String(cw / (cw + 16))); c.style.setProperty("--sy", String(ch / (ch + 16))); }
+    c.classList.remove("s-out");
     if (mode === "mouse") c.classList.add("s-hl");
     t1 = window.setTimeout(() => { if (cur === c) startVid(c, w); }, 300);
-    t2 = window.setTimeout(() => { if (cur === c) open(c, w); }, 500);
   };
   const card = (e: Event) => (e.target as Element | null)?.closest?.<HTMLElement>(".pc") || null;
 
   grid.addEventListener("pointerover", (e) => {
-    if (e.pointerType !== "mouse" || !rich()) return;
+    if (e.pointerType !== "mouse" || !rich() || st) return;
     const c = card(e); if (c && grid.contains(c) && !c.classList.contains("pc--sk")) start(c, "mouse");
   }, sig);
   grid.addEventListener("pointerout", (e) => { const c = card(e); if (c && c === cur && how === "mouse" && !c.contains(e.relatedTarget as Node | null)) hide(); }, sig);
@@ -108,9 +92,7 @@ export function wireCards(grid: HTMLElement, t: () => (s: string) => string) {
   grid.addEventListener("pointerup", endDrag, sig);
   grid.addEventListener("pointercancel", endDrag, sig);
   grid.addEventListener("click", (e) => {
-    const el = e.target as Element;
-    if (el.closest(".pc__prog")) { e.preventDefault(); return; }
-    const m = el.closest(".pc__more"); if (m) $<HTMLAnchorElement>(".pc__link", m.closest(".pc")!)?.click();
+    if ((e.target as Element).closest(".pc__prog")) e.preventDefault();
   }, sig);
   grid.addEventListener("keydown", (e) => {
     const l = (e.target as Element).closest(".pc__link"), v = live(); if (!l || !v || !cur!.contains(l) || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -120,24 +102,25 @@ export function wireCards(grid: HTMLElement, t: () => (s: string) => string) {
   }, sig);
   grid.addEventListener("focusout", (e) => { if (cur && how === "key" && !cur.contains(e.relatedTarget as Node | null)) hide(); }, sig);
 
-  let px = -1, py = -1, sf = 0;
+  let px = -1, py = -1, st = 0;
   addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { px = e.clientX; py = e.clientY; } }, { passive: true, signal: ac.signal });
   document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) px = py = -1; }, sig);
   const under = () => {
-    sf = 0;
+    st = 0;
+    if (how === "key" || drag) return;
     const el = px < 0 || !rich() ? null : document.elementFromPoint(px, py), c = el?.closest<HTMLElement>(".pc");
-    if (c && grid.contains(c) && !c.classList.contains("pc--sk")) { start(c, "mouse"); if (c === cur && c.classList.contains("s-open")) place(c); }
+    if (c && grid.contains(c) && !c.classList.contains("pc--sk")) start(c, "mouse");
     else if (how === "mouse") hide();
   };
   addEventListener("scroll", () => {
     if (drag) return;
-    if (how !== "key") { if (!sf) sf = requestAnimationFrame(under); }
-    else if (cur?.classList.contains("s-open")) place(cur);
+    clearTimeout(st);
+    st = window.setTimeout(under, D.short);
   }, { passive: true, signal: ac.signal });
   addEventListener("resize", hide, sig);
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && cur) shut(); }, sig);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && cur) stopVid(); }, sig);
   addEventListener("nest:motion", (e) => { if (!(e as CustomEvent<{ on: boolean }>).detail.on) stopVid(); }, sig);
   addEventListener("pageshow", (e) => { if (e.persisted) hide(); }, sig);
 
-  return { hide, destroy: () => { hide(); cancelAnimationFrame(sf); ac.abort(); } };
+  return { hide, destroy: () => { hide(); clearTimeout(st); ac.abort(); } };
 }

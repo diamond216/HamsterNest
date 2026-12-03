@@ -2,6 +2,7 @@ export const E = {
   soft: "cubic-bezier(.37,0,.63,1)",
   move: "cubic-bezier(.65,0,.35,1)",
   glide: "cubic-bezier(.76,0,.24,1)",
+  out: "cubic-bezier(.2,0,0,1)",
 };
 
 export const D = { short: 150, medium: 250, long: 400, hero: 600 };

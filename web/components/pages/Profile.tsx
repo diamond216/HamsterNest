@@ -72,7 +72,7 @@ class ProfilePage {
       const list = [...ws].sort(this.sort === "az" ? (a, b) => a.w.name.localeCompare(b.w.name) : this.sort === "new" ? (a, b) => ORDER.indexOf(a.w.update.when) - ORDER.indexOf(b.w.update.when) : () => 0);
       el.innerHTML = `<div class="sh" style="margin-top:16px"><h2 class="vh">${esc(t("Projects"))}</h2><span class="n">${esc(t(`${ws.length} projects · ${ws.filter((x) => x.lead).length} as lead`))}</span><span class="tools"><span>${esc(t("Sort"))}</span><select aria-label="${esc(t("Sort projects"))}">${SORTS.map(([v, l]) => `<option value="${v}"${v === this.sort ? " selected" : ""}>${esc(t(l))}</option>`).join("")}</select></span></div><div class="grid" style="--cols:${isPhone() ? 1 : 4}">${list.map((x, i) => cardHtml(x.w, i, t)).join("")}</div>`;
       const g = $(".grid", el);
-      if (g) this.plate = wireCards(g, () => this.c().t);
+      if (g) this.plate = wireCards(g);
     } else if (this.tab === "devlogs") {
       const ups = p.updates();
       el.innerHTML = `<section class="ups" aria-labelledby="pl-h"><h2 id="pl-h" class="vh">${esc(t("Dev logs"))}</h2><ol>${ups.map((u, i) => `<li><span>${i ? "" : `<span class="new">${esc(t("new"))}</span>`}<time><span class="dd">${esc(t(dday(u.when)))}</span>${esc(t(u.when))}</time></span><div><b><a href="${esc(BASE + Paths.project(u.w.id, "updates"))}">${esc(t(u.what))}</a></b><p><span${th(u.w.name)}>${esc(u.w.name)}</span> · ${esc(t(u.more))}</p></div></li>`).join("")}</ol></section>`;

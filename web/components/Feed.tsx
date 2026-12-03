@@ -41,7 +41,7 @@ function Card({ w, i, did, t }: { w: Work; i: number; did: string; t: T }) {
   const pic = draw(w, i % 7) + (w.video ? `<span class="pc__vtag">${icHtml("play")}${t("Video")}</span>` : "");
   return (
     <div className="pc" data-id={w.id}>
-      <span className="pc__hl" aria-hidden="true"><span className="sp" /><span className="pc__more" /></span>
+      <span className="pc__hl" aria-hidden="true" />
       <Link className="pc__link" href={Paths.project(w.id)} aria-describedby={did}>
         <span className="pc__pic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: pic }} />
         <span className="pc__row">
@@ -87,8 +87,6 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
   const moreRef = useRef<HTMLDivElement>(null);
   const sortRef = useRef<HTMLDivElement>(null);
   const sortBtn = useRef<HTMLButtonElement>(null);
-  const tRef = useRef(t);
-  tRef.current = t;
   const hv = useRef<ReturnType<typeof wireCards> | null>(null);
   const fade = useRef(false);
   const slideFrom = useRef<{ g: HTMLElement; l: number; w: number } | null>(null);
@@ -155,7 +153,7 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
 
   useEffect(() => {
     const g = gridRef.current; if (!g || cfg.render) return;
-    hv.current = wireCards(g, () => tRef.current);
+    hv.current = wireCards(g);
     return () => { hv.current?.destroy(); hv.current = null; };
   }, [ready]);
 
