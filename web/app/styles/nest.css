@@ -551,7 +551,7 @@ html:not(.calm) #side .press{animation:press-ring var(--dur-long) var(--ease-sof
 .pc__meta{display:block;margin-top:4px}
 .pc__row .tag{margin-top:1px}
 .pc__name:lang(th){line-height:1.75;padding-top:2px;padding-bottom:0}
-.pc__row:has(.pc__name:lang(th)) .pc__rk,.pc__row:has(.pc__name:lang(th)) .tag{margin-top:3px}
+.pc__row:has(.pc__name:lang(th)) .pc__rk,.pc__row:has(.pc__name:lang(th)) .tag{margin-top:4px}
 html.calm .pc__link,html.calm .pc__hl,html.calm .pc__pic svg{translate:none!important;scale:1!important}
 @media (prefers-reduced-motion:reduce){.pc__link,.pc__hl,.pc__pic svg{transition-property:opacity!important;translate:none!important;scale:1!important}}
 @media (prefers-reduced-motion:reduce){html.calm .pc__hl{transition:opacity var(--dur-medium) var(--ease-out)!important}}
