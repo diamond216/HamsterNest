@@ -49,8 +49,8 @@ function Card({ w, i, did, t }: { w: Work; i: number; did: string; t: T }) {
           <span className="pc__rk" title={t(rank)}><RankIcon id={w.tier} size={18} /></span>
           <span className="tag">{t(w.room)}</span>
         </span>
-        <span className="pc__by" lang={thaiLang(w.maker)}>{w.maker}</span>
-        <span className="pc__upd">{t(`Updated ${w.update.when}`)}</span>
+        <span className="pc__meta"><span className="pc__by" lang={thaiLang(w.maker)}>{w.maker}</span>
+        <span className="pc__upd">{t(`Updated ${w.update.when}`)}</span></span>
       </Link>
       <span className="vh" id={did}>{t(w.blurb)}</span>
     </div>
