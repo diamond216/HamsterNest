@@ -6,14 +6,17 @@ import { esc, th } from "./card-html";
 
 const $ = <E extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<E & Element>(s) as E | null;
 
-const BEAT = 300, GRACE = 100, MIN_W = 220, MOVE = 4, LIFT = 4, PLATE = 8, GAP = 8, POP_W = 288;
+const BEAT = 300, GRACE = 150, MIN_W = 220, MOVE = 4, LIFT = 4, PLATE = 8, GAP = 8, POP_W = 288;
 
 const popTop = () => Math.max(0, ...[".tb", ".chips"].map((s) => $(s)?.getBoundingClientRect().bottom ?? 0)) + GAP;
 
 const popHtml = (w: Work) => {
   const t = (s: string) => translate(s, currentLang());
-  const pic = t("Sample picture");
-  return `<p class="hp__name"${th(w.name)}>${esc(w.name)}</p><p class="hp__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</p><div class="hp__pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2a1 1 0 0 0-1.4 0L6 20"/></svg><span${th(pic)}>${esc(pic)}</span></div>`;
+  const frame = (n: number) => {
+    const label = t(`Sample picture ${n}`);
+    return `<div class="hp__pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2a1 1 0 0 0-1.4 0L6 20"/></svg><span${th(label)}>${esc(label)}</span></div>`;
+  };
+  return `<p class="hp__name"${th(w.name)}>${esc(w.name)}</p><p class="hp__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</p>${frame(1)}${frame(2)}`;
 };
 
 export function wireCards(grid: HTMLElement) {
@@ -114,7 +117,9 @@ export function wireCards(grid: HTMLElement) {
     const r = c.getBoundingClientRect(), lift = still() ? 0 : LIFT;
     const up = r.top - PLATE - lift + h > innerHeight && r.bottom + PLATE - lift <= innerHeight;
     const raw = up ? r.bottom + PLATE - lift - h : r.top - PLATE - lift;
-    el.style.top = `${Math.max(lo, Math.min(raw, hi - h)) - grid.getBoundingClientRect().top}px`;
+    const top = Math.max(lo, Math.min(raw, hi - h));
+    el.style.top = `${top - grid.getBoundingClientRect().top}px`;
+    el.style.setProperty("--ay", `${Math.max(20, Math.min(r.top + r.height / 2 - top, h - 20))}px`);
     const old = pop;
     pop = { el, card: c, see };
     closePop(old);
@@ -152,6 +157,9 @@ export function wireCards(grid: HTMLElement) {
     if (to && grid.contains(to) && to.closest(".pc")) return;
     clearTimeout(grace);
     if (pop) grace = window.setTimeout(hide, GRACE); else hide();
+  }, sig);
+  grid.addEventListener("pointerover", (e) => {
+    if (pop && pop.el.contains(e.target as Node)) clearTimeout(grace);
   }, sig);
   grid.addEventListener("focusin", (e) => {
     const target = e.target as Element;
