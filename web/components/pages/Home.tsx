@@ -53,7 +53,6 @@ function Hero() {
   const [ghost, setGhost] = useState<{ k: number; i: number } | null>(null);
   const [, repaint] = useReducer((x: number) => x + 1, 0);
   const hero = useRef<HTMLElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
   const flags = useRef({ stopped: true, hovered: false, focused: false, timer: 0 });
   const curRef = useRef(0);
   const [intro] = useState(() => typeof document !== "undefined" && !Back.came && motionOn());
@@ -84,13 +83,12 @@ function Hero() {
   }, [ghost]);
 
   useEffect(() => {
-    const f = flags.current, v = video.current;
+    const f = flags.current;
     f.stopped = !autoOk();
-    if (v && motionOn()) v.play().catch(() => {});
     const onVis = () => tick();
     document.addEventListener("visibilitychange", onVis);
     const onMotion = (e: Event) => {
-      if (!(e as CustomEvent<{ on: boolean }>).detail.on) { v?.pause(); f.stopped = true; tick(); }
+      if (!(e as CustomEvent<{ on: boolean }>).detail.on) { f.stopped = true; tick(); }
       repaint();
     };
     addEventListener("nest:motion", onMotion);
@@ -100,13 +98,12 @@ function Hero() {
 
   const touch = useRef<{ x: number; y: number } | null>(null);
   const f = flags.current;
-  const ok = typeof document !== "undefined" && autoOk();
-  const playing = ok ? !f.stopped : !!video.current && !video.current.paused;
-  const pauseLabel = ok ? (playing ? "Pause the slides and video" : "Play the slides and video") : (playing ? "Pause background video" : "Play background video");
+  const playing = !f.stopped;
+  const pauseLabel = playing ? "Pause the slides" : "Play the slides";
   const onPause = () => {
-    const v = video.current;
-    if (autoOk()) { f.stopped = !f.stopped; if (v) { if (f.stopped) v.pause(); else v.play().catch(() => {}); } tick(); }
-    else if (v) { if (v.paused) v.play().catch(() => {}); else v.pause(); }
+    if (!autoOk()) return;
+    flags.current.stopped = !flags.current.stopped;
+    tick();
     repaint();
   };
   const s = SLIDES[view.cur];
@@ -123,10 +120,6 @@ function Hero() {
         const p = e.changedTouches[0], dx = p.clientX - st.x, dy = p.clientY - st.y; touch.current = null;
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
       }}>
-      <video ref={video} muted loop playsInline preload="metadata" poster={asset("/hero/video/hero-poster-d.jpg")} aria-hidden="true" tabIndex={-1} onPlay={repaint} onPause={repaint}>
-        <source src={asset("/hero/video/hero-1920.mp4")} type="video/mp4" />
-        <source src={asset("/hero/video/hero-1920.webm")} type="video/webm" />
-      </video>
       <SlideImg key={`i${view.n}`} s={s} t={t} cls={view.n ? (view.anim ? " h-settle" : "") : intro ? " h-intro" : ""} />
       <SlideIn key={`t${view.n}`} s={s} t={t} cls={view.n ? (view.anim ? " h-rise" : "") : intro ? " h-rise h-first" : ""} />
       {ghost && (

@@ -1,19 +1,18 @@
 import { workOf } from "./feed";
 import { D, motionOn } from "./motion";
 import type { Work } from "./data/works";
-import { draw } from "./art";
 import { currentLang, translate } from "./i18n";
 import { esc, th } from "./card-html";
 
 const $ = <E extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<E & Element>(s) as E | null;
 
-const BEAT = 300, GRACE = 100, MIN_W = 220, MOVE = 4, LIFT = 4, PLATE = 8, GAP = 8, FLOOR = 96;
+const BEAT = 300, GRACE = 100, MIN_W = 220, MOVE = 4, LIFT = 4, PLATE = 8, GAP = 8, POP_W = 288;
 
 const popTop = () => Math.max(0, ...[".tb", ".chips"].map((s) => $(s)?.getBoundingClientRect().bottom ?? 0)) + GAP;
 
 const popHtml = (w: Work) => {
   const t = (s: string) => translate(s, currentLang());
-  return `<p class="hp__name"${th(w.name)}>${esc(w.name)}</p><p class="hp__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</p><div class="hp__pics"><span class="hp__pic">${draw(w, 1)}</span><span class="hp__pic">${draw(w, 2)}</span></div>`;
+  return `<p class="hp__name"${th(w.name)}>${esc(w.name)}</p><p class="hp__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</p>`;
 };
 
 export function wireCards(grid: HTMLElement) {
@@ -96,11 +95,12 @@ export function wireCards(grid: HTMLElement) {
   const openPop = (c: HTMLElement, w: Work) => {
     if (!popOn() || hushed === c || (pop && pop.card === c)) return;
     const gs = getComputedStyle(grid), gap = parseFloat(gs.columnGap) || 16;
-    const cols = gs.gridTemplateColumns.split(" ").length;
-    const cw = c.offsetWidth, col = Math.round(c.offsetLeft / (cw + gap));
-    const roomL = col > 0, roomR = col < cols - 1;
-    if (cw < MIN_W || (!roomL && !roomR)) { closePop(); return; }
-    const side = from === "left" ? (roomL ? "left" : "right") : (roomR ? "right" : "left");
+    const cw = c.offsetWidth, x = c.offsetLeft;
+    if (cw < MIN_W) { closePop(); return; }
+    const pref = from === "left" ? "left" : "right", alt = pref === "left" ? "right" : "left";
+    const fits = (s: string) => (s === "left" ? x - gap - POP_W >= 0 : x + cw + gap + POP_W <= grid.clientWidth);
+    const side = fits(pref) ? pref : fits(alt) ? alt : "";
+    if (!side) { closePop(); return; }
     const see = how === "key" || side !== from;
     const el = document.createElement("div");
     el.className = see ? "hp see" : "hp";
@@ -108,15 +108,8 @@ export function wireCards(grid: HTMLElement) {
     el.setAttribute("aria-hidden", "true");
     el.innerHTML = popHtml(w);
     grid.append(el);
-    el.style.left = `${side === "left" ? c.offsetLeft - gap - el.offsetWidth : c.offsetLeft + cw + gap}px`;
-    const lo = popTop(), hi = innerHeight - GAP, pics = $(".hp__pics", el)!;
-    let h = el.offsetHeight;
-    if (h > hi - lo) {
-      const full = pics.clientWidth, nudge = parseFloat(getComputedStyle(pics).rowGap) || 0;
-      const pw = Math.max(FLOOR, Math.min(full, ((pics.offsetHeight - (h - (hi - lo)) - nudge) / 2) * 16 / 9));
-      el.style.setProperty("--pw", `${pw}px`);
-      h = el.offsetHeight;
-    }
+    el.style.left = `${side === "left" ? x - gap - POP_W : x + cw + gap}px`;
+    const lo = popTop(), hi = innerHeight - GAP, h = el.offsetHeight;
     const r = c.getBoundingClientRect(), lift = still() ? 0 : LIFT;
     const up = r.top - PLATE - lift + h > innerHeight && r.bottom + PLATE - lift <= innerHeight;
     const raw = up ? r.bottom + PLATE - lift - h : r.top - PLATE - lift;
@@ -149,14 +142,13 @@ export function wireCards(grid: HTMLElement) {
   grid.addEventListener("pointerover", (e) => {
     if (e.pointerType !== "mouse" || !rich() || st) return;
     const target = e.target as Element;
-    if (pop && pop.el.contains(target)) { if (pop.card !== cur) start(pop.card, "mouse"); else clearTimeout(grace); return; }
     const c = target.closest<HTMLElement>(".pc");
     if (c && grid.contains(c) && !c.classList.contains("pc--sk")) start(c, "mouse", mx < 0 || e.timeStamp - lt > 100 ? 0 : vx);
   }, sig);
   grid.addEventListener("pointerout", (e) => {
     if (e.pointerType !== "mouse" || how !== "mouse") return;
     const to = e.relatedTarget as Element | null;
-    if (to && grid.contains(to) && (to.closest(".pc") || (pop && pop.el.contains(to)))) return;
+    if (to && grid.contains(to) && to.closest(".pc")) return;
     clearTimeout(grace);
     if (pop) grace = window.setTimeout(hide, GRACE); else hide();
   }, sig);
