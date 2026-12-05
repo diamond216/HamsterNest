@@ -7,7 +7,9 @@ import { esc, th } from "./card-html";
 
 const $ = <E extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<E & Element>(s) as E | null;
 
-const BEAT = 300, GRACE = 100, MIN_W = 220, MOVE = 4, LIFT = 4, PLATE = 8;
+const BEAT = 300, GRACE = 100, MIN_W = 220, MOVE = 4, LIFT = 4, PLATE = 8, GAP = 8, FLOOR = 96;
+
+const popTop = () => Math.max(0, ...[".tb", ".chips"].map((s) => $(s)?.getBoundingClientRect().bottom ?? 0)) + GAP;
 
 const popHtml = (w: Work) => {
   const t = (s: string) => translate(s, currentLang());
@@ -107,9 +109,18 @@ export function wireCards(grid: HTMLElement) {
     el.innerHTML = popHtml(w);
     grid.append(el);
     el.style.left = `${side === "left" ? c.offsetLeft - gap - el.offsetWidth : c.offsetLeft + cw + gap}px`;
-    const r = c.getBoundingClientRect(), h = el.offsetHeight, lift = still() ? 0 : LIFT;
+    const lo = popTop(), hi = innerHeight - GAP, pics = $(".hp__pics", el)!;
+    let h = el.offsetHeight;
+    if (h > hi - lo) {
+      const full = pics.clientWidth, nudge = parseFloat(getComputedStyle(pics).rowGap) || 0;
+      const pw = Math.max(FLOOR, Math.min(full, ((pics.offsetHeight - (h - (hi - lo)) - nudge) / 2) * 16 / 9));
+      el.style.setProperty("--pw", `${pw}px`);
+      h = el.offsetHeight;
+    }
+    const r = c.getBoundingClientRect(), lift = still() ? 0 : LIFT;
     const up = r.top - PLATE - lift + h > innerHeight && r.bottom + PLATE - lift <= innerHeight;
-    el.style.top = `${up ? c.offsetTop + c.offsetHeight + PLATE - lift - h : c.offsetTop - PLATE - lift}px`;
+    const raw = up ? r.bottom + PLATE - lift - h : r.top - PLATE - lift;
+    el.style.top = `${Math.max(lo, Math.min(raw, hi - h)) - grid.getBoundingClientRect().top}px`;
     const old = pop;
     pop = { el, card: c, see };
     closePop(old);
