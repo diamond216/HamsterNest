@@ -12,7 +12,8 @@ const popTop = () => Math.max(0, ...[".tb", ".chips"].map((s) => $(s)?.getBoundi
 
 const popHtml = (w: Work) => {
   const t = (s: string) => translate(s, currentLang());
-  return `<p class="hp__name"${th(w.name)}>${esc(w.name)}</p><p class="hp__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</p>`;
+  const pic = t("Sample picture");
+  return `<p class="hp__name"${th(w.name)}>${esc(w.name)}</p><p class="hp__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</p><div class="hp__pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2a1 1 0 0 0-1.4 0L6 20"/></svg><span${th(pic)}>${esc(pic)}</span></div>`;
 };
 
 export function wireCards(grid: HTMLElement) {

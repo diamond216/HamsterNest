@@ -6,7 +6,7 @@ const D: Record<string, string> = {
   "See the project": "ดูโปรเจกต์", "Browse projects": "สำรวจโปรเจกต์", "Filters": "ตัวกรอง", "Projects": "โปรเจกต์", "Most updates": "อัปเดตมากที่สุด",
   "Name A to Z": "ชื่อ A ถึง Z", "Maker A to Z": "ผู้สร้าง A ถึง Z", "by Hamster Hub, a technology community": "โดย Hamster Hub ชุมชนเทคโนโลยี",
   "Contacts": "ช่องทางติดต่อ", "Phone": "โทรศัพท์", "Animations": "ภาพเคลื่อนไหว",
-  "Projects, names and numbers on this page are sample data.": "โปรเจกต์ ชื่อ และตัวเลขในหน้านี้เป็นข้อมูลตัวอย่าง",
+  "Sample picture": "ภาพตัวอย่าง", "Projects, names and numbers on this page are sample data.": "โปรเจกต์ ชื่อ และตัวเลขในหน้านี้เป็นข้อมูลตัวอย่าง",
   "Menu": "เมนู", "Hamster Nest home": "หน้าแรก Hamster Nest", "Search Hamster Nest": "ค้นหาใน Hamster Nest", "Search": "ค้นหา", "Language": "ภาษา",
   "Close search": "ปิดการค้นหา", "Clear": "ล้าง", "Sections": "ส่วนต่าง ๆ", "Main": "เมนูหลัก", "Close menu": "ปิดเมนู", "Featured projects": "โปรเจกต์แนะนำ",
   "Previous slide": "สไลด์ก่อนหน้า", "Next slide": "สไลด์ถัดไป", "Pause the slides": "หยุดสไลด์ชั่วคราว", "Play the slides": "เล่นสไลด์ต่อ",
