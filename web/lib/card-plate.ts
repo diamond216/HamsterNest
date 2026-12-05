@@ -11,7 +11,7 @@ const BEAT = 300, GRACE = 100, MIN_W = 220, MOVE = 4, LIFT = 4, PLATE = 8;
 
 const popHtml = (w: Work) => {
   const t = (s: string) => translate(s, currentLang());
-  return `<p class="hp__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</p><div class="hp__pics"><span class="hp__pic">${draw(w, 1)}</span><span class="hp__pic">${draw(w, 2)}</span></div>`;
+  return `<p class="hp__name"${th(w.name)}>${esc(w.name)}</p><p class="hp__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</p><div class="hp__pics"><span class="hp__pic">${draw(w, 1)}</span><span class="hp__pic">${draw(w, 2)}</span></div>`;
 };
 
 export function wireCards(grid: HTMLElement) {
