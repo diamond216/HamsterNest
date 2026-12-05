@@ -557,15 +557,21 @@ html.calm .pc__link,html.calm .pc__hl,html.calm .pc__pic svg{translate:none!impo
 .pc__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity var(--dur-short) var(--ease-soft)}
 .pc__vid.on{opacity:1}
 .pc .pc__vid{transition-timing-function:var(--ease-out)}
-.hp{position:absolute;z-index:6;display:flex;flex-direction:column;gap:12px;width:max-content;min-width:220px;padding:16px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--acc) 4%,var(--card));box-shadow:var(--float);opacity:1;transition:opacity var(--dur-short) var(--ease-out)}
-@starting-style{.hp{opacity:0}}
-.hp.out{opacity:0}
+.hp{position:absolute;z-index:6;display:flex;flex-direction:column;gap:12px;width:max-content;min-width:220px;padding:16px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--acc) 4%,var(--card));box-shadow:var(--float);clip-path:inset(-24px -40px -56px -40px);transition:clip-path var(--dur-medium) var(--ease-move)}
+@starting-style{.hp[data-side=left]{clip-path:inset(-24px -40px -56px 100%)}.hp[data-side=right]{clip-path:inset(-24px 100% -56px -40px)}}
+.hp.out{transition-duration:var(--dur-short)}
+.hp.out[data-side=left]{clip-path:inset(-24px -40px -56px 100%)}
+.hp.out[data-side=right]{clip-path:inset(-24px 100% -56px -40px)}
 .hp::before{content:"";position:absolute;top:0;bottom:0;width:10px}
 .hp[data-side=right]::before{left:-11px}
 .hp[data-side=left]::before{right:-11px}
 .hp.see,.hp.out{pointer-events:none}
 .hp.see::before{display:none}
-.hp>*{flex:none}
+.hp>*{flex:none;transition:translate var(--dur-medium) var(--ease-move),opacity var(--dur-medium) var(--ease-move)}
+@starting-style{.hp[data-side=left]>*{translate:8px 0;opacity:0}.hp[data-side=right]>*{translate:-8px 0;opacity:0}}
+.hp.out>*{transition-duration:var(--dur-short)}
+.hp.out[data-side=left]>*{translate:8px 0;opacity:0}
+.hp.out[data-side=right]>*{translate:-8px 0;opacity:0}
 .hp__name{margin:0;font:600 15px/1.45 var(--disp);color:var(--t1)}
 .hp__when,.hp__genre{margin:-8px 0 0;font:400 13px/1.4 var(--f);color:var(--t3)}
 .hp__blurb{margin:0;font:400 14px/1.5 var(--f);color:var(--t1);display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
