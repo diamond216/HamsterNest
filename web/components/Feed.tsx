@@ -140,7 +140,23 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
     gen.current++; setSkel(0); setShown(per());
   }, [q, ready]);
 
-  const change = (fn: (x: Omit<Filter, "q">) => Omit<Filter, "q">) => { fade.current = true; reveal.settle(); gen.current++; setSkel(0); setShown(per()); setF(fn); };
+  const outFade = useRef<Animation | null>(null);
+  const queued = useRef<((x: Omit<Filter, "q">) => Omit<Filter, "q">)[]>([]);
+  const flush = () => {
+    const fns = queued.current; queued.current = [];
+    fade.current = true; reveal.settle(); gen.current++; setSkel(0); setShown(per());
+    setF((x) => fns.reduce((a, k) => k(a), x));
+  };
+  const change = (fn: (x: Omit<Filter, "q">) => Omit<Filter, "q">) => {
+    queued.current.push(fn);
+    const g = gridRef.current;
+    if (!g || !motionOn() || !g.animate) { outFade.current?.cancel(); outFade.current = null; return flush(); }
+    if (outFade.current?.playState === "running") return;
+    outFade.current?.cancel();
+    const out = g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D.medium / 2, easing: E.soft, fill: "forwards" });
+    out.onfinish = flush;
+    outFade.current = out;
+  };
 
   useEffect(() => {
     const el = chipsRef.current; if (!el) return;
@@ -168,10 +184,11 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
   useLayoutEffect(() => { hv.current?.hide(); }, [visible, lang]);
 
   useLayoutEffect(() => {
-    if (!fade.current) return;
+    if (!fade.current || outFade.current?.playState === "running") return;
     fade.current = false;
+    outFade.current?.cancel(); outFade.current = null;
     const g = gridRef.current;
-    if (g && motionOn()) g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D.short, easing: E.soft });
+    if (g && motionOn()) g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D.medium / 2, easing: E.soft });
   }, [list]);
 
   useLayoutEffect(() => {
