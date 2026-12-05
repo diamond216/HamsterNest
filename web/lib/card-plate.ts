@@ -7,8 +7,14 @@ import { esc, th } from "./card-html";
 const $ = <E extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<E & Element>(s) as E | null;
 
 const BEAT = 300, GRACE = 150, MIN_W = 220, MOVE = 4, LIFT = 4, PLATE = 8, GAP = 8, POP_W = 288;
+const TAB = 14, ARW = 12, CR = 12;
 
 const popTop = () => Math.max(0, ...[".tb", ".chips"].map((s) => $(s)?.getBoundingClientRect().bottom ?? 0)) + GAP;
+
+const outline = (h: number, ay: number) => {
+  const x0 = 0.5, xr = POP_W - 0.5, xt = POP_W + ARW - 0.5, y0 = 0.5, y1 = h - 0.5, b = ARW;
+  return `M${x0 + CR} ${y0}H${xr - CR}A${CR} ${CR} 0 0 1 ${xr} ${y0 + CR}V${ay - b}L${xt} ${ay}L${xr} ${ay + b}V${y1 - CR}A${CR} ${CR} 0 0 1 ${xr - CR} ${y1}H${x0 + CR}A${CR} ${CR} 0 0 1 ${x0} ${y1 - CR}V${y0 + CR}A${CR} ${CR} 0 0 1 ${x0 + CR} ${y0}Z`;
+};
 
 const popHtml = (w: Work) => {
   const t = (s: string) => translate(s, currentLang());
@@ -16,7 +22,7 @@ const popHtml = (w: Work) => {
     const label = t(`Sample picture ${n}`);
     return `<div class="hp__pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2a1 1 0 0 0-1.4 0L6 20"/></svg><span${th(label)}>${esc(label)}</span></div>`;
   };
-  return `<p class="hp__name"${th(w.name)}>${esc(w.name)}</p><p class="hp__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</p>${frame(1)}${frame(2)}`;
+  return `<p class="hp__name"${th(w.name)}>${esc(w.name)}</p><p class="hp__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</p>${frame(1)}${frame(2)}<svg class="hp__edge" aria-hidden="true"><path/></svg>`;
 };
 
 export function wireCards(grid: HTMLElement) {
@@ -112,14 +118,21 @@ export function wireCards(grid: HTMLElement) {
     el.setAttribute("aria-hidden", "true");
     el.innerHTML = popHtml(w);
     grid.append(el);
-    el.style.left = `${side === "left" ? x - gap - POP_W : x + cw + gap}px`;
+    el.style.left = `${side === "left" ? x - gap - POP_W : x + cw + gap - TAB}px`;
     const lo = popTop(), hi = innerHeight - GAP, h = el.offsetHeight;
     const r = c.getBoundingClientRect(), lift = still() ? 0 : LIFT;
     const up = r.top - PLATE - lift + h > innerHeight && r.bottom + PLATE - lift <= innerHeight;
     const raw = up ? r.bottom + PLATE - lift - h : r.top - PLATE - lift;
     const top = Math.max(lo, Math.min(raw, hi - h));
     el.style.top = `${top - grid.getBoundingClientRect().top}px`;
-    el.style.setProperty("--ay", `${Math.max(20, Math.min(r.top + r.height / 2 - top, h - 20))}px`);
+    const ay = Math.max(2 * ARW, Math.min(r.top + r.height / 2 - top, h - 2 * ARW));
+    const d = outline(h, ay), tf = side === "right" ? `matrix(-1 0 0 1 ${POP_W + TAB} 0)` : "";
+    el.querySelector(".hp__edge path")?.setAttribute("d", d);
+    el.querySelector(".hp__edge path")?.setAttribute("transform", tf);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${POP_W + TAB}" height="${h}"><path transform="${tf}" d="${d}" fill="#000" stroke="#000" stroke-width="2"/></svg>`;
+    const m = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    el.style.setProperty("mask-image", m);
+    el.style.setProperty("-webkit-mask-image", m);
     const old = pop;
     pop = { el, card: c, see };
     closePop(old);
