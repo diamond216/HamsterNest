@@ -26,7 +26,7 @@ export function Mark() {
 }
 
 export function RankIcon({ id, size = 16 }: { id: TierId; size?: number }) {
-  return <span className="rkd" data-tier={id} style={{ "--s": `${size}px` } as React.CSSProperties} aria-hidden="true" />;
+  return <img className="rki" data-tier={id} src={asset(`/img/rank-${id}.png`)} srcSet={`${asset(`/img/rank-${id}@2x.png`)} 2x`} width={size} height={size} alt="" decoding="async" />;
 }
 
 export function Html({ html, as: Tag = "span", ...rest }: { html: string; as?: "span" | "div" } & React.HTMLAttributes<HTMLElement>) {
