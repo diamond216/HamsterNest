@@ -1,24 +1,17 @@
 import { workOf } from "./feed";
 import { D, motionOn } from "./motion";
 import type { Work } from "./data/works";
-import { SampleDetails } from "./data/details";
+import { draw } from "./art";
 import { currentLang, translate } from "./i18n";
 import { esc, th } from "./card-html";
 
 const $ = <E extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<E & Element>(s) as E | null;
 
-const BEAT = 300, GRACE = 100, MIN_W = 220, MAX_W = 320, MOVE = 4, LIFT = 4, PLATE = 8;
-
-const dayOf = (iso: string, lang: string) => new Date(iso).toLocaleDateString(lang === "th" ? "th-TH" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const BEAT = 300, GRACE = 100, MIN_W = 220, MOVE = 4, LIFT = 4, PLATE = 8;
 
 const popHtml = (w: Work) => {
-  const lang = currentLang();
-  const t = (s: string) => translate(s, lang);
-  const names = [...new Set(new SampleDetails(w).team().map(([n]) => n))];
-  const upd = w.update.what ? `<div><dt>${esc(t("Latest update"))}</dt><dd${th(w.update.what)}>${esc(t(w.update.what))}</dd></div>` : "";
-  const crew = names.some((n) => n !== w.maker) ? `<div><dt>${esc(t("Team"))}</dt><dd>${names.map((n) => esc(n)).join(" · ")}</dd></div>` : "";
-  const dl = upd || crew ? `<dl>${upd}${crew}</dl>` : "";
-  return `<p class="hp__name"${th(w.name)}>${esc(w.name)}</p><p class="hp__when"${th(t("Uploaded"))}>${esc(t("Uploaded"))} <time datetime="${esc(w.posted)}">${esc(dayOf(w.posted, lang))}</time></p><p class="hp__genre"${th(w.genre)}>${esc(t(w.genre))}</p><p class="hp__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</p>${dl}`;
+  const t = (s: string) => translate(s, currentLang());
+  return `<p class="hp__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</p><div class="hp__pics"><span class="hp__pic">${draw(w, 1)}</span><span class="hp__pic">${draw(w, 2)}</span></div>`;
 };
 
 export function wireCards(grid: HTMLElement) {
@@ -98,14 +91,6 @@ export function wireCards(grid: HTMLElement) {
   const seekTo = (v: HTMLVideoElement, s: number) => { if (v.duration) v.currentTime = Math.max(0, Math.min(v.duration - 0.05, s)); };
   const seekAt = (pr: HTMLElement, x: number) => { const v = live(), b = pr.getBoundingClientRect(); if (v && b.width) seekTo(v, ((x - b.left) / b.width) * v.duration); };
 
-  const chipBottom = () => (document.querySelector(".chips") as HTMLElement | null)?.getBoundingClientRect().bottom ?? 0;
-  const fit = (el: HTMLElement, max: number) => {
-    const over = el.offsetHeight - max;
-    const b = el.querySelector<HTMLElement>(".hp__blurb");
-    if (over <= 0 || !b) return;
-    const lh = parseFloat(getComputedStyle(b).lineHeight);
-    b.style.setProperty("-webkit-line-clamp", String(Math.max(2, Math.floor((b.offsetHeight - over) / lh))));
-  };
   const openPop = (c: HTMLElement, w: Work) => {
     if (!popOn() || hushed === c || (pop && pop.card === c)) return;
     const gs = getComputedStyle(grid), gap = parseFloat(gs.columnGap) || 16;
@@ -120,9 +105,7 @@ export function wireCards(grid: HTMLElement) {
     el.dataset.side = side;
     el.setAttribute("aria-hidden", "true");
     el.innerHTML = popHtml(w);
-    el.style.maxWidth = `${Math.min(cw, MAX_W)}px`;
     grid.append(el);
-    fit(el, innerHeight - chipBottom() - 16);
     el.style.left = `${side === "left" ? c.offsetLeft - gap - el.offsetWidth : c.offsetLeft + cw + gap}px`;
     const r = c.getBoundingClientRect(), h = el.offsetHeight, lift = still() ? 0 : LIFT;
     const up = r.top - PLATE - lift + h > innerHeight && r.bottom + PLATE - lift <= innerHeight;
