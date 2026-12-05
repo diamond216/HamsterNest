@@ -89,11 +89,8 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
   const sortBtn = useRef<HTMLButtonElement>(null);
   const hv = useRef<ReturnType<typeof wireCards> | null>(null);
   const fade = useRef(false);
-  const slideFrom = useRef<{ g: HTMLElement; l: number; w: number } | null>(null);
-  const slide = (b: HTMLElement) => {
-    const g = b.parentElement, on = g?.querySelector<HTMLElement>(".chip[aria-pressed=true]");
-    slideFrom.current = g && on && on !== b && motionOn() ? { g, l: on.offsetLeft, w: on.offsetWidth } : null;
-  };
+  const pillArm = useRef(false);
+  const pillPrev = useRef({ tab: "All" as Tab, ranks: "" });
 
   useEffect(() => {
     const P = new URLSearchParams(location.search);
@@ -125,11 +122,14 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
   }, []);
 
   useLayoutEffect(() => {
-    const from = slideFrom.current; slideFrom.current = null;
-    const on = from?.g.querySelector<HTMLElement>(".chip[aria-pressed=true]");
-    if (!from || !on || !from.g.animate) return;
-    const box = (l: number, w: number) => ({ left: `${l}px`, right: "auto", width: `${w - 2}px` });
-    try { from.g.animate([box(from.l, from.w), box(on.offsetLeft, on.offsetWidth)], { duration: D.medium, easing: E.move, pseudoElement: "::before" }); } catch {}
+    const ranks = f.ranks.join(), prev = pillPrev.current;
+    pillPrev.current = { tab: f.tab, ranks };
+    if (!pillArm.current) return;
+    pillArm.current = false;
+    const bar = chipsRef.current;
+    const g = prev.tab !== f.tab ? bar?.querySelector<HTMLElement>(".chips__g:not(.chips__g--rk)") : prev.ranks !== ranks ? bar?.querySelector<HTMLElement>(".chips__g--rk") : null;
+    if (!g || !motionOn() || !g.animate) return;
+    g.animate([{ opacity: 0, transform: "scale(0.9)" }, { opacity: 1, transform: "scale(1.04)", offset: 0.6 }, { opacity: 1, transform: "scale(1)" }], { duration: D.short, easing: E.out, pseudoElement: "::before" });
   }, [f.tab, f.ranks]);
 
   const firstQ = useRef(true);
@@ -262,15 +262,15 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
       <div className="chips" role="toolbar" aria-label={t("Categories and ranks")} ref={chipsRef}>
         <div className="chips__g" role="group" aria-label={t("Categories")}>
           {(["All", ...ROOMS] as Tab[]).map((r) => (
-            <button key={r} type="button" className="chip" data-room={r} aria-pressed={f.tab === r} onClick={(e) => { slide(e.currentTarget); change((x) => ({ ...x, tab: r })); }}>{t(r === "All" ? "All categories" : r)}</button>
+            <button key={r} type="button" className="chip" data-room={r} aria-pressed={f.tab === r} onClick={() => { if (r !== f.tab) pillArm.current = true; change((x) => ({ ...x, tab: r })); }}>{t(r === "All" ? "All categories" : r)}</button>
           ))}
         </div>
         {!cfg.noRank && (
           <div className="chips__g chips__g--rk" role="group" aria-label={t("Ranks")}>
-            <button type="button" className="chip" data-rank="all" aria-pressed={!f.ranks.length} onClick={(e) => { slide(e.currentTarget); if (f.ranks.length) change((x) => ({ ...x, ranks: [] })); }}>{t("All ranks")}</button>
+            <button type="button" className="chip" data-rank="all" aria-pressed={!f.ranks.length} onClick={() => { if (f.ranks.length) { pillArm.current = true; change((x) => ({ ...x, ranks: [] })); } }}>{t("All ranks")}</button>
             {tiers.map((x) => (
               <button key={x.id} type="button" className="chip" data-rank={x.id} aria-pressed={f.ranks.includes(x.id)}
-                onClick={(e) => { slide(e.currentTarget); if (!(f.ranks.length === 1 && f.ranks[0] === x.id)) change((y) => ({ ...y, ranks: [x.id] })); }}>
+                onClick={() => { if (!(f.ranks.length === 1 && f.ranks[0] === x.id)) { pillArm.current = true; change((y) => ({ ...y, ranks: [x.id] })); } }}>
                 <RankIcon id={x.id} />{t(x.name)}
               </button>
             ))}
