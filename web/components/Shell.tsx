@@ -470,10 +470,12 @@ export function Shell({ children }: { children: ReactNode }) {
                   <span lang={thaiLang(w.name)} style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{w.name}</span>
                 </Link>
               )) : <p className="side__foot" style={{ marginTop: 0 }}>{t("No projects viewed yet")}</p>}
-              <hr /><h4>{t("Rooms")}</h4>
-              {ROOM_NAMES.map((r) => (
-                <Link key={r} className="si" href={Paths.browse({ room: r })}><span>{t(r)}</span><small>{works.filter((w) => w.room === r).length}</small></Link>
-              ))}
+              <div className="side-rooms">
+                <hr /><h4>{t("Rooms")}</h4>
+                {ROOM_NAMES.map((r) => (
+                  <Link key={r} className="si" href={Paths.browse({ room: r })}><span>{t(r)}</span><small>{works.filter((w) => w.room === r).length}</small></Link>
+                ))}
+              </div>
               <div className="drawer-extra">
                 <hr />
                 <div style={{ display: "flex", gap: 10, alignItems: "center", padding: "4px 12px" }}><LangGroup /></div>
