@@ -305,11 +305,6 @@ export function Shell({ children }: { children: ReactNode }) {
     return wireLogo(first);
   }, [ready]);
 
-  const showHistory = useCallback(() => {
-    const h = document.getElementById("side-hist"); if (!h) return;
-    if (modeRef.current === "mini") { expanded.current = true; layout(); dispatchEvent(new Event("resize")); }
-    requestAnimationFrame(() => { h.scrollIntoView({ behavior: motion.on ? "smooth" : "auto", block: "nearest" }); h.focus({ preventScroll: true }); });
-  }, [layout]);
   const showAbout = useCallback(() => {
     if (modeRef.current === "mini") { expanded.current = true; layout(); dispatchEvent(new Event("resize")); }
     else if (modeRef.current !== "full" && !drawerRef.current) openDrawer();
@@ -343,6 +338,7 @@ export function Shell({ children }: { children: ReactNode }) {
       if (el.matches("[data-act=logout]")) { Session.signOut(); toast("Logged out"); return; }
       if (el.matches(".thm,.sw[data-sw=theme]")) return theme.set(!theme.dark);
       if (el.matches(".sw[data-sw=anim]")) { const f = document.activeElement === el; motion.toggle(); if (f) setTimeout(() => document.querySelector<HTMLElement>(".sw[data-sw=anim]")?.focus(), 0); return; }
+      if (el.matches(".lang button[data-theme]")) return theme.set(el.dataset.theme === "dark");
       if (el.matches(".lang button")) return langPref.set(el.dataset.lang === "th" ? "th" : "en");
     };
     const press = (el: Element | null) => {
@@ -377,8 +373,11 @@ export function Shell({ children }: { children: ReactNode }) {
       if (b.classList.contains("ph")) {
         const y = scrollY, down = y > lastY && y > 60;
         if (Math.abs(y - lastY) > 4) b.classList.toggle("scr-down", down);
+        const bar = document.querySelector<HTMLElement>(".chips");
+        const stuck = !!bar && bar.getBoundingClientRect().top <= parseFloat(getComputedStyle(bar).top || "0") + 1;
+        b.classList.toggle("chips-away", b.classList.contains("scr-down") && stuck);
         lastY = y;
-      } else b.classList.remove("scr-down");
+      } else { b.classList.remove("scr-down"); b.classList.remove("chips-away"); }
     };
     const backl = (e: MouseEvent) => {
       const a = (e.target as Element).closest?.("a.backl");
@@ -449,6 +448,9 @@ export function Shell({ children }: { children: ReactNode }) {
               <button type="button" className="ibtn" data-act="menu-close" aria-label={t("Close menu")} onClick={closeDrawer}><Ico k="menu" /></button>
               <span className="mark"><Mark /></span>
             </div>
+            {!signedIn && (
+              <div className="drawer-login"><a className="btn btn--line" href="#" data-in="">{t("Log in")}</a></div>
+            )}
             {signedIn && (
               <div className="dacct">
                 <div className="who">
@@ -460,7 +462,6 @@ export function Shell({ children }: { children: ReactNode }) {
               </div>
             )}
             {si("home", "Home", Paths.home())}{si("browse", "Browse", Paths.browse())}{si("logs", "Dev logs", Paths.devlogs())}
-            <div className="mini-only"><hr /><a className="si" href="#side-hist" data-act="history" onClick={(e) => { e.preventDefault(); showHistory(); }}><Ico k="history" /><span>{t("Browsing history")}</span></a></div>
             <div className="full-only">
               <hr /><h4 id="side-hist" tabIndex={-1}>{t("Browsing history")}</h4>
               {seen.length ? seen.slice(0, 5).map((w) => (
@@ -476,12 +477,12 @@ export function Shell({ children }: { children: ReactNode }) {
               <div className="drawer-extra">
                 <hr />
                 <div style={{ display: "flex", gap: 10, alignItems: "center", padding: "4px 12px" }}><LangGroup /></div>
-                <div className="drow"><span id="thm-l">{t("Dark theme")}</span><button type="button" className="sw" data-sw="theme" role="switch" aria-checked={dark} aria-labelledby="thm-l"><i /></button></div>
-                {!signedIn && (
-                  <div style={{ display: "flex", gap: 8, padding: 12 }}>
-                    <a className="btn btn--line" href="#" data-in="" style={{ flex: 1 }}>{t("Log in")}</a>
+                <div style={{ display: "flex", gap: 10, alignItems: "center", padding: "4px 12px" }}>
+                  <div className="lang" role="group" aria-label={t("Theme")}>
+                    <button type="button" data-theme="dark" aria-pressed={dark}>{t("Dark")}</button>
+                    <button type="button" data-theme="light" aria-pressed={!dark}>{t("Light")}</button>
                   </div>
-                )}
+                </div>
               </div>
               <hr />
               <section className="sfoot" tabIndex={-1} aria-label={t("About Hamster Nest")}>

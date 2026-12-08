@@ -32,7 +32,7 @@ export function wireCards(grid: HTMLElement) {
   const popOn = () => fine.matches && innerWidth >= 900;
   let cur: HTMLElement | null = null, how = "", t1 = 0, vid: HTMLVideoElement | null = null, drag: HTMLElement | null = null;
   let pop: { el: HTMLElement; card: HTMLElement; see: boolean } | null = null;
-  let from = "left", hushed: HTMLElement | null = null, grace = 0, st = 0, waitMove = false;
+  let from = "left", hushed: HTMLElement | null = null, grace = 0, st = 0, waitMove = false, reopen: HTMLElement | null = null;
   let mx = -1, my = -1, wx = 0, wy = 0, vx = 0, lt = 0;
   const ac = new AbortController(), sig = { signal: ac.signal };
   const outs = new WeakMap<HTMLElement, number>();
@@ -211,15 +211,19 @@ export function wireCards(grid: HTMLElement) {
   document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) mx = my = -1; }, sig);
   const under = () => {
     st = 0;
+    const back = reopen; reopen = null;
     if (how === "key" || drag) return;
     const el = mx < 0 || !rich() ? null : document.elementFromPoint(mx, my);
     const c = el?.closest<HTMLElement>(".pc") ?? null;
-    if (c && grid.contains(c) && !c.classList.contains("pc--sk")) start(c, "mouse");
+    if (c && c === back && c === cur && how === "mouse" && !pop) {
+      waitMove = false; clearTimeout(t1);
+      t1 = window.setTimeout(() => fire(c), BEAT);
+    } else if (c && grid.contains(c) && !c.classList.contains("pc--sk")) start(c, "mouse");
     else if (how === "mouse") hide();
   };
   addEventListener("scroll", () => {
     if (drag) return;
-    if (how === "mouse") closePop();
+    if (how === "mouse") { if (pop && !reopen) reopen = pop.card; closePop(); }
     waitMove = true; wx = mx; wy = my;
     clearTimeout(st);
     st = window.setTimeout(under, D.short);

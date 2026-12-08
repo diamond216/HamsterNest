@@ -75,6 +75,8 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
   const [shown, setShown] = useState(16);
   const [skel, setSkel] = useState(0);
   const [sortOpen, setSortOpen] = useState(false);
+  const [filtOpen, setFiltOpen] = useState(false);
+  const [filtLeave, setFiltLeave] = useState(false);
   const [phone, setPhone] = useState(false);
   const gen = useRef(0);
   const restoreY = useRef(0);
@@ -87,6 +89,7 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
   const moreRef = useRef<HTMLDivElement>(null);
   const sortRef = useRef<HTMLDivElement>(null);
   const sortBtn = useRef<HTMLButtonElement>(null);
+  const filtBtn = useRef<HTMLButtonElement>(null);
   const hv = useRef<ReturnType<typeof wireCards> | null>(null);
   const fade = useRef(false);
   const pillArm = useRef(false);
@@ -231,6 +234,21 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
     return () => document.removeEventListener("pointerdown", off);
   }, [sortOpen]);
 
+  const closeFilt = () => {
+    if (!filtOpen || filtLeave) return;
+    if (!motionOn()) { setFiltOpen(false); return; }
+    setFiltLeave(true);
+    setTimeout(() => { setFiltOpen(false); setFiltLeave(false); }, D.short);
+  };
+  useEffect(() => {
+    if (!filtOpen) return;
+    const off = (e: PointerEvent) => { if (chipsRef.current && !chipsRef.current.contains(e.target as Node)) closeFilt(); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { closeFilt(); filtBtn.current?.focus(); } };
+    document.addEventListener("pointerdown", off);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", off); document.removeEventListener("keydown", esc); };
+  }, [filtOpen]);
+
   const closeSort = (focus: boolean) => { setSortOpen(false); if (focus) sortBtn.current?.focus(); };
   const pickSort = (v: SortKey) => { closeSort(true); if (v !== f.sort) change((x) => ({ ...x, sort: v })); };
   const sortKey = (e: React.KeyboardEvent<HTMLUListElement>) => {
@@ -259,7 +277,14 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
 
   return (
     <>
-      <div className="chips" role="toolbar" aria-label={t("Categories and ranks")} ref={chipsRef}>
+      <div className={`chips${filtOpen ? " chips--open" : ""}${filtLeave ? " chips--leave" : ""}`} role="toolbar" aria-label={t("Categories and ranks")} ref={chipsRef}>
+        <button ref={filtBtn} type="button" className="fbtn" aria-expanded={filtOpen && !filtLeave} aria-controls={`chips-${uid}`} onClick={() => (filtOpen ? closeFilt() : setFiltOpen(true))}>
+          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+          <span>{t("Filters")}</span>
+          {(f.tab !== "All" || f.ranks.length > 0) && <b className="fbtn__n" aria-label={`${(f.tab !== "All" ? 1 : 0) + f.ranks.length}`}>{(f.tab !== "All" ? 1 : 0) + f.ranks.length}</b>}
+          <svg className="ico fbtn__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <div className="chips__panel" id={`chips-${uid}`}>
         <div className="chips__g" role="group" aria-label={t("Categories")}>
           {(["All", ...ROOMS] as Tab[]).map((r) => (
             <button key={r} type="button" className="chip" data-room={r} aria-pressed={f.tab === r} onClick={() => { if (r !== f.tab) pillArm.current = true; change((x) => ({ ...x, tab: r })); }}>{t(r === "All" ? "All categories" : r)}</button>
@@ -276,6 +301,7 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
             ))}
           </div>
         )}
+        </div>
       </div>
       <div className={`sh${qt ? " res" : ""}`}>
         <H className="sh__t">{qt ? t(`Results for “${qt}”`) : t(cfg.title)}</H>
