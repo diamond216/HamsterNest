@@ -39,8 +39,8 @@ svg{display:block}
 .side hr+h4{margin-top:16px}
 .side .dacct hr{display:none}
 body.m-mini .side hr{margin:8px 12px}
-.si{display:flex;align-items:center;gap:12px;height:36px;margin-bottom:2px;padding:0 8px;border-radius:8px;font:400 15px/1 var(--f);color:var(--t1);transition:background-color var(--dur-short) var(--ease-soft)}
-.si:hover{background:var(--raised)}
+.si{display:flex;align-items:center;gap:12px;height:36px;margin-bottom:2px;padding:0 8px;border-radius:8px;font:400 15px/1 var(--f);color:var(--t1);transition:background-color var(--dur-short) var(--ease-soft),scale var(--dur-short) var(--ease-move)}
+@media (hover:hover){.si:hover{background:var(--raised)}}
 .si[aria-current]{background:var(--raised2);font-weight:500}
 .si .ico{width:18px;height:18px;color:var(--t2)}
 .si>span:not(.thumb){line-height:1.5}
@@ -355,6 +355,11 @@ html:not(.calm) .chips--open .chips__g:not(.chips__g--rk) .chip:nth-child(6){ani
 html:not(.calm) .chips--open .chips__g--rk .chip:nth-child(6){animation-delay:274ms}
 html:not(.calm) .fbtn{transition:background-color var(--dur-short) var(--ease-soft),scale var(--dur-short) var(--ease-move)}
 html:not(.calm) .fbtn:active{scale:.97}
+.side :is(.si,.btn,.ibtn,.lang button):not(:disabled):active{background:var(--raised2)}
+.side .btn:active{transform:none}
+.side .lang button{transition:background-color var(--dur-short) var(--ease-soft),scale var(--dur-short) var(--ease-move)}
+html:not(.calm) .side :is(.si,.btn,.ibtn,.lang button):not(:disabled):active{scale:.97}
+html.calm .side :is(.si,.btn,.ibtn,.lang button){scale:none!important}
 html:not(.calm) .chips--leave .chips__panel{animation:fp-out var(--dur-short) var(--ease-move) forwards}
 html:not(.calm) .chips--leave .chips__panel .chip{animation:none}
 @keyframes fp-out{to{opacity:0;translate:0 -8px;scale:.96}}

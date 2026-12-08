@@ -58,7 +58,7 @@ html.calm .chips .chip .rki{animation:none!important}
 body.sb-out .side>.si>span,body.sb-out .side>.full-only,body.sb-out .side>.mini-only{translate:-16px 0;opacity:0;transition-duration:var(--dur-short)}
 body.sb-nt .side>.si>span,body.sb-nt .side>.full-only,body.sb-nt .side>.mini-only{transition:none}
 body.sb-anim .side{transition:width var(--dur-medium) var(--ease-move),padding var(--dur-medium) var(--ease-move)}
-body.sb-anim .side .si{transition:background-color var(--dur-short) var(--ease-soft),height var(--dur-medium) var(--ease-move)}
+body.sb-anim .side .si{transition:background-color var(--dur-short) var(--ease-soft),scale var(--dur-short) var(--ease-move),height var(--dur-medium) var(--ease-move)}
 body.sb-anim .main{transition:margin-left var(--dur-medium) var(--ease-move)}
 body.sb-anim:not(.m-mini) .side>:is(.si,.full-only,.mini-only){min-width:calc(var(--side) - 24px)}
 body.sb-narrow .side{width:var(--mini)}
