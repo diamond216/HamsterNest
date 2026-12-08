@@ -12,7 +12,8 @@ export function peek(logo: HTMLElement, delay = 0) {
   if (!motionOn()) return;
   logo.querySelectorAll<HTMLElement>(".logo__cat").forEach((c, i) => {
     c.getAnimations().forEach((a) => a.cancel());
-    c.animate([{ translate: "0 0" }, { translate: "0 3px" }, { translate: "0 0" }], { duration: D.long, delay: delay + i * PEEK_STEP, easing: E.move });
+    const step = c.classList.contains("logo__cat--paw") ? 2 : i;
+    c.animate([{ translate: "0 0" }, { translate: "0 3px" }, { translate: "0 0" }], { duration: D.long, delay: delay + step * PEEK_STEP, easing: E.move });
   });
 }
 

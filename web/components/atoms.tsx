@@ -13,13 +13,13 @@ export function Ico({ k, cls = "ico", style }: { k: IconName; cls?: string; styl
   return <svg className={cls} viewBox="0 0 24 24" aria-hidden="true" style={style} dangerouslySetInnerHTML={{ __html: I[k] }} />;
 }
 
-const LAYERS = ["box-back", "cat-grey", "cat-calico", "cat-peach", "box-front"];
+const LAYERS = ["box-back", "cat-grey", "cat-calico", "cat-peach", "box-front", "cat-peach-paw"];
 
 export function Mark() {
   return (
     <span className="logo logo--stack">
       {LAYERS.map((n, i) => (
-        <img key={n} className={i > 0 && i < 4 ? "logo__cat" : undefined} src={asset(`/img/logo/${n}.png`)} srcSet={`${asset(`/img/logo/${n}@2x.png`)} 2x`} width={46} height={36} alt="" decoding="async" />
+        <img key={n} className={i > 0 && i < 4 ? "logo__cat" : i === 5 ? "logo__cat logo__cat--paw" : undefined} src={asset(`/img/logo/${n}.png`)} srcSet={`${asset(`/img/logo/${n}@2x.png`)} 2x`} width={45} height={36} alt="" decoding="async" />
       ))}
     </span>
   );
