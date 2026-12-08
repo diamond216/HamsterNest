@@ -561,9 +561,6 @@ html:not(.calm) .gal :is(.gal__nav,.gal__play){transition:opacity var(--dur-shor
 .tb .mark{display:flex;width:auto;gap:8px;padding:0 8px 0 4px;border-radius:8px}
 .mark__w{font:600 17px/1 var(--disp);letter-spacing:-.01em;color:var(--t1);white-space:nowrap}
 @media (max-width:599px){.mark__w{display:none}.tb .mark{padding:0 2px;width:auto;justify-content:center}}
-#side .press{outline:2px solid var(--acc);outline-offset:2px}
-@keyframes press-ring{0%{outline-color:var(--acc);outline-offset:0}60%{outline-color:var(--acc);outline-offset:3px}100%{outline-color:transparent;outline-offset:5px}}
-html:not(.calm) #side .press{animation:press-ring var(--dur-long) var(--ease-soft) forwards}
 .phead .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .cbox .crow:first-of-type{border-top:0}
 .tm--av{justify-content:flex-start;gap:12px;padding:4px 0}

@@ -341,16 +341,8 @@ export function Shell({ children }: { children: ReactNode }) {
       if (el.matches(".lang button[data-theme]")) return theme.set(el.dataset.theme === "dark");
       if (el.matches(".lang button")) return langPref.set(el.dataset.lang === "th" ? "th" : "en");
     };
-    const press = (el: Element | null) => {
-      const x = el as (HTMLElement & { _pt?: ReturnType<typeof setTimeout> }) | null; if (!x) return;
-      x.classList.remove("press"); void x.offsetWidth; x.classList.add("press");
-      clearTimeout(x._pt); x._pt = setTimeout(() => x.classList.remove("press"), 520);
-    };
-    const sideBtn = (tg: EventTarget | null) => (tg as Element | null)?.closest?.("#side .si, #side .btn, #side .ibtn, #side .lang button, #side .sw") ?? null;
-    const down = (e: PointerEvent) => press(sideBtn(e.target));
     const key = (e: KeyboardEvent) => {
       if (document.getElementById("acct-menu")) return;
-      if (e.key === "Enter" || e.key === " ") press(sideBtn(e.target));
       const ab = (e.target as Element | null)?.closest?.('[data-act="acct"]') as HTMLElement | null;
       if (ab && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); if (!reopenAcct()) setAcct({ btn: ab, last: e.key === "ArrowUp" }); return; }
       if (e.key === "Escape" && drawerRef.current) { closeDrawer(); return; }
@@ -386,14 +378,12 @@ export function Shell({ children }: { children: ReactNode }) {
     };
     document.addEventListener("click", click);
     document.addEventListener("click", backl);
-    document.addEventListener("pointerdown", down);
     addEventListener("keydown", key);
     addEventListener("resize", layout);
     addEventListener("scroll", scroll, { passive: true });
     return () => {
       document.removeEventListener("click", click);
       document.removeEventListener("click", backl);
-      document.removeEventListener("pointerdown", down);
       removeEventListener("keydown", key);
       removeEventListener("resize", layout);
       removeEventListener("scroll", scroll);
