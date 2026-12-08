@@ -64,7 +64,6 @@ body.m-drawer .main{margin-left:0}
 .drawer-head{display:none;align-items:center;gap:4px;height:48px;margin-bottom:4px}
 body.m-drawer .drawer-head{display:flex}
 .drawer-extra{display:none}
-body.m-drawer .side-rooms{display:none}
 .drawer-login{display:none;padding:4px 12px 8px}
 .drawer-login .btn{width:100%}
 body.m-drawer.ph .drawer-extra{display:block}
