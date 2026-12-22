@@ -4,9 +4,12 @@ export type TierMark = { kind: "badge"; metal: string[] } | { kind: "script" | "
 export type Tier = { id: TierId; name: string; color: string; note: string; mark: TierMark };
 export type Row = [name: string, room: string, maker: string, blurb: string, scribble?: string];
 export type Work = {
-  id: string; name: string; room: Room; genre: string; maker: string; blurb: string; subtitle?: string; scribble?: string;
+  id: string; name: string; room: Room; genre: string; maker: string; blurb: string;
+  shortDescription?: string; subtitle?: string; originSubtitle?: string; event?: string; scribble?: string;
   tier: TierId; place: number; frames: number; video: string | null; posted: string; favs: number;
+  period?: { from: string; to?: string };
   update: { what: string; when: string }; platforms: string[];
+  teamName?: string; leader?: string;
   team?: [string, string][]; links?: [string, string][];
   source?: { label: string; url: string; meta?: string };
   description?: string;
@@ -105,7 +108,11 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 export const VIDEOS: Record<string, string> = {};
 const REAL: Record<string, Partial<Work>> = {
   "re-slash": {
-    subtitle: "Fast first-person hack-and-slash built around katana parries and momentum.",
+    shortDescription: "Fast first-person hack-and-slash built around katana parries and momentum.",
+    originSubtitle: "Game Jam 2026",
+    period: { from: "2026-10", to: "2026-12" },
+    teamName: "Team Katana",
+    leader: "Phoom.x",
     team: [["Phoom.x", ""], ["PetePeachPeat", ""], ["Dnsw", ""]],
     links: [["itch.io", "https://phoomx.itch.io/reslash"]],
     source: { label: "phoomx/reslash", url: "https://github.com/hamster-nest-sample/re-slash", meta: "Godot / GDScript" },

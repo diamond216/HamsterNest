@@ -26,8 +26,9 @@ type Ctx = { t: T; userName: string; pic: [string, boolean] };
 type Preview = { start(): Promise<boolean> | void; stop(): void; progress(): number };
 
 const GENERIC = "Project · Hamster Nest";
-const MAX_MEDIA = 5;
-const SLIDES = Array.from({ length: MAX_MEDIA }, (_, i) => ({ clip: i === 0, frame: i }));
+const MAX_MEDIA = 7;
+const slidesFor = (w: Work) =>
+  Array.from({ length: Math.max(1, Math.min(MAX_MEDIA, w.frames || 1)) }, (_, i) => ({ clip: i === 0, frame: i }));
 
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 const wb = (s: string) => esc(s).replace(s.includes("@") ? /@/ : /([\/.])/g, s.includes("@") ? "@<wbr>" : "$1<wbr>");
@@ -113,7 +114,10 @@ function markup(w: Work, c: Ctx) {
   const backLabel = t(Back.label() || "Back to Home");
   const backHref = Back.prev() ?? Paths.home();
   const when = w.update.when[0].toUpperCase() + w.update.when.slice(1);
-  const subtitle = t(w.subtitle || w.blurb);
+  const subtitle = t(w.shortDescription || w.subtitle || w.blurb);
+  const origin = w.originSubtitle || w.event || "";
+  const periodLabel = w.period ? (w.period.to ? `${w.period.from} – ${w.period.to}` : w.period.from) : "";
+  const slides = slidesFor(w);
 
   // Rich description (NO Formatting guide / guideline UI)
   const descRaw = w.description
@@ -142,6 +146,15 @@ function markup(w: Work, c: Ctx) {
           <span class="meta-label">${esc(t("Updated"))}</span>
           <time class="meta-val meta-mono" datetime="${esc(w.posted)}">${esc(t(when))}</time>
         </span>
+        ${periodLabel ? `<span class="meta-sep" aria-hidden="true"></span>
+        <span class="meta-item meta-period">
+          <span class="meta-label">${esc(t("Period"))}</span>
+          <span class="meta-val meta-mono">${esc(periodLabel)}</span>
+        </span>` : ""}
+        ${origin ? `<span class="meta-sep" aria-hidden="true"></span>
+        <span class="meta-item meta-origin">
+          <span class="meta-val">${esc(t(origin))}</span>
+        </span>` : ""}
         ${w.platforms.length ? `<span class="meta-sep" aria-hidden="true"></span>
         <span class="meta-item">
           <span class="meta-label">${esc(t("Runs on"))}</span>
@@ -161,7 +174,7 @@ function markup(w: Work, c: Ctx) {
       <span class="gal__prog" aria-hidden="true" hidden><i></i></span>
     </div>
     <div class="thumbs-v2" role="group" aria-label="${esc(t("Pictures"))}">
-      ${SLIDES.map((s, i) => `<button type="button" data-i="${i}" aria-label="${esc(t(i ? `Picture ${i + 1} of ${SLIDES.length}` : `Clip, 1 of ${SLIDES.length}`))}"><span class="thumb-v2__frame">${draw(bare, s.frame)}<span class="thumb-v2__num">${String(i + 1).padStart(2, "0")}</span></span></button>`).join("")}
+      ${slides.map((s, i) => `<button type="button" data-i="${i}" aria-label="${esc(t(i ? `Picture ${i + 1} of ${slides.length}` : `Clip, 1 of ${slides.length}`))}"><span class="thumb-v2__frame">${draw(bare, s.frame)}<span class="thumb-v2__num">${String(i + 1).padStart(2, "0")}</span></span></button>`).join("")}
     </div>
   </section>`;
 
@@ -191,8 +204,12 @@ function markup(w: Work, c: Ctx) {
     : "";
 
   // 10. Team
+  const leaderKey = w.leader?.toLowerCase() || "";
   const teamHtml = team.length
-    ? `<section class="box"><h2>${esc(t("Team"))}</h2><div class="team-list">${team.map(([n, r]) => `<div class="tm tm--av">${face(n, c)}<span class="tmw"><a class="tmn" href="${href(Paths.profile(n.toLowerCase()))}" data-go="${esc(Paths.profile(n.toLowerCase()))}"${th(n)}>${esc(n)}</a>${r ? `<span class="tm-role">${esc(t(r))}</span>` : ""}</span></div>`).join("")}</div></section>`
+    ? `<section class="box"><h2>${esc(t("Team"))}</h2>${w.teamName ? `<p class="team-name"${th(w.teamName)}>${esc(w.teamName)}</p>` : ""}<div class="team-list">${team.map(([n, r]) => {
+        const isLead = !!leaderKey && n.toLowerCase() === leaderKey;
+        return `<div class="tm tm--av">${face(n, c)}<span class="tmw"><span class="tm-row"><a class="tmn" href="${href(Paths.profile(n.toLowerCase()))}" data-go="${esc(Paths.profile(n.toLowerCase()))}"${th(n)}>${esc(n)}</a>${isLead ? `<span class="tm-lead">${esc(t("Leader"))}</span>` : ""}</span>${r ? `<span class="tm-role">${esc(t(r))}</span>` : ""}</span></div>`;
+      }).join("")}</div></section>`
     : "";
 
   // 11. Contact
@@ -240,6 +257,7 @@ class ProjectPage {
   gallery(w: Work, t: T, start: number) {
     const $ = <E extends Element = HTMLElement>(s: string, r: ParentNode = this.root) => r.querySelector(s) as E;
     const sec = $(".gal-section"), gal = $(".gal", sec), art = $(".gal__art", gal), play = $(".gal__play", gal);
+    const slides = slidesFor(w);
     const thumbs = [...sec.querySelectorAll<HTMLElement>(".thumbs-v2 button")], bare = { ...w, scribble: "" };
     const still = calmNow();
     let looping = false;
@@ -264,8 +282,8 @@ class ProjectPage {
     const go = (i: number) => {
       if (this.preview) { this.preview.stop(); this.preview = null; }
       gal.querySelectorAll(":scope > :not(.gal__art):not(.gal__play):not(.gal__nav):not(.gal__count):not(.gal__prog)").forEach((e) => e.remove());
-      this.at = Math.max(0, Math.min(SLIDES.length - 1, i));
-      const s = SLIDES[this.at];
+      this.at = Math.max(0, Math.min(slides.length - 1, i));
+      const s = slides[this.at];
       const old = art.childElementCount && !calmNow() ? (art.cloneNode(true) as HTMLElement) : null;
       art.innerHTML = draw(bare, s.frame);
       if (old) {
@@ -280,7 +298,7 @@ class ProjectPage {
         gal.append(play, ...gal.querySelectorAll(".gal__nav, .gal__count, .gal__prog"));
         setPlay(!still && !this.userPaused);
       }
-      $(".gal__count", gal).textContent = `${this.at + 1} / ${SLIDES.length}`;
+      $(".gal__count", gal).textContent = `${this.at + 1} / ${slides.length}`;
       thumbs.forEach((b, k) => (k === this.at ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
     };
     const flash = (on: boolean) => {
