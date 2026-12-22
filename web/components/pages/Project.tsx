@@ -105,7 +105,6 @@ function markup(w: Work, c: Ctx) {
   const team = d.team();
   const links = d.links();
   const src = resolveSource(w);
-  const actionLinks = links;
   const ch = d.contact().filter(([k]) => k !== "phone");
   const more = similar(w).slice(0, 4);
   const bare = { ...w, scribble: "" };
@@ -179,16 +178,23 @@ function markup(w: Work, c: Ctx) {
       </section>`
     : "";
 
-  // 8. Links
-  const linksHtml = actionLinks.length
-    ? `<section class="box"><h2>${esc(t("Links"))}</h2><div class="cta-stack">${actionLinks.map(([k, u], i) => {
-        const br = brandOf(u);
-        const safe = safeExt(u);
-        if (!safe) return "";
-        const label = br ? br.name : t(k);
-        const host = u.replace(/^https?:\/\//, "").replace(/\/$/, "");
-        return `<a class="btn ${i === 0 ? "btn--acc" : "btn--line"}" href="${esc(safe)}" target="_blank" rel="noopener noreferrer">${br && br.path ? brandIcon(br) : ic("link")}<span>${esc(label)}</span>${i > 0 ? `<span class="btn-meta">${esc(host.split("/")[0])}</span>` : ""}</a>`;
-      }).join("")}</div></section>`
+  // 8. Links (filter unsafe URLs, dedupe, preserve custom labels)
+  const seenUrls = new Set<string>();
+  const validLinks = links.reduce<{ label: string; url: string; host: string; brand: ReturnType<typeof brandOf> }[]>((acc, [k, u]) => {
+    const safe = safeExt(u);
+    if (!safe || seenUrls.has(safe)) return acc;
+    seenUrls.add(safe);
+    const brand = brandOf(safe);
+    const host = new URL(safe).hostname.replace(/^www\./, "");
+    const rawLabel = (k || "").trim();
+    const label = rawLabel ? t(rawLabel) : brand ? brand.name : host;
+    acc.push({ label, url: safe, host, brand });
+    return acc;
+  }, []);
+  const linksHtml = validLinks.length
+    ? `<section class="box links-box"><h2>${esc(t("Links"))}</h2><div class="cta-stack">${validLinks.map((lk, i) =>
+        `<a class="btn ${i === 0 ? "btn--acc" : "btn--line"}" href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer">${lk.brand && lk.brand.path ? brandIcon(lk.brand) : ic("link")}<span class="btn-lbl">${esc(lk.label)}</span>${i > 0 ? `<span class="btn-meta">${esc(lk.host)}</span>` : ""}</a>`
+      ).join("")}</div></section>`
     : "";
 
   // 9. Source (event / course / origin)
