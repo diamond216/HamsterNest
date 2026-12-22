@@ -25,7 +25,7 @@ export function wireCards(grid: HTMLElement) {
   const outs = new WeakMap<HTMLElement, number>();
   const settles = new WeakMap<HTMLElement, number>();
 
-  const later = (fn: () => void) => { if (still()) { fn(); return 0; } return window.setTimeout(fn, D.short); };
+  const later = (fn: () => void, ms = D.short) => { if (still()) { fn(); return 0; } return window.setTimeout(fn, ms); };
   const stopVid = () => {
     clearTimeout(t1);
     const v = vid, pr = cur ? $(".pc__prog", cur) : null;
@@ -44,27 +44,42 @@ export function wireCards(grid: HTMLElement) {
     clearTimeout(outs.get(c));
     outs.set(c, later(() => c.classList.remove("s-out")));
   };
-  const settle = (c: HTMLElement) => {
+  const settle = (c: HTMLElement, dropPlate = false) => {
     clearTimeout(settles.get(c));
     settles.set(c, later(() => {
       if (c.classList.contains("s-open")) return;
-      c.classList.remove("s-up");
+      c.classList.remove("s-closing", "s-up");
       const m = $(".pc__more", c); if (m) m.innerHTML = "";
-    }));
+      if (dropPlate && c !== cur) plateOff(c);
+    }, D.medium));
   };
-  const shut = (c = cur) => {
-    if (!c) return;
+  const shut = (c = cur, dropPlate = false) => {
+    if (!c) return false;
+    const wasOpen = c.classList.contains("s-open");
+    if (!wasOpen) {
+      if (c.classList.contains("s-closing")) {
+        if (dropPlate) settle(c, true);
+        return true;
+      }
+      return false;
+    }
     c.classList.remove("s-open");
-    settle(c);
+    if (!still()) {
+      c.classList.add("s-closing");
+      settle(c, dropPlate);
+    } else {
+      c.classList.remove("s-closing", "s-up");
+      const m = $(".pc__more", c); if (m) m.innerHTML = "";
+      if (dropPlate && c !== cur) plateOff(c);
+    }
+    return true;
   };
   const hide = () => {
     clearTimeout(grace);
     const c = cur;
     stopVid(); cur = null; how = "";
-    if (c) {
-      shut(c);
-      plateOff(c);
-    }
+    if (!c) return;
+    if (!shut(c, true)) plateOff(c);
   };
   const startVid = (c: HTMLElement, w: Work) => {
     const pic = $(".pc__pic", c); if (!pic || !w.video || still()) return;
@@ -127,6 +142,7 @@ export function wireCards(grid: HTMLElement) {
     if (hushed === c) return;
     const more = $(".pc__more", c); if (!more) return;
     clearTimeout(settles.get(c));
+    c.classList.remove("s-closing");
     more.innerHTML = `<span class="pc__mw"><span class="pc__mc">${drawerHtml(w)}</span></span>`;
     c.style.setProperty("--ch", `${c.offsetHeight + 16}px`);
     place(c);
@@ -146,8 +162,10 @@ export function wireCards(grid: HTMLElement) {
     if (c === cur) return;
     const w = workOf(c.dataset.id); if (!w) return;
     stopVid();
-    if (cur) { shut(cur); plateOff(cur); }
+    const prev = cur;
     cur = c; how = mode; hushed = null;
+    if (prev && !shut(prev, true)) plateOff(prev);
+    clearTimeout(outs.get(c));
     c.classList.remove("s-out");
     if (mode === "mouse") c.classList.add("s-hl");
     t1 = window.setTimeout(() => fire(c), BEAT);
