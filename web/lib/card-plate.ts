@@ -10,7 +10,8 @@ const BEAT = 300, GRACE = 150, MOVE = 4, LIFT = 4, PLATE = 8;
 
 const drawerHtml = (w: Work) => {
   const t = (s: string) => translate(s, currentLang());
-  return `<span class="pc__more__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</span>`;
+  const p = (cls: string, s: string, raw = false) => `<p class="${cls}"${th(raw ? s : t(s))}>${raw ? s : esc(t(s))}</p>`;
+  return p("bl", w.blurb) + p("fx", w.genre) + p("lu", `<i></i>${esc(t("Latest update"))}`, true) + p("ut", w.update.what);
 };
 
 export function wireCards(grid: HTMLElement) {

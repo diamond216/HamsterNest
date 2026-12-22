@@ -186,13 +186,19 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
 
   useLayoutEffect(() => { hv.current?.hide(); }, [visible, lang]);
 
+  const fadeT = useRef(0);
   useLayoutEffect(() => {
     if (!fade.current || outFade.current?.playState === "running") return;
     fade.current = false;
     outFade.current?.cancel(); outFade.current = null;
     const g = gridRef.current;
-    if (g && motionOn()) g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D.medium / 2, easing: E.soft });
-  }, [list]);
+    if (!g || !motionOn()) { g?.classList.remove("is-fade"); return; }
+    g.classList.remove("is-fade");
+    void g.offsetWidth;
+    g.classList.add("is-fade");
+    clearTimeout(fadeT.current);
+    fadeT.current = window.setTimeout(() => g.classList.remove("is-fade"), D.medium + 40);
+  }, [list, f, q]);
 
   useLayoutEffect(() => {
     const g = gridRef.current;
