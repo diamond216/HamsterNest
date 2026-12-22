@@ -10,11 +10,7 @@ const BEAT = 300, GRACE = 150, MOVE = 4, LIFT = 4, PLATE = 8;
 
 const drawerHtml = (w: Work) => {
   const t = (s: string) => translate(s, currentLang());
-  const frame = (n: number) => {
-    const label = t(`Sample picture ${n}`);
-    return `<span class="pc__more__pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2a1 1 0 0 0-1.4 0L6 20"/></svg><span${th(label)}>${esc(label)}</span></span>`;
-  };
-  return `<span class="pc__more__name"${th(w.name)}>${esc(w.name)}</span><span class="pc__more__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</span><span class="pc__more__pics">${frame(1)}${frame(2)}</span>`;
+  return `<span class="pc__more__name"${th(w.name)}>${esc(w.name)}</span><span class="pc__more__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</span>`;
 };
 
 export function wireCards(grid: HTMLElement) {
