@@ -105,7 +105,7 @@ body.m-drawer.ph .drawer-login{display:block}
 .hero .tag{height:30px;padding:0 14px;font-size:14px;transform:rotate(-3deg)}
 @keyframes pc-fade{from{opacity:0}to{opacity:1}}
 html:not(.calm) .grid.is-fade>.pc{animation:pc-fade var(--dur-medium) var(--ease-soft) both}
-.grid{position:relative;display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:32px 16px;align-items:start}
+.grid{position:relative;display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:33px 17px;align-items:start}
 @media (min-width:900px) and (max-width:1199px){.grid{--cols:3}}
 @media (min-width:600px) and (max-width:899px){.grid{--cols:2}}
 @media (max-width:599px){.grid{--cols:1}}
@@ -419,7 +419,7 @@ html:not(.calm) .chips--leave .chips__panel .chip{animation:none}
   .chips--open .chips__panel{display:flex}
   .chips__panel .chips__g{flex-wrap:wrap;overflow:visible;margin:0;padding:0;max-width:none}
   .chips__panel .chips__g--rk{margin-left:0}
-  .grid{gap:24px}
+  .grid{gap:25px}
   .hero{aspect-ratio:4/5;max-height:min(440px,60vh);margin:12px 0 4px}
   .hero__in{padding:24px;background:linear-gradient(0deg,rgba(14,12,10,.9),rgba(14,12,10,.8) 55%,rgba(14,12,10,.2))}
   .hero h2{font-size:36px}
