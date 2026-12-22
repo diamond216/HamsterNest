@@ -782,9 +782,9 @@ body.m-mini .side .mini-only{display:block}
 .cta-stack{display:flex;flex-direction:column;gap:8px}
 .cta-stack .btn{width:100%;min-width:0;height:38px;overflow:hidden;justify-content:center}
 .cta-stack .btn svg{flex:none;width:16px;height:16px}
-.cta-stack .btn-lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cta-stack .btn-lbl{flex:0 0 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cta-stack .btn--line{justify-content:flex-start}
-.cta-stack .btn-meta{flex:none;margin-left:auto;padding-left:8px;font:400 12px/1 var(--mono);color:var(--t3)}
+.cta-stack .btn-meta{flex:1 1 auto;min-width:0;margin-left:auto;padding-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;font:400 12px/1 var(--mono);color:var(--t3)}
 .src-link{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);transition:background-color var(--dur-short) var(--ease-soft),border-color var(--dur-short) var(--ease-soft)}
 .src-link:hover{background:var(--raised);border-color:var(--t3)}
 .src-ico{width:34px;height:34px;border-radius:8px;background:var(--raised);display:grid;place-items:center;flex:none;color:var(--t1)}
