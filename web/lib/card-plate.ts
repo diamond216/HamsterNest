@@ -6,7 +6,7 @@ import { esc, th } from "./card-html";
 
 const $ = <E extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<E & Element>(s) as E | null;
 
-const BEAT = 300, GRACE = 150, MOVE = 4, LIFT = 4, PLATE = 8;
+const BEAT = 300, GRACE = 150, MOVE = 4, PLATE = 8;
 
 const drawerHtml = (w: Work) => {
   const t = (s: string) => translate(s, currentLang());
@@ -130,9 +130,8 @@ export function wireCards(grid: HTMLElement) {
   };
   const place = (c: HTMLElement) => {
     const r = c.getBoundingClientRect(), h = ($(".pc__mc", c)?.offsetHeight || 0) + PLATE;
-    const lift = still() ? 0 : LIFT;
-    const downBottom = r.bottom + PLATE - lift + h;
-    const upTop = r.top - PLATE - lift - h;
+    const downBottom = r.bottom + PLATE + h;
+    const upTop = r.top - PLATE - h;
     const ceil = edge() + 6;
     const overDown = downBottom - innerHeight;
     const overUp = ceil - upTop;
