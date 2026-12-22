@@ -98,17 +98,15 @@ function hand(k) {
   return svg("0 0 16 10", `<g shape-rendering="crispEdges">${s}</g>`);
 }
 
-const painters = { Game: new GamePainter(), IoT: new IotPainter(), Web: new WebPainter(), Idea: new IdeaPainter() };
+const painters = { Game: new GamePainter(), IoT: new IotPainter(), Web: new WebPainter() };
 
-const TONE = { Idea: ["#E8665A", "#159C6B", "#3A6FD8", "#E0A030"] };
-function toneOf(work) {
+function toneOf(work: Work) {
   if (work.room === "Game") {
     const p = GamePainter.PALETTES[GamePainter.KEEP[work.id] ?? new Rng(work.id).int(GamePainter.PALETTES.length)];
     return { bg: p[0], acc: p[1] === "#E8E6D8" ? p[2] : p[1] };
   }
   if (work.room === "IoT") return { bg: IotPainter.BG[new Rng(work.id).int(6)], acc: "#FFD24A" };
-  if (work.room === "Web") { const c = WebPainter.TINT[new Rng(work.id).int(5)][1]; return { bg: c, acc: c }; }
-  const c = TONE.Idea[new Rng(work.id).int(4)];
+  const c = WebPainter.TINT[new Rng(work.id).int(5)][1];
   return { bg: c, acc: c };
 }
 

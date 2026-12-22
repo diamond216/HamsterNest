@@ -24,7 +24,7 @@ type Draft = {
 type Item = { url: string; video: boolean; name: string; dur: number | null };
 type Check = [string, boolean, boolean, string?, string?];
 
-const PLATFORMS: Record<Room, string[]> = { Game: ["Windows", "macOS", "Linux", "Web", "Android", "iOS"], IoT: ["ESP32", "Arduino", "Raspberry Pi", "Android", "iOS"], Web: ["Web", "Android", "iOS"], Idea: ["Pitch deck", "Poster", "Web"] };
+const PLATFORMS: Record<Room, string[]> = { Game: ["Windows", "macOS", "Linux", "Web", "Android", "iOS"], IoT: ["ESP32", "Arduino", "Raspberry Pi", "Android", "iOS"], Web: ["Web", "Android", "iOS"] };
 const LIMITS = { name: 40, line: 80, about: 900, files: 8, clip: 60 };
 const KEY = "nest-post-draft";
 
@@ -203,7 +203,7 @@ class PostPage {
     const room = d.room;
     d.genres = d.genres.filter((v) => rooms[room].includes(v)); d.platforms = d.platforms.filter((v) => PLATFORMS[room].includes(v));
     g.innerHTML = `<span id="genres-l">${x("Genre")} <i>${x("Pick one or two")}</i></span>${this.choice("genres", rooms[room], d.genres, true)}`;
-    p.innerHTML = `<span id="platforms-l">${x(room === "Idea" ? "Shared as" : "Runs on")} <i>${x("Optional")}</i></span>${this.choice("platforms", PLATFORMS[room], d.platforms, true)}`;
+    p.innerHTML = `<span id="platforms-l">${x("Runs on")} <i>${x("Optional")}</i></span>${this.choice("platforms", PLATFORMS[room], d.platforms, true)}`;
     this.wireChoices(g); this.wireChoices(p);
   }
 
