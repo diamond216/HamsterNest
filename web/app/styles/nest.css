@@ -589,7 +589,7 @@ html:not(.calm) .gal :is(.gal__nav,.gal__play){transition:opacity var(--dur-shor
 .pc.s-closing .pc__more{pointer-events:none}
 .pc__more p{margin:0}
 .pc__more .bl{font-size:14px;line-height:1.5;color:var(--t2);display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pc__more .fx{margin-top:10px;font-size:13px;line-height:20px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc__more .fx{display:inline-flex;align-items:center;width:fit-content;max-width:100%;min-height:22px;margin-top:10px;padding:2px 10px;border:1px solid color-mix(in srgb,var(--t2) 32%,transparent);border-radius:999px;background:color-mix(in srgb,var(--t2) 8%,transparent);font-size:12px;line-height:1.2;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc__more .lu{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;line-height:18px;color:var(--t3)}
 .pc__more .lu i{width:6px;height:6px;border-radius:3px;background:var(--acc)}
 .pc__more .ut{font-size:14px;line-height:1.45;color:var(--t1);display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
