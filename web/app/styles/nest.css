@@ -323,7 +323,7 @@ body.m-drawer .side{display:block;top:0;z-index:60;padding-top:8px;background:va
 .tag{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 10px;border:0;border-radius:0;background:linear-gradient(180deg,var(--tag-sheen,rgba(255,255,255,.22)),transparent 45%),var(--tag-bg,#D0B080);color:var(--tag-ink,#1F1B16);font:500 12px/1 var(--f);clip-path:polygon(4px 0,calc(100% - 3px) 0,100% 18%,calc(100% - 4px) 34%,100% 52%,calc(100% - 3px) 70%,100% 86%,calc(100% - 2px) 100%,3px 100%,0 84%,4px 66%,0 48%,3px 30%,0 14%);transform:rotate(-2.5deg);font-family:var(--f)}
 .tag[data-room="Game"]{--tag-bg:#522D8C;--tag-sheen:#7E4CC433;--tag-ink:#FFFFFF}
 .tag[data-room="IoT"]{--tag-bg:#1D3B26;--tag-sheen:#00B52633;--tag-ink:#FFFFFF}
-.tag[data-room="Web"]{--tag-bg:#0022B8;--tag-sheen:#0044FF33;--tag-ink:#FFFFFF}
+.tag[data-room="Web"]{--tag-bg:#4FB3DA;--tag-sheen:#98D5EE33;--tag-ink:#1F1B16}
 .pc:nth-child(even) .tag,.sl:nth-child(even) .tag,.mas__col>.lc:nth-child(even) .tag,.tz-row .tag:nth-child(even){transform:rotate(2deg)}
 .wt .tag{transform:rotate(2.5deg)}
 .thm .ico{width:20px;height:20px}
