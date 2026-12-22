@@ -4,10 +4,12 @@ export type TierMark = { kind: "badge"; metal: string[] } | { kind: "script" | "
 export type Tier = { id: TierId; name: string; color: string; note: string; mark: TierMark };
 export type Row = [name: string, room: string, maker: string, blurb: string, scribble?: string];
 export type Work = {
-  id: string; name: string; room: Room; genre: string; maker: string; blurb: string; scribble?: string;
+  id: string; name: string; room: Room; genre: string; maker: string; blurb: string; subtitle?: string; scribble?: string;
   tier: TierId; place: number; frames: number; video: string | null; posted: string; favs: number;
   update: { what: string; when: string }; platforms: string[];
   team?: [string, string][]; links?: [string, string][];
+  source?: { label: string; url: string; meta?: string };
+  description?: string;
 };
 const TIERS: Tier[] = [
   { id: "platinum", name: "Platinum", color: "#6E8FE0", note: "The 10 works with the most updates and plays this month.", mark: { kind: "badge", metal: ["#E3EAFF", "#9DB4F0", "#5F7FD6"] } },
@@ -101,7 +103,35 @@ const AGO = ["today", "yesterday", "2 days ago", "3 days ago", "5 days ago", "la
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 export const VIDEOS: Record<string, string> = {};
-const REAL: Record<string, Partial<Work>> = { "re-slash": { team: [["Phoom.x", ""], ["PetePeachPeat", ""], ["Dnsw", ""]], links: [["itch.io", "https://phoomx.itch.io/reslash"]] } };
+const REAL: Record<string, Partial<Work>> = {
+  "re-slash": {
+    subtitle: "Fast first-person hack-and-slash built around katana parries and momentum.",
+    team: [["Phoom.x", ""], ["PetePeachPeat", ""], ["Dnsw", ""]],
+    links: [["itch.io", "https://phoomx.itch.io/reslash"]],
+    source: { label: "phoomx/reslash", url: "https://github.com/hamster-nest-sample/re-slash", meta: "Godot / GDScript" },
+    description: [
+      "### About RE//SLASH",
+      "**RE//SLASH** is a *fast* first-person hack-and-slash where __parrying every attack__ keeps your speed alive. No ~~slow stamina bars~~, just rhythm and steel.",
+      "",
+      "> Chain three parries in a row to trigger Slash Mode and cut straight through the wave.",
+      "",
+      "### Highlights",
+      "- Instant restart after every room (`R` key)",
+      "- **Slash Mode** with time-slow hitstop and katana arc trails",
+      "- Secret bonus: ||Parry the final boss three times without dashing to unlock the white blade.||",
+      "",
+      "```",
+      "parry_window = 0.16 # seconds",
+      "if incoming_hit and timer <= parry_window:",
+      "    enter_slash_mode()",
+      "```",
+      "",
+      "Read the [demo page on itch.io](https://phoomx.itch.io/reslash) for build notes and controls.",
+      "",
+      '<div class="callout"><span class="callout__title">Playtest note</span><p>Runs smoothly on a school laptop with keyboard and mouse. Feedback on parry timing is welcome.</p></div>',
+    ].join("\n"),
+  },
+};
 export const works: Work[] = [];
 for (const t of TIERS) {
   ROWS[t.id].forEach(([name, room, maker, blurb, scribble], i) =>
