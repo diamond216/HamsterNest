@@ -21,7 +21,7 @@ const AFTER: [string, string][] = [
   ["Hamster Hub reads it", "An admin looks at every new project within two days and checks it against the rules."],
   ["It gets a tier", "Most new projects start in Bronze. Strong ones can start higher. Posting updates moves it up."],
   ["Or you get a note", "If something needs to change, you get a comment and the rule it's about. Fix it and send it again; there's no limit."],
-  ["Then keep it moving", "Post an update whenever something changes. Projects that update often rise to the top of Browse."],
+  ["Then keep it moving", "Post an update whenever something changes. Projects that update often rise to the top."],
 ];
 
 const hidden = () => { try { return localStorage.getItem(KEY) === "1"; } catch { return false; } };

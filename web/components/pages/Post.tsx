@@ -339,7 +339,7 @@ function gate(host: HTMLElement, t: T) {
   host.innerHTML = `<section class="gate"><span class="gate__ic" aria-hidden="true">✎</span>
     <h1>${x("Sign in to post your project")}</h1>
     <p>${x("Posting is free for every Hamster Hub student. Sign in and your draft is saved as you go.")}</p>
-    <div class="gate__acts"><button type="button" class="post btn btn--acc">${x("Sign in")}</button><a class="ghost3 btn btn--line" href="${esc(BASE + Paths.browse())}">${x("Back to Browse")}</a></div></section>`;
+    <div class="gate__acts"><button type="button" class="post btn btn--acc">${x("Sign in")}</button><a class="ghost3 btn btn--line" href="${esc(BASE + Paths.home())}">${x("Back to Home")}</a></div></section>`;
   $(".gate .post", host)!.addEventListener("click", () => Session.signIn());
 }
 

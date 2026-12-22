@@ -11,7 +11,14 @@ const config: NextConfig = {
   images: { unoptimized: true },
   agentRules: false,
   turbopack: { root: path.resolve(".") },
-  ...(staticExport ? { output: "export" as const } : {}),
+  ...(staticExport
+    ? { output: "export" as const }
+    : {
+        redirects: async () => [
+          { source: "/browse", destination: "/", permanent: true },
+          { source: "/browse/", destination: "/", permanent: true },
+        ],
+      }),
 };
 
 export default config;

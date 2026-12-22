@@ -45,7 +45,7 @@ function SearchForms({ onOpenClose }: { onOpenClose: (open: boolean) => void }) 
     e.preventDefault();
     const v = search.value.trim();
     if (search.onSubmit) return search.onSubmit(v);
-    if (v) router.push(Paths.browse({ q: v }), { transitionTypes: fwd() });
+    if (v) router.push(Paths.home({ q: v }), { transitionTypes: fwd() });
   };
   const esc = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== "Escape") return;
@@ -56,7 +56,7 @@ function SearchForms({ onOpenClose }: { onOpenClose: (open: boolean) => void }) 
   };
   return (
     <>
-      <form className="srch" role="search" action={Paths.browse()} onSubmit={submit}>
+      <form className="srch" role="search" action={Paths.home()} onSubmit={submit}>
         <svg className="ico" viewBox="0 0 24 24" aria-hidden="true" style={{ width: 18, height: 18, color: "var(--t3)" }}>
           <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
           <path d="M16 16l4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -66,7 +66,7 @@ function SearchForms({ onOpenClose }: { onOpenClose: (open: boolean) => void }) 
       </form>
       <div className="srch-row">
         <button type="button" className="ibtn" aria-label={t("Close search")} onClick={() => onOpenClose(false)}><Ico k="back" /></button>
-        <form className="srch" role="search" action={Paths.browse()} onSubmit={submit}>
+        <form className="srch" role="search" action={Paths.home()} onSubmit={submit}>
           <input ref={alt} id="srch-alt" type="search" name="q" placeholder={t("Search")} aria-label={t("Search Hamster Nest")} autoComplete="off" value={q} onChange={(e) => search.set(e.target.value)} onKeyDown={esc} />
           <button type="button" className="ibtn" style={{ width: 30, height: 30 }} aria-label={t("Clear")} onClick={() => { search.set(""); alt.current?.focus(); }}><Ico k="x" /></button>
         </form>
@@ -390,8 +390,8 @@ export function Shell({ children }: { children: ReactNode }) {
     };
   }, [layout, closeDrawer, openSearch, showAbout, reopenAcct]);
 
-  const cur = ({ home: "home", browse: "browse", devlogs: "logs" } as Record<string, string>)[page] || "";
-  const si = (k: "home" | "browse" | "logs", label: string, href: string) => (
+  const cur = ({ home: "home", devlogs: "logs" } as Record<string, string>)[page] || "";
+  const si = (k: "home" | "logs", label: string, href: string) => (
     <Link className="si" href={href} aria-current={cur === k ? "page" : undefined}><Ico k={k} /><span>{t(label)}</span></Link>
   );
   const seen = seenIds.map((id) => works.find((w) => w.id === id)).filter((w) => !!w);
@@ -451,7 +451,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 <hr />
               </div>
             )}
-            {si("home", "Home", Paths.home())}{si("browse", "Browse", Paths.browse())}{si("logs", "Dev logs", Paths.devlogs())}
+            {si("home", "Home", Paths.home())}{si("logs", "Dev logs", Paths.devlogs())}
             <div className="full-only">
               <hr /><h4 id="side-hist" tabIndex={-1}>{t("Browsing history")}</h4>
               {seen.length ? seen.slice(0, 5).map((w) => (
@@ -463,7 +463,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <div className="side-rooms">
                 <hr /><h4>{t("Rooms")}</h4>
                 {ROOM_NAMES.map((r) => (
-                  <Link key={r} className="si" href={Paths.browse({ room: r })}><span>{t(r)}</span><small>{works.filter((w) => w.room === r).length}</small></Link>
+                  <Link key={r} className="si" href={Paths.home({ room: r })}><span>{t(r)}</span><small>{works.filter((w) => w.room === r).length}</small></Link>
                 ))}
               </div>
               <div className="drawer-extra">

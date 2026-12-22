@@ -1,10 +1,9 @@
-export type IconName = "menu" | "browse" | "logs" | "about" | "home" | "search" | "link" | "play" | "back" | "next" | "pause" | "plus" | "copy" | "mail" | "alert" | "sun" | "moon" | "x" | "user" | "gear" | "history" | "out";
+export type IconName = "menu" | "logs" | "about" | "home" | "search" | "link" | "play" | "back" | "next" | "pause" | "plus" | "copy" | "mail" | "alert" | "sun" | "moon" | "x" | "user" | "gear" | "history" | "out";
 
 const GEAR: string = (() => { const p: string[] = []; for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4; [[-0.2, 8.6], [0.2, 8.6], [0.32, 6.4], [0.47, 6.4]].forEach(([o, r]) => { const t = a + o; p.push((p.length ? "L" : "M") + (12 + r * Math.cos(t)).toFixed(2) + " " + (12 + r * Math.sin(t)).toFixed(2)); }); } return '<path d="' + p.join("") + 'z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/>'; })();
 
 export const I: Record<IconName, string> = {
   menu: '<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
-  browse: '<rect x="4" y="4" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="4" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="4" y="13" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="13" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/>',
   logs: '<path d="M6 4h9l3 3v13H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 11h6M9 15h6M9 8h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
   about: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
   home: '<path d="M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-5h-6v5H5a1 1 0 01-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',

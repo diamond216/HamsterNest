@@ -79,7 +79,7 @@ function markup(w: Work, c: Ctx) {
   const place = tiers.indexOf(tier) * 10 + w.place, team = d.team(), links = d.links(), ch = d.contact().filter(([k]) => k !== "phone");
   const ph = isPhone(), more = similar(w).slice(0, ph ? 4 : 10);
   const bare = { ...w, scribble: "" };
-  const backLabel = t(Back.label() || "Back"), backHref = Back.prev() ?? Paths.browse();
+  const backLabel = t(Back.label() || "Back to Home"), backHref = Back.prev() ?? Paths.home();
   const when = w.update.when[0].toUpperCase() + w.update.when.slice(1);
   const pitch = t(w.blurb);
   const head = `<div class="phead"><div><a class="backl" href="${href(backHref)}">${ic("back")}${esc(backLabel)}</a><span class="pmeta">${esc(t(w.genre))} / ${w.platforms.map((p) => esc(t(p))).join(" / ")}</span><div class="wt"><h1${th(w.name)}>${esc(w.name)}</h1><span class="tag" data-room="${esc(w.room)}">${esc(t(w.room))}</span></div><p class="pitch"${th(pitch)}>${esc(pitch)}</p></div>

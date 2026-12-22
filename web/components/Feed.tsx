@@ -98,12 +98,12 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
   useEffect(() => {
     const P = new URLSearchParams(location.search);
     search.set(P.get("q") || "");
-    const room = P.get("room") || (location.hash.match(/^#browse-(\w+)$/) || [])[1] || "";
+    const room = P.get("room") || "";
     const next: Omit<Filter, "q"> = { tab: ROOMS.find((r) => r.toLowerCase() === room.toLowerCase()) || "All", ranks: [], sort: "new" };
     let n = per();
     const back = readFeedState<Saved>(pathname);
     if (back) {
-      if (back.tab === "All" || ROOMS.includes(back.tab as never)) next.tab = back.tab as Tab;
+      if (!P.has("room") && (back.tab === "All" || ROOMS.includes(back.tab as never))) next.tab = back.tab as Tab;
       if (!cfg.noRank && Array.isArray(back.ranks)) next.ranks = back.ranks.filter((r): r is TierId => tiers.some((x) => x.id === r));
       if (!cfg.items && SORTS.some(([v]) => v === back.sort)) next.sort = back.sort as SortKey;
       if ((back.shown || 0) > n) n = back.shown!;

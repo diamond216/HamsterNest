@@ -40,6 +40,6 @@ export const Back = {
     const p = Back.prev();
     if (p === null) return "";
     const q = p.replace(/\/+$/, "");
-    return q === "" ? "Back to Home" : q === "/browse" ? "Back to Browse" : q === "/devlogs" ? "Back to Dev logs" : "Back";
+    return q === "" ? "Back to Home" : q === "/devlogs" ? "Back to Dev logs" : "Back";
   },
 };

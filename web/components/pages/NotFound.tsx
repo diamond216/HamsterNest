@@ -12,8 +12,7 @@ export default function NotFound() {
       <h1>{t("Page not found")}</h1>
       <p>{t("This page doesn't exist or has moved.")}</p>
       <div className="gate__acts">
-        <Link className="post btn btn--acc" href={Paths.browse()}>{t("Go to Browse")}</Link>
-        <Link className="ghost3 btn btn--line" href={Paths.home()}>{t("Back to Home")}</Link>
+        <Link className="post btn btn--acc" href={Paths.home()}>{t("Back to Home")}</Link>
       </div>
     </section>
   );

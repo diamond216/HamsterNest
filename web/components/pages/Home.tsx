@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "@/components/NestLink";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { Feed } from "@/components/Feed";
 import { Ico } from "@/components/atoms";
 import { useNest } from "@/lib/nest";
@@ -140,15 +140,24 @@ function Hero() {
   );
 }
 
-export default function Home() {
+function HomeFeed() {
   const router = useRouter();
+  const sp = useSearchParams();
+  return (
+    <Feed key={sp.toString()} title="Projects" h="h2" per={() => (innerWidth < 900 ? 3 : 12)}
+      onSubmit={(q) => { if (q) router.push(Paths.home({ q }), { transitionTypes: fwd() }); }} />
+  );
+}
+
+export default function Home() {
   return (
     <>
       <h1 className="vh">Hamster Nest</h1>
       <Hero />
       <div id="feed">
-        <Feed title="Projects" h="h2" per={() => (innerWidth < 900 ? 3 : 12)}
-          onSubmit={(q) => { if (q) router.push(Paths.browse({ q }), { transitionTypes: fwd() }); }} />
+        <Suspense fallback={null}>
+          <HomeFeed />
+        </Suspense>
       </div>
     </>
   );
