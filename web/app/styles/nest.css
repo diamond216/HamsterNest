@@ -319,6 +319,13 @@ body.m-drawer .side{display:block;top:0;z-index:60;padding-top:8px;background:va
 .sample{position:absolute;left:8px;top:8px;height:20px;display:inline-flex;align-items:center;padding:0 6px;border-radius:4px;background:rgba(20,18,15,.7);color:#fff;font:500 12px/1 var(--mono);font-family:var(--f);font-weight:600}
 .sh .n{font:400 13px/1 var(--mono);color:var(--t3);font-family:var(--f)}
 .tag{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 10px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:999px;background:transparent;color:inherit;font:500 12px/1 var(--f);font-family:var(--f)}
+.tag[data-room="Game"],.tag[data-room="IoT"],.tag[data-room="Web"]{border-color:var(--tag-c);color:var(--tag-ink)}
+.tag[data-room="Game"]{--tag-c:#8C0DCE;--tag-ink:#8C0DCE}
+.tag[data-room="IoT"]{--tag-c:#a7c957;--tag-ink:#4d6b18}
+.tag[data-room="Web"]{--tag-c:#00b4d8;--tag-ink:#006f87}
+:root[data-theme=dark] .tag[data-room="Game"]{--tag-ink:#cb7af2}
+:root[data-theme=dark] .tag[data-room="IoT"]{--tag-ink:#a7c957}
+:root[data-theme=dark] .tag[data-room="Web"]{--tag-ink:#00b4d8}
 .thm .ico{width:20px;height:20px}
 [data-theme=dark] .thm__sun,:root:not([data-theme=dark]) .thm__moon{display:none}
 .thm[aria-pressed=true]{background:var(--raised2)}
