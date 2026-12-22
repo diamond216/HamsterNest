@@ -147,11 +147,6 @@ function markup(w: Work, c: Ctx) {
           <span class="meta-label">${esc(t("Period"))}</span>
           <span class="meta-val meta-mono">${esc(periodLabel)}</span>
         </span>` : ""}
-        ${w.platforms.length ? `<span class="meta-sep" aria-hidden="true"></span>
-        <span class="meta-item">
-          <span class="meta-label">${esc(t("Runs on"))}</span>
-          <span class="meta-val">${esc(w.platforms.map(t).join(", "))}</span>
-        </span>` : ""}
       </div>
     </section>`;
 
