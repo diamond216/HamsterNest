@@ -202,7 +202,7 @@ body.m-drawer.ph .drawer-login{display:block}
 .sl span{display:block;font-size:13px;color:var(--t3);margin-top:2px}
 .sl .slr{display:flex;align-items:flex-start;gap:8px;margin:0}
 .sl .slr b{flex:1;min-width:0}
-.sl .slr .tag{display:inline-flex;margin:2px 2px 0 0;color:var(--tag-ink,var(--tape-ink))}
+.sl .slr .tag{display:inline-flex;margin:2px 2px 0 0;color:var(--tag-ink,#1F1B16)}
 .cbox .cpop{left:auto;right:0}
 .cpop h4{margin:0 0 8px;padding-right:40px;font:500 15px/1.4 var(--f)}
 .cpop .x,.sheet .x{position:absolute;right:8px;top:8px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--t1);cursor:pointer}
@@ -318,10 +318,10 @@ body.m-drawer .side{display:block;top:0;z-index:60;padding-top:8px;background:va
 .phd .sub{margin-top:4px;font:400 13px/1.5 var(--mono);color:var(--t3);font-family:var(--f)}
 .sample{position:absolute;left:8px;top:8px;height:20px;display:inline-flex;align-items:center;padding:0 6px;border-radius:4px;background:rgba(20,18,15,.7);color:#fff;font:500 12px/1 var(--mono);font-family:var(--f);font-weight:600}
 .sh .n{font:400 13px/1 var(--mono);color:var(--t3);font-family:var(--f)}
-.tag{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 10px;border:0;border-radius:0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%),var(--tag-bg,var(--tape));color:var(--tag-ink,var(--tape-ink));font:500 12px/1 var(--f);clip-path:polygon(4px 0,calc(100% - 3px) 0,100% 18%,calc(100% - 4px) 34%,100% 52%,calc(100% - 3px) 70%,100% 86%,calc(100% - 2px) 100%,3px 100%,0 84%,4px 66%,0 48%,3px 30%,0 14%);transform:rotate(-2.5deg);font-family:var(--f)}
-.tag[data-room="Game"]{--tag-bg:#8C0DCE;--tag-ink:#FFFFFF}
-.tag[data-room="IoT"]{--tag-bg:#a7c957;--tag-ink:#1F1B16}
-.tag[data-room="Web"]{--tag-bg:#00b4d8;--tag-ink:#1F1B16}
+.tag{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 10px;border:0;border-radius:0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%),var(--tag-bg,#D0B080);color:var(--tag-ink,#1F1B16);font:500 12px/1 var(--f);clip-path:polygon(4px 0,calc(100% - 3px) 0,100% 18%,calc(100% - 4px) 34%,100% 52%,calc(100% - 3px) 70%,100% 86%,calc(100% - 2px) 100%,3px 100%,0 84%,4px 66%,0 48%,3px 30%,0 14%);transform:rotate(-2.5deg);font-family:var(--f)}
+.tag[data-room="Game"]{--tag-bg:#C67DF5}
+.tag[data-room="IoT"]{--tag-bg:#a7c957}
+.tag[data-room="Web"]{--tag-bg:#00b4d8}
 .pc:nth-child(even) .tag,.sl:nth-child(even) .tag,.mas__col>.lc:nth-child(even) .tag,.tz-row .tag:nth-child(even){transform:rotate(2deg)}
 .wt .tag{transform:rotate(2.5deg)}
 .thm .ico{width:20px;height:20px}
