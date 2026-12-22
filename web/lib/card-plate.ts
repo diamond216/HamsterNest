@@ -98,16 +98,33 @@ export function wireCards(grid: HTMLElement) {
   const seekTo = (v: HTMLVideoElement, s: number) => { if (v.duration) v.currentTime = Math.max(0, Math.min(v.duration - 0.05, s)); };
   const seekAt = (pr: HTMLElement, x: number) => { const v = live(), b = pr.getBoundingClientRect(); if (v && b.width) seekTo(v, ((x - b.left) / b.width) * v.duration); };
 
-  const edge = () => Math.max(0, ...[".tb", ".tabs2", ".chips"].map((q) => {
-    const e = $(q);
-    if (!e || getComputedStyle(e).display === "none") return 0;
-    const r = e.getBoundingClientRect();
-    return r.height > 0 ? r.bottom : 0;
-  }));
+  const edge = () => {
+    let top = 0;
+    for (const q of [".tb", ".tabs2"]) {
+      const e = $(q);
+      if (!e || getComputedStyle(e).display === "none") continue;
+      const r = e.getBoundingClientRect();
+      if (r.height > 0) top = Math.max(top, r.bottom);
+    }
+    const chips = $(".chips");
+    if (chips && getComputedStyle(chips).display !== "none" && !document.body.classList.contains("chips-away")) {
+      const r = chips.getBoundingClientRect();
+      const cs = getComputedStyle(chips);
+      const stickyTop = parseFloat(cs.top);
+      const stuck = r.height > 0 && Number.isFinite(stickyTop) && Math.abs(r.top - stickyTop) <= 2;
+      if (stuck) top = Math.max(top, r.bottom);
+    }
+    return top;
+  };
   const place = (c: HTMLElement) => {
     const r = c.getBoundingClientRect(), h = ($(".pc__mc", c)?.offsetHeight || 0) + PLATE;
     const lift = still() ? 0 : LIFT;
-    c.classList.toggle("s-up", r.bottom + PLATE - lift + h > innerHeight && r.top - PLATE - lift - h >= edge() + 6);
+    const downBottom = r.bottom + PLATE - lift + h;
+    const upTop = r.top - PLATE - lift - h;
+    const ceil = edge() + 6;
+    const overDown = downBottom - innerHeight;
+    const overUp = ceil - upTop;
+    c.classList.toggle("s-up", overDown > 0 && (overUp <= 0 || overUp < overDown));
   };
   const openDrawer = (c: HTMLElement, w: Work) => {
     if (hushed === c) return;
