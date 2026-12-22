@@ -87,16 +87,14 @@ function similar(w: Work) {
   return works.filter((x) => x.id !== w.id).map((x): [Work, number] => [x, score(x)]).sort((a, b) => b[1] - a[1] || ti(a[0]) - ti(b[0])).map(([x]) => x);
 }
 
-function resolveSource(w: Work, links: [string, string][]) {
-  if (w.source) {
-    const url = safeExt(w.source.url);
-    return url ? { label: w.source.label, url, meta: w.source.meta || "" } : null;
+function resolveSource(w: Work): { label: string; meta?: string } | null {
+  if (typeof w.source === "string" && w.source.trim()) return { label: w.source.trim() };
+  if (w.source && typeof w.source === "object" && w.source.label?.trim()) {
+    return { label: w.source.label.trim(), meta: w.source.meta };
   }
-  const gh = links.find(([k, u]) => k.toLowerCase() === "github" || /github\.com\//i.test(u));
-  if (!gh) return null;
-  const url = safeExt(gh[1]);
-  if (!url) return null;
-  return { label: url.replace(/^https?:\/\/(www\.)?github\.com\//i, ""), url, meta: "GitHub" };
+  const origin = w.originSubtitle || w.event;
+  if (origin?.trim()) return { label: origin.trim() };
+  return null;
 }
 
 function markup(w: Work, c: Ctx) {
@@ -106,8 +104,8 @@ function markup(w: Work, c: Ctx) {
   const place = tiers.indexOf(tier) * 10 + w.place;
   const team = d.team();
   const links = d.links();
-  const src = resolveSource(w, links);
-  const actionLinks = links.filter(([, u]) => !src || u !== src.url);
+  const src = resolveSource(w);
+  const actionLinks = links;
   const ch = d.contact().filter(([k]) => k !== "phone");
   const more = similar(w).slice(0, 4);
   const bare = { ...w, scribble: "" };
@@ -115,7 +113,6 @@ function markup(w: Work, c: Ctx) {
   const backHref = Back.prev() ?? Paths.home();
   const when = w.update.when[0].toUpperCase() + w.update.when.slice(1);
   const subtitle = t(w.shortDescription || w.subtitle || w.blurb);
-  const origin = w.originSubtitle || w.event || "";
   const periodLabel = w.period ? (w.period.to ? `${w.period.from} – ${w.period.to}` : w.period.from) : "";
   const slides = slidesFor(w);
 
@@ -150,10 +147,6 @@ function markup(w: Work, c: Ctx) {
         <span class="meta-item meta-period">
           <span class="meta-label">${esc(t("Period"))}</span>
           <span class="meta-val meta-mono">${esc(periodLabel)}</span>
-        </span>` : ""}
-        ${origin ? `<span class="meta-sep" aria-hidden="true"></span>
-        <span class="meta-item meta-origin">
-          <span class="meta-val">${esc(t(origin))}</span>
         </span>` : ""}
         ${w.platforms.length ? `<span class="meta-sep" aria-hidden="true"></span>
         <span class="meta-item">
@@ -198,9 +191,9 @@ function markup(w: Work, c: Ctx) {
       }).join("")}</div></section>`
     : "";
 
-  // 9. Source
+  // 9. Source (event / course / origin)
   const sourceHtml = src
-    ? `<section class="box"><h2>${esc(t("Source"))}</h2><a class="src-link" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer"><span class="src-ico">${ic("link")}</span><span class="src-text"><b>${esc(src.label)}</b>${src.meta ? `<span>${esc(src.meta)}</span>` : ""}</span></a></section>`
+    ? `<section class="box src-box"><h2>${esc(t("Source"))}</h2><div class="src-link"><span class="src-ico">${ic("logs")}</span><span class="src-text"><b${th(src.label)}>${esc(t(src.label))}</b>${src.meta ? `<span>${esc(t(src.meta))}</span>` : ""}</span></div></section>`
     : "";
 
   // 10. Team

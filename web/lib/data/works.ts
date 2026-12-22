@@ -11,7 +11,7 @@ export type Work = {
   update: { what: string; when: string }; platforms: string[];
   teamName?: string; leader?: string;
   team?: [string, string][]; links?: [string, string][];
-  source?: { label: string; url: string; meta?: string };
+  source?: string | { label: string; meta?: string };
   description?: string;
 };
 const TIERS: Tier[] = [
@@ -109,13 +109,15 @@ export const VIDEOS: Record<string, string> = {};
 const REAL: Record<string, Partial<Work>> = {
   "re-slash": {
     shortDescription: "Fast first-person hack-and-slash built around katana parries and momentum.",
-    originSubtitle: "Game Jam 2026",
+    source: { label: "Game Jam 2026", meta: "Event" },
     period: { from: "2026-10", to: "2026-12" },
     teamName: "Team Katana",
     leader: "Phoom.x",
     team: [["Phoom.x", ""], ["PetePeachPeat", ""], ["Dnsw", ""]],
-    links: [["itch.io", "https://phoomx.itch.io/reslash"]],
-    source: { label: "phoomx/reslash", url: "https://github.com/hamster-nest-sample/re-slash", meta: "Godot / GDScript" },
+    links: [
+      ["itch.io", "https://phoomx.itch.io/reslash"],
+      ["GitHub", "https://github.com/hamster-nest-sample/re-slash"],
+    ],
     description: [
       "### About RE//SLASH",
       "**RE//SLASH** is a *fast* first-person hack-and-slash where __parrying every attack__ keeps your speed alive. No ~~slow stamina bars~~, just rhythm and steel.",
