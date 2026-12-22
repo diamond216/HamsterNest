@@ -6,36 +6,27 @@ import { esc, th } from "./card-html";
 
 const $ = <E extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<E & Element>(s) as E | null;
 
-const BEAT = 300, GRACE = 150, MIN_W = 220, MOVE = 4, LIFT = 4, PLATE = 8, GAP = 8, POP_W = 288;
-const TAB = 14, ARW = 12, CR = 12;
+const BEAT = 300, GRACE = 150, MOVE = 4, LIFT = 4, PLATE = 8;
 
-const popTop = () => Math.max(0, ...[".tb", ".chips"].map((s) => $(s)?.getBoundingClientRect().bottom ?? 0)) + GAP;
-
-const outline = (h: number, ay: number) => {
-  const x0 = 0.5, xr = POP_W - 0.5, xt = POP_W + ARW - 0.5, y0 = 0.5, y1 = h - 0.5, b = ARW;
-  return `M${x0 + CR} ${y0}H${xr - CR}A${CR} ${CR} 0 0 1 ${xr} ${y0 + CR}V${ay - b}L${xt} ${ay}L${xr} ${ay + b}V${y1 - CR}A${CR} ${CR} 0 0 1 ${xr - CR} ${y1}H${x0 + CR}A${CR} ${CR} 0 0 1 ${x0} ${y1 - CR}V${y0 + CR}A${CR} ${CR} 0 0 1 ${x0 + CR} ${y0}Z`;
-};
-
-const popHtml = (w: Work) => {
+const drawerHtml = (w: Work) => {
   const t = (s: string) => translate(s, currentLang());
   const frame = (n: number) => {
     const label = t(`Sample picture ${n}`);
-    return `<div class="hp__pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2a1 1 0 0 0-1.4 0L6 20"/></svg><span${th(label)}>${esc(label)}</span></div>`;
+    return `<span class="pc__more__pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5.2-5.2a1 1 0 0 0-1.4 0L6 20"/></svg><span${th(label)}>${esc(label)}</span></span>`;
   };
-  return `<p class="hp__name"${th(w.name)}>${esc(w.name)}</p><p class="hp__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</p>${frame(1)}${frame(2)}<svg class="hp__edge" aria-hidden="true"><path/></svg>`;
+  return `<span class="pc__more__name"${th(w.name)}>${esc(w.name)}</span><span class="pc__more__blurb"${th(w.blurb)}>${esc(t(w.blurb))}</span><span class="pc__more__pics">${frame(1)}${frame(2)}</span>`;
 };
 
 export function wireCards(grid: HTMLElement) {
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
   const still = () => !motionOn();
   const rich = () => fine.matches && innerWidth >= 600;
-  const popOn = () => fine.matches && innerWidth >= 900;
   let cur: HTMLElement | null = null, how = "", t1 = 0, vid: HTMLVideoElement | null = null, drag: HTMLElement | null = null;
-  let pop: { el: HTMLElement; card: HTMLElement; see: boolean } | null = null;
-  let from = "left", hushed: HTMLElement | null = null, grace = 0, st = 0, waitMove = false, reopen: HTMLElement | null = null;
-  let mx = -1, my = -1, wx = 0, wy = 0, vx = 0, lt = 0;
+  let hushed: HTMLElement | null = null, grace = 0, st = 0, waitMove = false, reopen: HTMLElement | null = null;
+  let mx = -1, my = -1, wx = 0, wy = 0;
   const ac = new AbortController(), sig = { signal: ac.signal };
   const outs = new WeakMap<HTMLElement, number>();
+  const settles = new WeakMap<HTMLElement, number>();
 
   const later = (fn: () => void) => { if (still()) { fn(); return 0; } return window.setTimeout(fn, D.short); };
   const stopVid = () => {
@@ -56,22 +47,27 @@ export function wireCards(grid: HTMLElement) {
     clearTimeout(outs.get(c));
     outs.set(c, later(() => c.classList.remove("s-out")));
   };
-  const closePop = (p = pop) => {
-    if (!p) return;
-    if (p === pop) pop = null;
-    p.el.classList.add("out");
-    later(() => p.el.remove());
+  const settle = (c: HTMLElement) => {
+    clearTimeout(settles.get(c));
+    settles.set(c, later(() => {
+      if (c.classList.contains("s-open")) return;
+      c.classList.remove("s-up");
+      const m = $(".pc__more", c); if (m) m.innerHTML = "";
+    }));
+  };
+  const shut = (c = cur) => {
+    if (!c) return;
+    c.classList.remove("s-open");
+    settle(c);
   };
   const hide = () => {
     clearTimeout(grace);
     const c = cur;
     stopVid(); cur = null; how = "";
-    closePop();
-    if (c) plateOff(c);
-  };
-  const covers = (p: { el: HTMLElement }, c: HTMLElement) => {
-    const a = p.el.getBoundingClientRect(), b = c.getBoundingClientRect();
-    return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    if (c) {
+      shut(c);
+      plateOff(c);
+    }
   };
   const startVid = (c: HTMLElement, w: Work) => {
     const pic = $(".pc__pic", c); if (!pic || !w.video || still()) return;
@@ -102,57 +98,42 @@ export function wireCards(grid: HTMLElement) {
   const seekTo = (v: HTMLVideoElement, s: number) => { if (v.duration) v.currentTime = Math.max(0, Math.min(v.duration - 0.05, s)); };
   const seekAt = (pr: HTMLElement, x: number) => { const v = live(), b = pr.getBoundingClientRect(); if (v && b.width) seekTo(v, ((x - b.left) / b.width) * v.duration); };
 
-  const openPop = (c: HTMLElement, w: Work) => {
-    if (!popOn() || hushed === c || (pop && pop.card === c)) return;
-    const gs = getComputedStyle(grid), gap = parseFloat(gs.columnGap) || 16;
-    const cw = c.offsetWidth, x = c.offsetLeft;
-    if (cw < MIN_W) { closePop(); return; }
-    const pref = from === "left" ? "left" : "right", alt = pref === "left" ? "right" : "left";
-    const fits = (s: string) => (s === "left" ? x - gap - POP_W >= 0 : x + cw + gap + POP_W <= grid.clientWidth);
-    const side = fits(pref) ? pref : fits(alt) ? alt : "";
-    if (!side) { closePop(); return; }
-    const see = how === "key" || side !== from;
-    const el = document.createElement("div");
-    el.className = see ? "hp see" : "hp";
-    el.dataset.side = side;
-    el.setAttribute("aria-hidden", "true");
-    el.innerHTML = popHtml(w);
-    grid.append(el);
-    el.style.left = `${side === "left" ? x - gap - POP_W : x + cw + gap - TAB}px`;
-    const lo = popTop(), hi = innerHeight - GAP, h = el.offsetHeight;
-    const r = c.getBoundingClientRect(), lift = still() ? 0 : LIFT;
-    const up = r.top - PLATE - lift + h > innerHeight && r.bottom + PLATE - lift <= innerHeight;
-    const raw = up ? r.bottom + PLATE - lift - h : r.top - PLATE - lift;
-    const top = Math.max(lo, Math.min(raw, hi - h));
-    el.style.top = `${top - grid.getBoundingClientRect().top}px`;
-    const ay = Math.max(2 * ARW, Math.min(r.top + r.height / 2 - top, h - 2 * ARW));
-    const d = outline(h, ay), tf = side === "right" ? `matrix(-1 0 0 1 ${POP_W + TAB} 0)` : "";
-    el.querySelector(".hp__edge path")?.setAttribute("d", d);
-    el.querySelector(".hp__edge path")?.setAttribute("transform", tf);
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${POP_W + TAB}" height="${h}"><path transform="${tf}" d="${d}" fill="#000" stroke="#000" stroke-width="2"/></svg>`;
-    const m = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-    el.style.setProperty("mask-image", m);
-    el.style.setProperty("-webkit-mask-image", m);
-    const old = pop;
-    pop = { el, card: c, see };
-    closePop(old);
+  const edge = () => Math.max(0, ...[".tb", ".tabs2", ".chips"].map((q) => {
+    const e = $(q);
+    if (!e || getComputedStyle(e).display === "none") return 0;
+    const r = e.getBoundingClientRect();
+    return r.height > 0 ? r.bottom : 0;
+  }));
+  const place = (c: HTMLElement) => {
+    const r = c.getBoundingClientRect(), h = ($(".pc__mc", c)?.offsetHeight || 0) + PLATE;
+    const lift = still() ? 0 : LIFT;
+    c.classList.toggle("s-up", r.bottom + PLATE - lift + h > innerHeight && r.top - PLATE - lift - h >= edge() + 6);
+  };
+  const openDrawer = (c: HTMLElement, w: Work) => {
+    if (hushed === c) return;
+    const more = $(".pc__more", c); if (!more) return;
+    clearTimeout(settles.get(c));
+    more.innerHTML = `<span class="pc__mw"><span class="pc__mc">${drawerHtml(w)}</span></span>`;
+    c.style.setProperty("--ch", `${c.offsetHeight + 16}px`);
+    place(c);
+    const mc = $(".pc__mc", c);
+    if (mc) { mc.style.transition = "none"; void mc.offsetWidth; mc.style.transition = ""; }
+    c.classList.add("s-open");
   };
   const fire = (c: HTMLElement) => {
     if (c !== cur) return;
     const w = workOf(c.dataset.id);
     if (!w) return;
     if (!vid) startVid(c, w);
-    if (!(how === "mouse" && waitMove)) openPop(c, w);
+    if (!(how === "mouse" && waitMove)) openDrawer(c, w);
   };
-  const start = (c: HTMLElement, mode: string, dx = 0) => {
+  const start = (c: HTMLElement, mode: string) => {
     clearTimeout(grace);
     if (c === cur) return;
     const w = workOf(c.dataset.id); if (!w) return;
     stopVid();
-    if (cur) plateOff(cur);
-    if (pop && pop.card !== c && (pop.see || covers(pop, c))) closePop();
+    if (cur) { shut(cur); plateOff(cur); }
     cur = c; how = mode; hushed = null;
-    from = mode === "mouse" && dx < -2 ? "right" : "left";
     c.classList.remove("s-out");
     if (mode === "mouse") c.classList.add("s-hl");
     t1 = window.setTimeout(() => fire(c), BEAT);
@@ -162,17 +143,14 @@ export function wireCards(grid: HTMLElement) {
     if (e.pointerType !== "mouse" || !rich() || st) return;
     const target = e.target as Element;
     const c = target.closest<HTMLElement>(".pc");
-    if (c && grid.contains(c) && !c.classList.contains("pc--sk")) start(c, "mouse", mx < 0 || e.timeStamp - lt > 100 ? 0 : vx);
+    if (c && grid.contains(c) && !c.classList.contains("pc--sk")) start(c, "mouse");
   }, sig);
   grid.addEventListener("pointerout", (e) => {
     if (e.pointerType !== "mouse" || how !== "mouse") return;
     const to = e.relatedTarget as Element | null;
     if (to && grid.contains(to) && to.closest(".pc")) return;
     clearTimeout(grace);
-    if (pop) grace = window.setTimeout(hide, GRACE); else hide();
-  }, sig);
-  grid.addEventListener("pointerover", (e) => {
-    if (pop && pop.el.contains(e.target as Node)) clearTimeout(grace);
+    if (cur?.classList.contains("s-open")) grace = window.setTimeout(hide, GRACE); else hide();
   }, sig);
   grid.addEventListener("focusin", (e) => {
     const target = e.target as Element;
@@ -189,7 +167,10 @@ export function wireCards(grid: HTMLElement) {
   grid.addEventListener("pointerup", endDrag, sig);
   grid.addEventListener("pointercancel", endDrag, sig);
   grid.addEventListener("click", (e) => {
-    if ((e.target as Element).closest(".pc__prog")) e.preventDefault();
+    const el = e.target as Element;
+    if (el.closest(".pc__prog")) { e.preventDefault(); return; }
+    const m = el.closest(".pc__more");
+    if (m) $<HTMLAnchorElement>(".pc__link", m.closest(".pc")!)?.click();
   }, sig);
   grid.addEventListener("keydown", (e) => {
     const l = (e.target as Element).closest(".pc__link"), v = live(); if (!l || !v || !cur!.contains(l) || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -201,11 +182,12 @@ export function wireCards(grid: HTMLElement) {
 
   addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
-    vx = mx < 0 || e.timeStamp - lt > 100 ? 0 : vx * 0.6 + e.clientX - mx;
-    lt = e.timeStamp; mx = e.clientX; my = e.clientY;
+    mx = e.clientX; my = e.clientY;
     if (waitMove && (Math.abs(mx - wx) >= MOVE || Math.abs(my - wy) >= MOVE)) {
       waitMove = false;
-      if (cur && how === "mouse" && !pop && hushed !== cur) { const c = cur; clearTimeout(t1); t1 = window.setTimeout(() => fire(c), BEAT); }
+      if (cur && how === "mouse" && !cur.classList.contains("s-open") && hushed !== cur) {
+        const c = cur; clearTimeout(t1); t1 = window.setTimeout(() => fire(c), BEAT);
+      }
     }
   }, { passive: true, signal: ac.signal });
   document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) mx = my = -1; }, sig);
@@ -215,15 +197,18 @@ export function wireCards(grid: HTMLElement) {
     if (how === "key" || drag) return;
     const el = mx < 0 || !rich() ? null : document.elementFromPoint(mx, my);
     const c = el?.closest<HTMLElement>(".pc") ?? null;
-    if (c && c === back && c === cur && how === "mouse" && !pop) {
+    if (c && c === back && c === cur && how === "mouse" && !c.classList.contains("s-open")) {
       waitMove = false; clearTimeout(t1);
       t1 = window.setTimeout(() => fire(c), BEAT);
-    } else if (c && grid.contains(c) && !c.classList.contains("pc--sk")) start(c, "mouse");
-    else if (how === "mouse") hide();
+    } else if (c && grid.contains(c) && !c.classList.contains("pc--sk")) {
+      start(c, "mouse");
+      if (c === cur && c.classList.contains("s-open")) place(c);
+    } else if (how === "mouse") hide();
   };
   addEventListener("scroll", () => {
     if (drag) return;
-    if (how === "mouse") { if (pop && !reopen) reopen = pop.card; closePop(); }
+    if (how === "mouse") { if (cur?.classList.contains("s-open") && !reopen) reopen = cur; shut(); }
+    else if (cur?.classList.contains("s-open")) place(cur);
     waitMove = true; wx = mx; wy = my;
     clearTimeout(st);
     st = window.setTimeout(under, D.short);
@@ -233,7 +218,7 @@ export function wireCards(grid: HTMLElement) {
     if (e.key !== "Escape" || !cur) return;
     hushed = cur;
     stopVid();
-    closePop();
+    shut();
   }, sig);
   addEventListener("nest:motion", (e) => { if (!(e as CustomEvent<{ on: boolean }>).detail.on) stopVid(); }, sig);
   addEventListener("pageshow", (e) => { if (e.persisted) hide(); }, sig);
