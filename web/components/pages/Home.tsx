@@ -37,7 +37,7 @@ function SlideImg({ s, t, cls = "" }: { s: Slide; t: (x: string) => string; cls?
 function SlideIn({ s, t, cls = "" }: { s: Slide; t: (x: string) => string; cls?: string }) {
   return (
     <div className={`hero__in${cls}`}>
-      <span className="tag">{t(s.room)}</span>
+      <span className="tag" data-room={s.room}>{t(s.room)}</span>
       <h2 lang={thaiLang(s.title)}>{s.title}</h2>
       <p>{t(s.text)}</p>
       <div className="hero__acts">

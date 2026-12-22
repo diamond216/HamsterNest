@@ -28,7 +28,7 @@ function html(p: Post, i: number, t: (s: string) => string) {
   const meta = `<span class="lc__meta">${esc(t(`${p.w.name} · ${p.w.maker} · ${p.when}`))}</span>`;
   const label = t(`${p.title}, ${p.w.name}, ${p.when}. Open the project's updates`);
   const title = t(p.title);
-  if (!p.ratio) return `<a class="lc lc--text" href="${href}" data-go="${esc(route(p.w.id))}" aria-label="${esc(label)}"><span class="tag">${esc(t(p.w.room))}</span><span class="lc__title"${th(title)}>${esc(title)}</span><span class="lc__ex"${th(t(p.excerpt))}>${esc(t(p.excerpt))}</span>${meta}</a>`;
+  if (!p.ratio) return `<a class="lc lc--text" href="${href}" data-go="${esc(route(p.w.id))}" aria-label="${esc(label)}"><span class="tag" data-room="${esc(p.w.room)}">${esc(t(p.w.room))}</span><span class="lc__title"${th(title)}>${esc(title)}</span><span class="lc__ex"${th(t(p.excerpt))}>${esc(t(p.excerpt))}</span>${meta}</a>`;
   const [rw, rh] = p.ratio, hw = Math.min(1.5, Math.max(0.5, rh / rw)), iw = 600, ih = Math.round((iw * rh) / rw);
   const src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(draw({ ...p.w, scribble: "" }, p.frame));
   return `<a class="lc" href="${href}" data-go="${esc(route(p.w.id))}" aria-label="${esc(label)}"><span class="lc__pic" style="aspect-ratio:1 / ${hw.toFixed(3)}"><img src="${src}" alt="${esc(`${title}, ${t("image")}`)}" width="${iw}" height="${ih}"${i < 5 ? "" : ' loading="lazy"'} decoding="async" style="display:block;width:100%;height:100%;object-fit:cover"></span><span class="lc__title"${th(title)}>${esc(title)}</span>${meta}</a>`;
