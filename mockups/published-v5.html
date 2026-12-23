@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en" data-room="game">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your project is live · Hamster Nest</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --f:"IBM Plex Sans Thai Looped","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --disp:"Bai Jamjuree","IBM Plex Sans Thai Looped",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --top:56px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.38,.64,1);
+  --dur:160ms;
+  --page:#FAF9F6;
+  --surface:#F1EEE8;
+  --surface2:#E7E2D8;
+  --card:#FFFFFF;
+  --hair:rgba(31,27,22,.13);
+  --ink:#1F1B16;
+  --ink2:#57504A;
+  --ink3:#6E665C;
+  --on-acc:#FFFFFF;
+  --on-ink:#FFFFFF;
+  --warn:#7A4900;
+  --warn-bg:rgba(196,134,20,.14);
+  --ok:#1B5E3A;
+  --ok-bg:rgba(27,94,58,.12);
+  --frost:color-mix(in srgb,var(--page) 88%,transparent);
+  --frost-fx:blur(14px) saturate(120%);
+  --shadow:0 18px 42px -18px rgba(31,27,22,.22),0 2px 8px rgba(31,27,22,.06);
+  --acc:#7A0BB5;
+  --acc-hover:#620891;
+  --acc-tint:rgba(140,13,206,.09);
+  color-scheme:light;
+}
+:root[data-room="iot"]{--acc:#3E6614;--acc-hover:#2F4F0E;--acc-tint:rgba(167,201,87,.18)}
+:root[data-room="website"]{--acc:#006B82;--acc-hover:#005466;--acc-tint:rgba(0,180,216,.12)}
+:root[data-room="ai"]{--acc:#B43D18;--acc-hover:#923012;--acc-tint:rgba(224,116,78,.13)}
+:root[data-room="idea"]{--acc:#7C5214;--acc-hover:#613F0E;--acc-tint:rgba(208,176,128,.20)}
+:root[data-room="other"]{--acc:#4A433C;--acc-hover:#35302B;--acc-tint:rgba(74,67,60,.09)}
+
+:root[data-theme="dark"]{
+  --page:#0F0F0F;
+  --surface:#1A1A1A;
+  --surface2:#262626;
+  --card:#161616;
+  --hair:rgba(236,231,223,.14);
+  --ink:#ECE7DF;
+  --ink2:#BDB5AA;
+  --ink3:#A39B90;
+  --on-acc:#0F0F0F;
+  --on-ink:#0F0F0F;
+  --warn:#F0C46B;
+  --warn-bg:rgba(240,196,107,.14);
+  --ok:#7BD4A0;
+  --ok-bg:rgba(123,212,160,.14);
+  --shadow:0 22px 48px -16px rgba(0,0,0,.78),0 2px 10px rgba(0,0,0,.45);
+  --acc:#D494F9;--acc-hover:#E1B2FC;--acc-tint:rgba(212,148,249,.13);
+  color-scheme:dark;
+}
+:root[data-theme="dark"][data-room="iot"]{--acc:#B3D468;--acc-hover:#C5E084;--acc-tint:rgba(179,212,104,.14)}
+:root[data-theme="dark"][data-room="website"]{--acc:#5CD4EC;--acc-hover:#80E0F3;--acc-tint:rgba(92,212,236,.13)}
+:root[data-theme="dark"][data-room="ai"]{--acc:#F59D7E;--acc-hover:#F9B59D;--acc-tint:rgba(245,157,126,.13)}
+:root[data-theme="dark"][data-room="idea"]{--acc:#E5C287;--acc-hover:#EED2A3;--acc-tint:rgba(229,194,135,.14)}
+:root[data-theme="dark"][data-room="other"]{--acc:#C8C0B6;--acc-hover:#DBD4CB;--acc-tint:rgba(200,192,182,.11)}
+
+@supports not (backdrop-filter:blur(1px)){:root{--frost:var(--page)}}
+html.calm *,html.calm *::before,html.calm *::after,
+html.theme-swap *,html.theme-swap *::before,html.theme-swap *::after{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.5;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+svg{display:block;flex:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* Top bar */
+.tb{
+  position:sticky;top:0;z-index:40;height:var(--top);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 24px;background:var(--frost);
+  -webkit-backdrop-filter:var(--frost-fx);backdrop-filter:var(--frost-fx);
+  border-bottom:1px solid var(--hair);
+}
+.mark{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.mark__logo{display:block;width:auto;height:34px;flex:none}
+[data-theme="dark"] .mark__logo{filter:drop-shadow(0 0 .6px rgba(255,255,255,.7)) drop-shadow(0 0 3px rgba(255,255,255,.14))}
+.mark__w{font:600 16px/1 var(--disp);letter-spacing:-.01em;white-space:nowrap}
+.tb__r{display:flex;align-items:center;gap:8px;flex:none}
+.lang{display:inline-flex;padding:3px;border-radius:8px;background:var(--surface)}
+.lang button{
+  border:0;background:none;height:30px;padding:0 10px;border-radius:6px;
+  font:500 13px/1 var(--f);cursor:pointer;color:var(--ink2);
+}
+.lang button[aria-pressed="true"]{background:var(--card);color:var(--ink)}
+.ibtn{
+  display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:8px;
+  background:var(--surface);cursor:pointer;color:var(--ink);
+}
+.ibtn:hover{background:var(--surface2)}
+[data-theme="dark"] .thm__sun,:root:not([data-theme="dark"]) .thm__moon{display:none}
+
+/* Page Container */
+.wrap{max-width:1080px;margin:0 auto;padding:28px 24px 64px}
+
+/* Zone 1: Quiet Status Header (~80px) */
+.z-head{padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--hair)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;margin:0 0 6px;
+  font:600 12px/1 var(--mono);color:var(--ink2);letter-spacing:.05em;text-transform:uppercase;
+}
+.eyebrow__dot{width:8px;height:8px;border-radius:999px;background:var(--acc);flex:none}
+.z-head h1{margin:0;font:600 clamp(26px,3vw,34px)/1.14 var(--disp);letter-spacing:-.02em}
+.z-head__meta{margin:4px 0 0;font-size:14px;color:var(--ink2)}
+
+/* Zone 2: Asymmetric Hero Showcase + Action/Share Rail */
+.z-hero{
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);
+  gap:36px;align-items:start;
+}
+
+/* Signature Motion: Poster Stamp Landing (mount or Replay only) */
+@keyframes cardSettle{
+  0%{opacity:0;transform:translateY(-14px) scale(1.02)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes ticketStamp{
+  0%{opacity:0;transform:rotate(-12deg) scale(.85)}
+  68%{opacity:1;transform:rotate(1deg) scale(1.05)}
+  100%{opacity:1;transform:rotate(-2deg) scale(1)}
+}
+.z-hero.is-entering .hero-card{animation:cardSettle 420ms var(--spring) both}
+.z-hero.is-entering .hero-card .tag{animation:ticketStamp 340ms var(--spring) 80ms both}
+
+/* Left (62%): Real Featured 16:9 Project Card (flush left, zero -10px overhang!) */
+.hero-card{min-width:0}
+.hero-media{
+  position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
+  background:#140D1B;box-shadow:var(--shadow);
+}
+.hero-media canvas,.hero-media img{width:100%;height:100%;object-fit:cover;display:block}
+.clip-btn{
+  position:absolute;right:12px;bottom:12px;z-index:3;
+  display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;
+  border:0;border-radius:999px;background:rgba(15,15,15,.82);color:#FAF9F6;
+  font:500 13px/1 var(--f);cursor:pointer;backdrop-filter:blur(8px);
+}
+.clip-btn:hover{background:rgba(15,15,15,.95)}
+.hero-info{padding-top:16px;display:grid;gap:6px}
+.hero-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero-title-row h2{margin:0;font:600 22px/1.25 var(--disp);letter-spacing:-.015em}
+.hero-tagline{margin:0;font-size:15px;line-height:1.5;color:var(--ink2)}
+.hero-byline{margin:2px 0 0;font-size:13px;color:var(--ink3)}
+
+/* Notched Hamster Nest Room Ticket */
+.tag{
+  flex:none;display:inline-flex;align-items:center;height:24px;padding:0 11px;
+  color:#1F1B16;font:600 12px/1 var(--f);
+  clip-path:polygon(4px 0,calc(100% - 3px) 0,100% 18%,calc(100% - 4px) 34%,100% 52%,calc(100% - 3px) 70%,100% 86%,calc(100% - 2px) 100%,3px 100%,0 84%,4px 66%,0 48%,3px 30%,0 14%);
+  transform:rotate(-2deg);
+}
+.tag[data-genre="game"]{background:linear-gradient(135deg,#9E76B4 0%,#B896CA 50%,#DEC5EC 100%)}
+.tag[data-genre="iot"]{background:linear-gradient(135deg,#8CB342 0%,#A7C957 55%,#CBE08E 100%)}
+.tag[data-genre="website"]{background:linear-gradient(135deg,#38B6D8 0%,#66CBE6 55%,#9AE0F2 100%)}
+.tag[data-genre="ai"]{background:linear-gradient(135deg,#E09A7E 0%,#EBB59E 55%,#F6D4C4 100%)}
+.tag[data-genre="idea"]{background:linear-gradient(135deg,#D0B080 0%,#DFC69E 55%,#EEDCC0 100%)}
+.tag[data-genre="other"]{background:linear-gradient(135deg,#C4BCB0 0%,#D6D0C6 55%,#E6E1D8 100%)}
+
+/* Right (38%): Borderless Tonal Action & Share Rail */
+.rail{
+  background:var(--surface);border-radius:14px;padding:20px;
+  display:grid;gap:14px;min-width:0;
+}
+.btn-pri{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  height:44px;padding:0 18px;border:0;border-radius:10px;
+  background:var(--acc);color:var(--on-acc);font:600 15px/1 var(--disp);
+  cursor:pointer;white-space:nowrap;
+  transition:background-color var(--dur) var(--ease);
+}
+.btn-pri:hover{background:var(--acc-hover)}
+
+.url-pill{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  height:44px;padding:4px 4px 4px 12px;border-radius:10px;background:var(--card);min-width:0;
+}
+.url-text{
+  font:500 13px/1.2 var(--mono);color:var(--ink2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+.copy-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;
+  height:36px;min-width:74px;padding:0 12px;border:0;border-radius:7px;
+  background:var(--surface);color:var(--ink);font:600 13px/1 var(--f);cursor:pointer;
+}
+.copy-btn:hover{background:var(--surface2)}
+.copy-btn.is-ok{background:var(--acc);color:var(--on-acc)}
+
+.share-lbl{margin:2px 0 -6px;font:500 12px/1 var(--f);color:var(--ink3)}
+.share-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.share-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-height:48px;padding:6px 4px;border:0;border-radius:10px;
+  background:var(--card);color:var(--ink);font:500 11px/1.1 var(--f);cursor:pointer;
+}
+.share-btn:hover{background:var(--surface2)}
+.share-btn[aria-expanded="true"]{background:var(--acc);color:var(--on-acc)}
+
+.qr-panel{
+  display:grid;justify-items:center;gap:10px;padding:14px;border-radius:10px;background:var(--card);
+}
+.qr-panel[hidden]{display:none}
+.qr-panel canvas{display:block;border-radius:6px;background:#FFFFFF;padding:8px}
+.qr-save{
+  display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;
+  border:0;border-radius:8px;background:var(--surface);color:var(--ink);
+  font:500 13px/1 var(--f);cursor:pointer;
+}
+.qr-save:hover{background:var(--surface2)}
+
+.trust-note{margin:0;font-size:12px;color:var(--ink3)}
+
+/* Zone 3: Actionable Teammate Tracker (hairline-separated, zero boxes) */
+.z-team{margin-top:36px;padding-top:24px;border-top:1px solid var(--hair)}
+.sec-h{margin:0 0 14px;font:600 15px/1.2 var(--disp);color:var(--ink)}
+.team-list{display:grid;gap:0}
+.tm-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:11px 0;border-bottom:1px solid var(--hair);
+}
+.tm-row:last-child{border-bottom:0}
+.tm-left{display:flex;align-items:center;gap:11px;min-width:0}
+.face{
+  width:32px;height:32px;border-radius:50%;flex:none;
+  display:grid;place-items:center;font:600 13px/1 var(--disp);color:#FFFFFF;
+}
+.tm-meta{min-width:0}
+.tm-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:600 14px/1.3 var(--f)}
+.tm-role{font-size:13px;color:var(--ink3)}
+.badge{
+  display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;
+  font:600 11px/1 var(--f);
+}
+.badge--lead{background:var(--acc-tint);color:var(--acc)}
+.badge--pend{background:var(--warn-bg);color:var(--warn)}
+.inv-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:36px;padding:0 13px;border:0;border-radius:8px;
+  background:var(--surface);color:var(--ink);font:500 13px/1 var(--f);cursor:pointer;white-space:nowrap;
+}
+.inv-btn:hover{background:var(--surface2)}
+.inv-btn.is-ok{background:var(--acc);color:var(--on-acc)}
+
+/* Zone 4: Quiet Next Actions & Collapsed Receipt */
+.z-foot{
+  margin-top:28px;padding-top:20px;border-top:1px solid var(--hair);
+  display:grid;gap:16px;
+}
+.next-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.q-link{
+  display:inline-flex;align-items:center;min-height:36px;
+  font:500 14px/1 var(--f);color:var(--ink2);
+  text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:4px;
+}
+.q-link:hover{color:var(--ink);text-decoration-color:var(--ink)}
+
+.det summary{
+  list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  min-height:36px;font:500 13px/1 var(--mono);color:var(--ink3);
+}
+.det summary::-webkit-details-marker{display:none}
+.det summary:hover{color:var(--ink)}
+.det__chev{transition:transform var(--dur) var(--ease)}
+.det[open]>summary .det__chev{transform:rotate(180deg)}
+.det__body{
+  margin-top:10px;padding:14px 16px;border-radius:10px;background:var(--surface);
+  display:grid;gap:10px;font-size:13px;
+}
+.rec-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rec-row code{font:500 12px/1.4 var(--mono);word-break:break-all}
+.payload-pre{
+  margin:8px 0 0;padding:12px;border-radius:8px;background:var(--card);
+  font:400 12px/1.5 var(--mono);overflow-x:auto;max-height:240px;
+}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:24px;z-index:80;transform:translateX(-50%) translateY(14px);
+  opacity:0;pointer-events:none;padding:10px 16px;border-radius:999px;
+  background:var(--ink);color:var(--on-ink);font:500 13px/1.2 var(--f);
+  max-width:calc(100vw - 32px);text-align:center;
+  transition:opacity var(--dur) var(--ease),transform 200ms var(--spring);
+}
+.toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Hidden Dev Bar (only shown with ?dev=1) */
+.dev-bar{
+  margin-top:44px;padding-top:14px;border-top:1px solid var(--hair);
+  display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+  font-size:12px;color:var(--ink3);
+}
+.dev-bar[hidden]{display:none}
+.dev-bar button{
+  border:0;background:transparent;color:var(--ink3);font:500 12px/1 var(--mono);
+  padding:5px 9px;border-radius:6px;cursor:pointer;
+}
+.dev-bar button:hover,.dev-bar button[aria-pressed="true"]{background:var(--surface);color:var(--ink)}
+
+@media (max-width:859px){
+  .z-hero{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:599px){
+  .mark__w{display:none}
+  .tb{padding:0 14px}
+  .wrap{padding:18px 16px 48px}
+  .z-head{padding-bottom:14px;margin-bottom:16px}
+  .z-head h1{font-size:24px}
+  .hero-info{padding-top:12px}
+  .hero-title-row h2{font-size:19px}
+  .rail{padding:16px;gap:12px}
+  /* Guarantee >=44px tap targets on mobile */
+  .lang button{height:38px}
+  .ibtn{width:44px;height:44px}
+  .clip-btn{height:44px}
+  .url-pill{height:48px;padding:2px 2px 2px 12px}
+  .copy-btn{height:44px;min-width:80px}
+  .share-btn{min-height:52px}
+  .qr-save{height:44px}
+  .inv-btn{height:44px;padding:0 14px}
+  .q-link{min-height:44px}
+  .det summary{min-height:44px}
+}
+</style>
+</head>
+<body>
+<header class="tb">
+  <a class="mark" href="/" aria-label="Hamster Nest">
+    <img class="mark__logo" src="../web/public/img/logo-mark.png" alt="" width="34" height="34">
+    <span class="mark__w">Hamster Nest</span>
+  </a>
+  <div class="tb__r">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="th" aria-pressed="false">ไทย</button>
+    </div>
+    <button type="button" class="ibtn thm" id="btn-theme" aria-pressed="false" aria-label="Toggle dark mode">
+      <svg class="thm__sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      <svg class="thm__moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="pub-root"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+  const params = new URLSearchParams(location.search);
+  if (params.get("static") === "1") document.documentElement.classList.add("calm");
+  const devMode = params.get("dev") === "1";
+
+  const ROOMS = [
+    { id: "game", en: "Game", th: "เกม", sky1: "#1D1030", sky2: "#3E1B5E", glow: "#D494F9", warm: "#FFBE6B" },
+    { id: "iot", en: "IoT", th: "IoT", sky1: "#122110", sky2: "#27471C", glow: "#B3D468", warm: "#FFE082" },
+    { id: "website", en: "Web", th: "เว็บ", sky1: "#0B222D", sky2: "#12475B", glow: "#5CD4EC", warm: "#FFD180" },
+    { id: "ai", en: "AI", th: "AI", sky1: "#2A120C", sky2: "#542216", glow: "#F59D7E", warm: "#FFE0B2" },
+    { id: "idea", en: "Idea", th: "ไอเดีย", sky1: "#261B0D", sky2: "#4D3719", glow: "#E5C287", warm: "#FFF3D1" },
+    { id: "other", en: "Other", th: "อื่น ๆ", sky1: "#1C1A18", sky2: "#36312C", glow: "#C8C0B6", warm: "#F2EFE9" }
+  ];
+
+  const I18N = {
+    en: {
+      eyebrow: "Live · Public",
+      h1: "Your project is live",
+      viewProject: "View project page",
+      copy: "Copy",
+      copied: "Copied",
+      shareLabel: "Share",
+      discord: "Discord",
+      line: "LINE",
+      x: "X",
+      qr: "QR code",
+      saveQr: "Save QR PNG",
+      trust: "Edit or hide anytime in My Projects.",
+      playClip: "Play clip",
+      stopClip: "Pause clip",
+      justNow: "Just now",
+      school: "Triam Udom Suksa School",
+      tagline: "Cook and sling hot ramen across zero-gravity space stations.",
+      teamHead: (conf, total) => `Team · ${conf} of ${total} confirmed`,
+      leader: "Leader",
+      waiting: "Waiting",
+      copyInvite: "Copy invite",
+      you: "Sakana (You)",
+      roleMe: "Code, Design",
+      roleArt: "Art",
+      roleAudio: "Audio",
+      editProject: "Edit project",
+      postAnother: "Post another",
+      receiptToggle: "Receipt details",
+      refId: "Reference ID",
+      publishedAt: "Published",
+      copyId: "Copy ID",
+      jsonToggle: "JSON payload",
+      toastLink: "Project link copied",
+      toastDiscord: (title) => `"${title}" copied for Discord`,
+      toastInvite: (name) => `Copied invite link for ${name}`,
+      toastQr: "QR image saved",
+      dev: "Dev",
+      solo: "Solo",
+      team: "Team (3)",
+      replay: "Replay"
+    },
+    th: {
+      eyebrow: "เผยแพร่แล้ว · สาธารณะ",
+      h1: "ผลงานออนไลน์แล้ว",
+      viewProject: "ดูหน้าโปรเจกต์",
+      copy: "คัดลอก",
+      copied: "คัดลอกแล้ว",
+      shareLabel: "แชร์",
+      discord: "Discord",
+      line: "LINE",
+      x: "X",
+      qr: "คิวอาร์โค้ด",
+      saveQr: "บันทึก QR PNG",
+      trust: "แก้ไขหรือซ่อนได้ตลอดในผลงานของฉัน",
+      playClip: "เล่นคลิป",
+      stopClip: "หยุดคลิป",
+      justNow: "เมื่อสักครู่",
+      school: "โรงเรียนเตรียมอุดมศึกษา",
+      tagline: "ปรุงและส่งราเมงร้อน ๆ ข้ามสถานีอวกาศไร้แรงโน้มถ่วงก่อนหมดเวลา",
+      teamHead: (conf, total) => `ทีม · ยืนยันแล้ว ${conf} จาก ${total}`,
+      leader: "หัวหน้าทีม",
+      waiting: "รอยืนยัน",
+      copyInvite: "คัดลอกคำเชิญ",
+      you: "Sakana (คุณ)",
+      roleMe: "เขียนโปรแกรม, ออกแบบเกม",
+      roleArt: "ศิลปะ",
+      roleAudio: "เสียง",
+      editProject: "แก้ไขผลงาน",
+      postAnother: "ส่งผลงานเพิ่ม",
+      receiptToggle: "รายละเอียดใบเสร็จ",
+      refId: "รหัสอ้างอิง",
+      publishedAt: "เวลาเผยแพร่",
+      copyId: "คัดลอกรหัส",
+      jsonToggle: "ข้อมูล JSON",
+      toastLink: "คัดลอกลิงก์ผลงานแล้ว",
+      toastDiscord: (title) => `คัดลอกข้อความ "${title}" สำหรับ Discord แล้ว`,
+      toastInvite: (name) => `คัดลอกลิงก์เชิญสำหรับ ${name} แล้ว`,
+      toastQr: "บันทึกภาพคิวอาร์โค้ดแล้ว",
+      dev: "Dev",
+      solo: "ทำคนเดียว",
+      team: "ทีม (3 คน)",
+      replay: "เล่นใหม่"
+    }
+  };
+
+  const PROJECT = {
+    slug: "orbital-noodle-express",
+    submissionKey: "7f92a1c4-4d8a-4e21-9b30-2c18a9f4e112",
+    publishedIso: "2026-12-23T19:10:00+07:00",
+    title: "Orbital Noodle Express",
+    origin: "Hamster Game Jam 2026",
+    teamName: "Studio Mee-Krob",
+    canonicalUrl: "https://hamsterhub.co/nest/p/orbital-noodle-express",
+    displayUrl: "hamsterhub.co/nest/p/orbital-noodle-express",
+    members: [
+      { id: "m-102", name: "Pimchanok Srisai", nick: "Pim", roleKey: "roleArt", hue: 332, pending: true },
+      { id: "m-103", name: "Kittipat Rattana", nick: "Ton", roleKey: "roleAudio", hue: 28, pending: true }
+    ]
+  };
+
+  const state = {
+    lang: "en",
+    theme: "light",
+    room: "game",
+    hasTeam: true,
+    playingClip: false,
+    qrOpen: false,
+    copiedLink: false,
+    copiedId: false,
+    copiedInviteId: "",
+    receiptOpen: false
+  };
+
+  const t = (k) => I18N[state.lang][k];
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const chevSvg = '<svg class="det__chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>';
+
+  let toastTimer = 0;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("is-on"), 1800);
+  }
+
+  // Illustrated 16:9 game cover art (zero repeated title text, zero blurry 24px icon!)
+  let clipRaf = 0;
+  function drawCoverArt(canvas, roomId, phase = 0) {
+    if (!canvas) return;
+    const r = ROOMS.find((x) => x.id === roomId) || ROOMS[0];
+    const w = canvas.width, h = canvas.height;
+    const ctx = canvas.getContext("2d");
+
+    // Deep studio sky gradient
+    const sky = ctx.createLinearGradient(0, 0, w, h);
+    sky.addColorStop(0, r.sky1);
+    sky.addColorStop(1, r.sky2);
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    // Crisp starfield
+    const stars = [[90,72,2],[184,128,1.5],[290,54,2.2],[420,96,1.6],[610,62,2.4],[740,118,1.5],[860,76,2],[140,290,1.5],[820,270,2],[510,50,1.8],[690,190,1.6],[250,210,1.4]];
+    ctx.fillStyle = "rgba(250,249,246,0.75)";
+    for (const [sx, sy, sr] of stars) {
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Distant planet horizon
+    ctx.fillStyle = r.glow;
+    ctx.globalAlpha = 0.22;
+    ctx.beginPath(); ctx.arc(w * 0.78, h * 0.88, 220, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // Orbital track rings
+    ctx.strokeStyle = r.glow;
+    ctx.globalAlpha = 0.35;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(w * 0.5, h * 0.56, 330, 96, -0.14, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // Floating ramen bowl space station centerpiece
+    const bob = Math.sin(phase) * 8;
+    const cx = w * 0.5, cy = h * 0.54 + bob;
+
+    // Thruster glow underneath
+    const flame = ctx.createRadialGradient(cx, cy + 88, 4, cx, cy + 96, 68);
+    flame.addColorStop(0, r.warm);
+    flame.addColorStop(1, "transparent");
+    ctx.fillStyle = flame;
+    ctx.beginPath(); ctx.arc(cx, cy + 92, 68, 0, Math.PI * 2); ctx.fill();
+
+    // Bowl body
+    ctx.fillStyle = "#FAF9F6";
+    ctx.beginPath();
+    ctx.arc(cx, cy, 108, 0.08 * Math.PI, 0.92 * Math.PI);
+    ctx.closePath();
+    ctx.fill();
+
+    // Accent rim stripe
+    ctx.fillStyle = r.glow;
+    ctx.fillRect(cx - 104, cy + 12, 208, 14);
+
+    // Broth surface
+    ctx.fillStyle = r.warm;
+    ctx.beginPath(); ctx.ellipse(cx, cy + 6, 104, 24, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Narutomaki + egg + chopsticks
+    ctx.fillStyle = "#FFF8F0";
+    ctx.beginPath(); ctx.ellipse(cx - 38, cy + 2, 24, 14, -0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#E85D75";
+    ctx.beginPath(); ctx.arc(cx - 38, cy + 2, 7, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#FFFDF8";
+    ctx.beginPath(); ctx.ellipse(cx + 34, cy - 2, 26, 15, 0.25, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#F59E0B";
+    ctx.beginPath(); ctx.arc(cx + 34, cy - 2, 9, 0, Math.PI * 2); ctx.fill();
+
+    // Chopsticks resting diagonally
+    ctx.strokeStyle = "#3D2B1F";
+    ctx.lineWidth = 6; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(cx - 120, cy - 44); ctx.lineTo(cx + 128, cy - 8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - 110, cy - 62); ctx.lineTo(cx + 132, cy - 22); ctx.stroke();
+
+    // Steam curls
+    ctx.strokeStyle = "rgba(250,249,246,0.55)";
+    ctx.lineWidth = 3.5;
+    for (let i = -1; i <= 1; i++) {
+      const sx = cx + i * 38;
+      const sway = Math.sin(phase * 1.4 + i) * 7;
+      ctx.beginPath();
+      ctx.moveTo(sx, cy - 28);
+      ctx.quadraticCurveTo(sx + sway, cy - 66, sx - sway * 0.6, cy - 102);
+      ctx.stroke();
+    }
+
+    // Orbiting delivery pod
+    const angle = phase * 0.9 - 0.6;
+    const px = w * 0.5 + Math.cos(angle) * 330;
+    const py = h * 0.56 + Math.sin(angle) * 96 - Math.cos(angle) * 44;
+    ctx.fillStyle = r.warm;
+    ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#FAF9F6"; ctx.lineWidth = 2.5; ctx.stroke();
+  }
+
+  // Deterministic crisp QR matrix preview (zero external network calls)
+  function drawQr(canvas, text) {
+    if (!canvas) return;
+    const N = 21, cell = 7, pad = 2;
+    canvas.width = (N + pad * 2) * cell;
+    canvas.height = (N + pad * 2) * cell;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#1F1B16";
+
+    const finder = (ox, oy) => {
+      for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) {
+        const on = x === 0 || x === 6 || y === 0 || y === 6 || (x >= 2 && x <= 4 && y >= 2 && y <= 4);
+        if (on) ctx.fillRect((ox + x + pad) * cell, (oy + y + pad) * cell, cell, cell);
+      }
+    };
+    finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
+
+    let seed = 2166136261;
+    for (let i = 0; i < text.length; i++) seed = Math.imul(seed ^ text.charCodeAt(i), 16777619);
+    for (let y = 0; y < N; y++) {
+      for (let x = 0; x < N; x++) {
+        const inFinder = (x < 8 && y < 8) || (x >= N - 8 && y < 8) || (x < 8 && y >= N - 8);
+        if (inFinder) continue;
+        seed = Math.imul(seed ^ (x * 31 + y * 17), 16777619);
+        if ((seed >>> 0) % 10 < 5) ctx.fillRect((x + pad) * cell, (y + pad) * cell, cell, cell);
+      }
+    }
+  }
+
+  function applyChrome() {
+    document.documentElement.lang = state.lang;
+    document.documentElement.dataset.theme = state.theme === "dark" ? "dark" : "";
+    document.documentElement.dataset.room = state.room;
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
+    document.getElementById("btn-theme").setAttribute("aria-pressed", String(state.theme === "dark"));
+  }
+
+  function buildReceiptPayload() {
+    return {
+      slug: PROJECT.slug,
+      submissionKey: PROJECT.submissionKey,
+      publishedAt: PROJECT.publishedIso,
+      title: PROJECT.title,
+      genre: state.room,
+      origin: PROJECT.origin,
+      school: t("school"),
+      url: PROJECT.canonicalUrl,
+      teamCount: state.hasTeam ? 1 + PROJECT.members.length : 1
+    };
+  }
+
+  function render(animate = false) {
+    cancelAnimationFrame(clipRaf);
+    applyChrome();
+    const roomObj = ROOMS.find((x) => x.id === state.room) || ROOMS[0];
+    const roomLbl = state.lang === "th" ? roomObj.th : roomObj.en;
+    const encUrl = encodeURIComponent(PROJECT.canonicalUrl);
+    const encText = encodeURIComponent(`${PROJECT.title} — ${t("tagline")}`);
+    const teamAll = [
+      { id: "me", name: t("you"), nick: "Sakana", role: t("roleMe"), hue: 280, leader: true, pending: false },
+      ...(state.hasTeam ? PROJECT.members.map((m) => ({ ...m, role: t(m.roleKey), leader: false })) : [])
+    ];
+
+    const root = document.getElementById("pub-root");
+    root.innerHTML = `
+      <section class="z-head">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span>${esc(t("eyebrow"))}</span></p>
+        <h1>${esc(t("h1"))}</h1>
+        <p class="z-head__meta">${esc(roomLbl)} · ${esc(PROJECT.origin)}</p>
+      </section>
+
+      <section class="z-hero${animate ? " is-entering" : ""}" id="hero-zone">
+        <article class="hero-card">
+          <div class="hero-media">
+            <canvas id="cover-canvas" width="960" height="540" role="img" aria-label="${esc(PROJECT.title)} cover"></canvas>
+            <button type="button" class="clip-btn" id="btn-clip" aria-pressed="${state.playingClip}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${state.playingClip ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>' : '<path d="M8 5v14l11-7z"/>'}</svg>
+              <span>${esc(state.playingClip ? t("stopClip") : t("playClip"))}</span>
+            </button>
+          </div>
+          <div class="hero-info">
+            <div class="hero-title-row">
+              <h2>${esc(PROJECT.title)}</h2>
+              <span class="tag" data-genre="${esc(state.room)}">${esc(roomLbl)}</span>
+            </div>
+            <p class="hero-tagline">${esc(t("tagline"))}</p>
+            <p class="hero-byline">${esc(state.hasTeam ? PROJECT.teamName : t("you"))} · ${esc(t("school"))} · ${esc(t("justNow"))}</p>
+          </div>
+        </article>
+
+        <aside class="rail" aria-label="Share and actions">
+          <a class="btn-pri" id="link-view" href="${esc(PROJECT.canonicalUrl)}">
+            <span>${esc(t("viewProject"))}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+
+          <div class="url-pill">
+            <code class="url-text" id="share-url">${esc(PROJECT.displayUrl)}</code>
+            <button type="button" class="copy-btn${state.copiedLink ? " is-ok" : ""}" id="btn-copy-link">${esc(state.copiedLink ? t("copied") : t("copy"))}</button>
+          </div>
+
+          <p class="share-lbl">${esc(t("shareLabel"))}</p>
+          <div class="share-grid">
+            <button type="button" class="share-btn" id="btn-discord">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>${esc(t("discord"))}</span>
+            </button>
+            <a class="share-btn" href="https://social-plugins.line.me/lineit/share?url=${encUrl}" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+              <span>${esc(t("line"))}</span>
+            </a>
+            <a class="share-btn" href="https://x.com/intent/tweet?text=${encText}&url=${encUrl}" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg>
+              <span>${esc(t("x"))}</span>
+            </a>
+            <button type="button" class="share-btn" id="btn-qr" aria-expanded="${state.qrOpen}" aria-controls="qr-panel">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>
+              <span>${esc(t("qr"))}</span>
+            </button>
+          </div>
+
+          <div class="qr-panel" id="qr-panel" ${state.qrOpen ? "" : "hidden"}>
+            <canvas id="qr-canvas" aria-label="QR code for project link"></canvas>
+            <button type="button" class="qr-save" id="btn-save-qr">${esc(t("saveQr"))}</button>
+          </div>
+
+          <p class="trust-note">${esc(t("trust"))}</p>
+        </aside>
+      </section>
+
+      ${state.hasTeam ? `<section class="z-team" aria-labelledby="team-h">
+        <h2 class="sec-h" id="team-h">${esc(t("teamHead")(1, teamAll.length))}</h2>
+        <div class="team-list">
+          ${teamAll.map((m) => `<div class="tm-row">
+            <div class="tm-left">
+              <span class="face" style="background:hsl(${m.hue} 45% 34%)" aria-hidden="true">${esc(m.name[0])}</span>
+              <div class="tm-meta">
+                <div class="tm-name">
+                  <span>${esc(m.name)}</span>
+                  ${m.leader ? `<span class="badge badge--lead">${esc(t("leader"))}</span>` : ""}
+                  ${m.pending ? `<span class="badge badge--pend">${esc(t("waiting"))}</span>` : ""}
+                </div>
+                <div class="tm-role">${esc(m.role)}</div>
+              </div>
+            </div>
+            ${m.pending ? `<button type="button" class="inv-btn${state.copiedInviteId === m.id ? " is-ok" : ""}" data-inv="${esc(m.id)}" data-nick="${esc(m.nick)}">${esc(state.copiedInviteId === m.id ? t("copied") : t("copyInvite"))}</button>` : ""}
+          </div>`).join("")}
+        </div>
+      </section>` : ""}
+
+      <section class="z-foot">
+        <div class="next-links">
+          <a class="q-link" id="link-edit" href="/nest/projects/${esc(PROJECT.slug)}/edit">${esc(t("editProject"))}</a>
+          <a class="q-link" id="link-another" href="/nest/upload">${esc(t("postAnother"))}</a>
+        </div>
+
+        <details class="det" id="det-receipt" ${state.receiptOpen ? "open" : ""}>
+          <summary><span>${esc(t("receiptToggle"))}</span>${chevSvg}</summary>
+          <div class="det__body">
+            <div class="rec-row">
+              <span><b>${esc(t("refId"))}:</b> <code id="sub-key-val">${esc(PROJECT.submissionKey)}</code></span>
+              <button type="button" class="inv-btn${state.copiedId ? " is-ok" : ""}" id="btn-copy-id">${esc(state.copiedId ? t("copied") : t("copyId"))}</button>
+            </div>
+            <div class="rec-row">
+              <span><b>${esc(t("publishedAt"))}:</b> <code>${esc(PROJECT.publishedIso)}</code></span>
+            </div>
+            <details class="det">
+              <summary><span>${esc(t("jsonToggle"))}</span>${chevSvg}</summary>
+              <pre class="payload-pre">${esc(JSON.stringify(buildReceiptPayload(), null, 2))}</pre>
+            </details>
+          </div>
+        </details>
+      </section>
+
+      <footer class="dev-bar" id="dev-bar" ${devMode ? "" : "hidden"}>
+        <span>${esc(t("dev"))}:</span>
+        ${ROOMS.map((r) => `<button type="button" data-room-pick="${r.id}" aria-pressed="${state.room === r.id}">${esc(state.lang === "th" ? r.th : r.en)}</button>`).join("")}
+        <button type="button" id="btn-team-mode" aria-pressed="${state.hasTeam}">${esc(state.hasTeam ? t("team") : t("solo"))}</button>
+        <button type="button" id="btn-replay">${esc(t("replay"))}</button>
+      </footer>
+    `;
+
+    // Render cover art + optional clip motion
+    const coverCanvas = root.querySelector("#cover-canvas");
+    drawCoverArt(coverCanvas, state.room, 0);
+    if (state.playingClip && !document.documentElement.classList.contains("calm")) {
+      let ph = 0;
+      const tick = () => {
+        ph += 0.04;
+        drawCoverArt(coverCanvas, state.room, ph);
+        clipRaf = requestAnimationFrame(tick);
+      };
+      clipRaf = requestAnimationFrame(tick);
+    }
+
+    if (state.qrOpen) drawQr(root.querySelector("#qr-canvas"), PROJECT.canonicalUrl);
+
+    // Events
+    root.querySelector("#btn-clip").addEventListener("click", () => {
+      state.playingClip = !state.playingClip;
+      render(false);
+    });
+    root.querySelector("#btn-copy-link").addEventListener("click", () => {
+      (navigator.clipboard ? navigator.clipboard.writeText(PROJECT.canonicalUrl) : Promise.reject()).catch(() => {});
+      state.copiedLink = true;
+      showToast(t("toastLink"));
+      render(false);
+      setTimeout(() => { state.copiedLink = false; render(false); }, 1500);
+    });
+    root.querySelector("#btn-discord").addEventListener("click", () => {
+      const msg = `${PROJECT.title} — ${t("tagline")}\n${PROJECT.canonicalUrl}`;
+      (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).catch(() => {});
+      showToast(t("toastDiscord")(PROJECT.title));
+    });
+    root.querySelector("#btn-qr").addEventListener("click", () => {
+      state.qrOpen = !state.qrOpen;
+      render(false);
+    });
+    root.querySelector("#btn-save-qr")?.addEventListener("click", () => {
+      const qr = root.querySelector("#qr-canvas");
+      if (qr) {
+        const a = document.createElement("a");
+        a.download = `${PROJECT.slug}-qr.png`;
+        a.href = qr.toDataURL("image/png");
+        a.click();
+      }
+      showToast(t("toastQr"));
+    });
+    root.querySelectorAll("[data-inv]").forEach((b) => b.addEventListener("click", () => {
+      const id = b.dataset.inv, nick = b.dataset.nick;
+      const invUrl = `${PROJECT.canonicalUrl}?invite=${encodeURIComponent(id)}`;
+      (navigator.clipboard ? navigator.clipboard.writeText(invUrl) : Promise.reject()).catch(() => {});
+      state.copiedInviteId = id;
+      showToast(t("toastInvite")(nick));
+      render(false);
+      setTimeout(() => { if (state.copiedInviteId === id) { state.copiedInviteId = ""; render(false); } }, 1500);
+    }));
+    root.querySelector("#btn-copy-id").addEventListener("click", () => {
+      (navigator.clipboard ? navigator.clipboard.writeText(PROJECT.submissionKey) : Promise.reject()).catch(() => {});
+      state.copiedId = true;
+      render(false);
+      setTimeout(() => { state.copiedId = false; render(false); }, 1500);
+    });
+    root.querySelector("#det-receipt").addEventListener("toggle", (ev) => { state.receiptOpen = ev.target.open; });
+
+    if (devMode) {
+      root.querySelectorAll("[data-room-pick]").forEach((b) => b.addEventListener("click", () => { state.room = b.dataset.roomPick; render(false); }));
+      root.querySelector("#btn-team-mode").addEventListener("click", () => { state.hasTeam = !state.hasTeam; render(false); });
+      root.querySelector("#btn-replay").addEventListener("click", () => {
+        render(false);
+        const hz = document.getElementById("hero-zone");
+        if (hz) { hz.classList.remove("is-entering"); void hz.offsetWidth; hz.classList.add("is-entering"); }
+      });
+    }
+  }
+
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { state.lang = b.dataset.lang; render(false); }));
+  document.getElementById("btn-theme").addEventListener("click", () => {
+    document.documentElement.classList.add("theme-swap");
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyChrome();
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("theme-swap")));
+  });
+
+  render(true);
+})();
+</script>
+</body>
+</html>
