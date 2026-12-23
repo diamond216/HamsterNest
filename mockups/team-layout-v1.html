@@ -144,8 +144,12 @@ svg{display:block;flex:none}
 .add-btn:hover:not(:disabled){background:var(--acc-hover)}
 .add-btn:disabled{opacity:.45;cursor:not-allowed}
 
-/* Inline Fast Search / Add Typeahead */
-.invite-bar{position:relative;margin-top:16px}
+/* Add teammate search: hidden until the Add button opens it */
+.invite-bar{position:relative;margin-top:16px;animation:bar-in 180ms var(--spring) both}
+@keyframes bar-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.invite-bar{animation:none}}
+.add-btn[aria-expanded="true"]{background:var(--surface);color:var(--ink)}
+.add-btn[aria-expanded="true"]:hover{background:var(--surface)}
 .invite-wrap{
   display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;
   border-radius:10px;background:var(--surface);
@@ -386,7 +390,7 @@ svg{display:block;flex:none}
       nameTeam: "+ Name team",
       phTeamName: "Team name (optional)",
       addMember: "+ Add teammate",
-      phSearch: "Add by name, @username, or Discord...",
+      phSearch: "Name, @user, or Discord",
       maxCap: (n) => `${n}/19 added`,
       noMatch: "No matching member",
       added: "Added",
@@ -468,7 +472,9 @@ svg{display:block;flex:none}
     customRoleFor: "",
     openGridCard: "",
     copiedId: "",
-    searchQuery: ""
+    searchQuery: "",
+    searchOpen: false,
+    focusSearch: false
   };
 
   function loadPreset(preset) {
@@ -476,6 +482,8 @@ svg{display:block;flex:none}
     state.leader = "me";
     state.openGridCard = "";
     state.customRoleFor = "";
+    state.searchOpen = false;
+    state.searchQuery = "";
     if (preset === "solo") {
       state.teamName = "";
       state.editingTeamName = false;
@@ -660,17 +668,17 @@ svg{display:block;flex:none}
             ? `<span class="team-name-inline"><input class="team-name-in" id="f-team-name" type="text" maxlength="80" value="${esc(state.teamName)}" placeholder="${esc(t("phTeamName"))}"></span>`
             : `<button type="button" class="name-trigger" id="btn-name-team">${esc(t("nameTeam"))}</button>`}
         </div>
-        <button type="button" class="add-btn" id="btn-focus-search" ${state.members.length >= MAX_TEAMMATES ? "disabled" : ""}>${esc(t("addMember"))}</button>
+        <button type="button" class="add-btn" id="btn-focus-search" aria-expanded="${state.searchOpen}" aria-controls="invite-bar" ${state.members.length >= MAX_TEAMMATES ? "disabled" : ""}>${esc(state.searchOpen ? t("done") : t("addMember"))}</button>
       </section>
 
-      <div class="invite-bar">
+      ${state.searchOpen ? `<div class="invite-bar" id="invite-bar">
         <div class="invite-wrap">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input class="invite-in" id="f-search" type="text" maxlength="100" autocomplete="off" value="${esc(state.searchQuery)}" placeholder="${esc(t("phSearch"))}" ${state.members.length >= MAX_TEAMMATES ? "disabled" : ""}>
           <span class="invite-cap">${esc(t("maxCap")(state.members.length))}</span>
         </div>
         <div class="pop" id="search-pop" hidden></div>
-      </div>
+      </div>` : ""}
 
       ${state.layout === "rows" ? renderRows() : renderGrid()}
 
@@ -715,11 +723,18 @@ svg{display:block;flex:none}
     });
     const tnIn = root.querySelector("#f-team-name");
     tnIn?.addEventListener("input", () => { state.teamName = tnIn.value; });
-    tnIn?.addEventListener("blur", () => { if (!state.teamName.trim()) { state.editingTeamName = false; render(); } });
+    tnIn?.addEventListener("blur", (ev) => {
+      if (state.teamName.trim()) return;
+      state.editingTeamName = false;
+      if (ev.relatedTarget && ev.relatedTarget.id === "f-search") state.focusSearch = true;
+      render();
+    });
 
     root.querySelector("#btn-focus-search")?.addEventListener("click", () => {
-      const s = document.getElementById("f-search");
-      s?.focus();
+      state.searchOpen = !state.searchOpen;
+      state.searchQuery = "";
+      state.focusSearch = state.searchOpen;
+      render();
     });
 
     // Search typeahead
@@ -727,10 +742,11 @@ svg{display:block;flex:none}
     const updatePop = () => {
       const q = sIn.value.trim().toLowerCase();
       state.searchQuery = sIn.value;
-      if (!q) { pop.hidden = true; return; }
-      const hits = DIRECTORY.filter((u) =>
-        u.name.toLowerCase().includes(q) || u.nick.toLowerCase().includes(q) ||
-        u.user.toLowerCase().includes(q) || u.discord.toLowerCase().includes(q)
+      const hits = (q
+        ? DIRECTORY.filter((u) =>
+            u.name.toLowerCase().includes(q) || u.nick.toLowerCase().includes(q) ||
+            u.user.toLowerCase().includes(q) || u.discord.toLowerCase().includes(q))
+        : DIRECTORY.filter((u) => !state.members.some((m) => m.id === u.id))
       ).slice(0, 7);
       pop.innerHTML = hits.length ? hits.map((u) => {
         const added = state.members.some((m) => m.id === u.id);
@@ -746,6 +762,8 @@ svg{display:block;flex:none}
         if (found && !state.members.some((m) => m.id === found.id)) {
           state.members.push({ ...found, roles: [], status: "waiting" });
           state.searchQuery = "";
+          state.focusSearch = true;
+          if (state.members.length >= MAX_TEAMMATES) state.searchOpen = false;
           render();
         }
       }));
@@ -753,6 +771,15 @@ svg{display:block;flex:none}
     };
     sIn?.addEventListener("input", updatePop);
     sIn?.addEventListener("focus", updatePop);
+    sIn?.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") { state.searchOpen = false; state.searchQuery = ""; render(); document.getElementById("btn-focus-search")?.focus(); }
+    });
+    if (sIn && state.focusSearch) {
+      state.focusSearch = false;
+      sIn.focus();
+      sIn.setSelectionRange(sIn.value.length, sIn.value.length);
+      updatePop();
+    }
 
     // Role chips & custom role
     root.querySelectorAll("[data-rt]").forEach((b) => b.addEventListener("click", () => toggleRole(b.dataset.rt, b.dataset.rv)));
@@ -803,6 +830,15 @@ svg{display:block;flex:none}
     state.theme = state.theme === "dark" ? "light" : "dark";
     applyChrome();
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("theme-swap")));
+  });
+
+  // Click outside the search closes it
+  document.addEventListener("pointerdown", (ev) => {
+    if (!state.searchOpen) return;
+    if (ev.target.closest("#invite-bar, #btn-focus-search")) return;
+    state.searchOpen = false;
+    state.searchQuery = "";
+    render();
   });
 
   window.__teamMock = { getState: () => state };
