@@ -18,8 +18,10 @@ export const theme = {
     const pick = this.pick;
     if ((root().dataset.theme === "dark") === dark) return emit("nest:theme", { pick, dark });
     viewTransition(() => {
+      root().classList.add("theme-swap");
       root().dataset.theme = dark ? "dark" : "light";
       emit("nest:theme", { pick, dark });
+      requestAnimationFrame(() => requestAnimationFrame(() => root().classList.remove("theme-swap")));
     }, "theme");
   },
   set(dark: boolean) {

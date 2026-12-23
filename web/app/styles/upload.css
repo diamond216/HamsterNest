@@ -77,7 +77,10 @@
 
 html.calm .up-page *,
 html.calm .up-page *::before,
-html.calm .up-page *::after {
+html.calm .up-page *::after,
+html.theme-swap .up-page *,
+html.theme-swap .up-page *::before,
+html.theme-swap .up-page *::after {
   transition: none !important;
   animation: none !important;
 }
@@ -398,12 +401,15 @@ html.calm .up-page *::after {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 10px;
   flex-wrap: wrap;
   padding: 10px 13px;
   border-radius: 10px;
   background: var(--up-surface);
   position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   transition: background-color var(--up-dur) var(--up-ease);
 }
 
@@ -418,23 +424,25 @@ html.calm .up-page *::after {
 
 .up-vid-row__l {
   display: flex;
-  align-items: center;
-  gap: 9px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 9px;
   min-width: 0;
-  flex: 1;
+  flex: 1 1 0;
 }
 
 .up-vid-row__l b {
-  font: 600 13px/1.2 var(--disp);
-  white-space: nowrap;
+  font: 600 13px/1.25 var(--disp);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .up-vid-row__l span {
-  font: 400 12px/1.2 var(--mono);
+  font: 400 12px/1.3 var(--mono);
   color: var(--t3);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .up-vid-row__in {

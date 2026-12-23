@@ -499,7 +499,14 @@ export default function Upload() {
   const isAuto = isAutoCategory(form.category);
   const showSub = !!form.category && !isAuto;
   const schoolDone = !!(form.school.trim() && form.province.trim() && PROVINCES.includes(form.province.trim()));
-  const extrasCount = [form.tools.length, form.links.some((l) => l.url.trim()), form.periodFrom || form.periodTo].filter(Boolean).length;
+  const linkCount = form.links.filter((l) => l.url.trim()).length;
+  const extrasSummary = [
+    linkCount > 0 ? (lang === "th" ? `${linkCount} ลิงก์` : `${linkCount} ${linkCount === 1 ? "link" : "links"}`) : "",
+    form.tools.length > 0 ? (lang === "th" ? `${form.tools.length} เครื่องมือ` : `${form.tools.length} ${form.tools.length === 1 ? "tool" : "tools"}`) : "",
+    form.periodFrom || form.periodTo ? (lang === "th" ? "ช่วงเวลา" : "Dates") : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const myName = lang === "th" ? CURRENT_USER.nameTh : CURRENT_USER.name;
   const emptySlots = Math.max(0, MAX_GALLERY - form.images.length);
   const showVideoOnStage = stageView === "video" && !!form.video;
@@ -738,7 +745,16 @@ export default function Upload() {
                       />
                     )}
                     <div className="up-vid-row__l">
-                      <b>{form.video ? form.video.name : copy.addVideo}<span className="up-req">*</span></b>
+                      <b>
+                        {form.video ? (
+                          form.video.name
+                        ) : (
+                          <>
+                            {copy.addVideo}
+                            <span className="up-req">*</span>
+                          </>
+                        )}
+                      </b>
                       <span>{form.video ? fmtBytes(form.video.size) : copy.videoSpec}</span>
                     </div>
                     {form.video && (
@@ -1046,7 +1062,7 @@ export default function Upload() {
                 <summary>
                   <span>{copy.secExtras}</span>
                   <span className="up-disc__r">
-                    <span className="up-stat-chip">{extrasCount ? `${extrasCount}/3` : copy.optional}</span>
+                    <span className="up-stat-chip">{extrasSummary || copy.optional}</span>
                     <ChevIcon />
                   </span>
                 </summary>
