@@ -67,7 +67,6 @@ export default function Upload() {
   const [ticketPop, setTicketPop] = useState(0);
 
   const [submitted, setSubmitted] = useState(false);
-  const [submissionKey, setSubmissionKey] = useState("");
   const [projectId, setProjectId] = useState("");
 
   const [simulateDup, setSimulateDup] = useState(false);
@@ -168,7 +167,6 @@ export default function Upload() {
     setForm(createEmptyUploadForm());
     setStageView("cover");
     setSubmitted(false);
-    setSubmissionKey("");
     setProjectId("");
     setDupCleared(false);
     setDupJoinSent(false);
@@ -241,64 +239,6 @@ export default function Upload() {
     setPvSlide(0);
   }, [revokeAllUrls, trackUrl]);
 
-  const payload = useMemo(() => {
-    const catMeta = getCategoryMeta(form.category);
-    const isAuto = isAutoCategory(form.category);
-    const out: Record<string, unknown> = {
-      title: form.title.trim(),
-      category: isAuto ? "other" : form.category || "other",
-      description: form.description.trim(),
-      teamName: form.teamName.trim(),
-      teamMemberIds: form.members.map((m) => m.memberId),
-      submissionKey,
-      cover: form.cover
-        ? {
-            key: `uploads/cover/${form.cover.name}`,
-            url: `https://cdn.hamsterhub.co/nest/${form.cover.name}`,
-            fileName: form.cover.name,
-            mimeType: form.cover.type || "image/png",
-          }
-        : null,
-      video: form.video
-        ? {
-            key: `uploads/video/${form.video.name}`,
-            url: `https://cdn.hamsterhub.co/nest/${form.video.name}`,
-            fileName: form.video.name,
-            mimeType: form.video.type || "video/mp4",
-          }
-        : null,
-      details: {
-        school: form.school.trim(),
-        province: form.province.trim(),
-        subtitle: isAuto && catMeta ? catMeta.autoSubtitle || "" : form.subtitle.trim(),
-        genre: form.genre === "other" ? form.genreOther.trim() : form.genre,
-        shortDescription: form.shortDescription.trim(),
-        links: form.links.filter((l) => l.url.trim()).map((l) => ({ type: l.type, url: l.url.trim() })),
-        tools: [...form.tools],
-        period: { from: form.periodFrom, to: form.periodTo },
-        leader: form.leader,
-        me: { roles: [...form.myRoles], contribution: form.myContribution.trim() },
-        members: form.members.map((m) => ({ memberId: m.memberId, roles: [...m.roles] })),
-        ...(form.images.length
-          ? {
-              images: form.images.map((im, i) => ({
-                key: `uploads/gallery/${i + 1}-${im.name}`,
-                url: `https://cdn.hamsterhub.co/nest/${im.name}`,
-                fileName: im.name,
-                mimeType: im.type || "image/png",
-              })),
-            }
-          : {}),
-      },
-    };
-    if (possibleDuplicateOf) out.possibleDuplicateOf = possibleDuplicateOf;
-    if (form.category.startsWith("course:") && catMeta?.autoSubtitle) {
-      out.courseName = catMeta.autoSubtitle;
-      out.sheetName = catMeta.autoSubtitle;
-    }
-    return out;
-  }, [form, possibleDuplicateOf, submissionKey]);
-
   const handlePublish = () => {
     const errs: Record<string, string> = {};
     if (!form.cover) errs.cover = copy.errCover;
@@ -335,7 +275,6 @@ export default function Upload() {
     }
 
     const key = makeUuid();
-    setSubmissionKey(key);
     setProjectId(`prj_${key.slice(0, 8)}`);
     setSubmitted(true);
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -613,19 +552,6 @@ export default function Upload() {
                 {copy.uploadAnother}
               </button>
             </div>
-            <details className="up-disc">
-              <summary style={{ fontSize: 14, color: "var(--t2)" }}>
-                <span>{copy.receiptDetails}</span>
-                <ChevIcon />
-              </summary>
-              <div className="up-disc__body">
-                <div className="up-share-bar">
-                  <span><b>{copy.refId}</b></span>
-                  <code>{submissionKey}</code>
-                </div>
-                <pre className="up-payload-pre">{JSON.stringify(payload, null, 2)}</pre>
-              </div>
-            </details>
           </section>
         ) : (
           <>
