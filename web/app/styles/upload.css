@@ -59,10 +59,7 @@ html.calm .up-page *::after {
   }
 }
 
-.up-page button,
-.up-page input,
-.up-page select,
-.up-page textarea {
+:where(.up-page) :where(button, input, select, textarea) {
   font: inherit;
   color: inherit;
 }
