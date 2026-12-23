@@ -17,6 +17,8 @@ const config: NextConfig = {
         redirects: async () => [
           { source: "/browse", destination: "/", permanent: true },
           { source: "/browse/", destination: "/", permanent: true },
+          { source: "/post", destination: "/upload/", permanent: true },
+          { source: "/post/", destination: "/upload/", permanent: true },
         ],
       }),
 };

@@ -58,7 +58,7 @@ class ProfilePage {
     this.plate?.destroy(); this.plate = null;
     this.root.innerHTML = `<div class="banner" aria-hidden="true">${draw(ws[0].w, 3)}</div>
       <div class="phd">${pic}<div><h1${th(pr.full)}>${esc(pr.full)}</h1><div class="sub">${esc(t(`@${p.handle} · ${ws.length} projects · ${ups.length} dev logs`))}</div><div class="bio"${th(pr.about)}>${esc(t(pr.about))}</div>
-      <div class="acts">${own ? `<a class="btn btn--line" href="${esc(BASE + Paths.post())}">${ic("plus")}${esc(t("Create"))}</a><button type="button" class="btn btn--line" data-act="edit" aria-haspopup="dialog">${esc(t("Edit profile"))}</button>` : ""}${ch.length ? `<button type="button" class="btn btn--line" data-act="contact" aria-haspopup="dialog" aria-expanded="false">${ic("mail")}${esc(t("Contact"))}</button>` : ""}</div></div></div>
+      <div class="acts">${own ? `<a class="btn btn--line" href="${esc(BASE + Paths.upload())}">${ic("plus")}${esc(t("Create"))}</a><button type="button" class="btn btn--line" data-act="edit" aria-haspopup="dialog">${esc(t("Edit profile"))}</button>` : ""}${ch.length ? `<button type="button" class="btn btn--line" data-act="contact" aria-haspopup="dialog" aria-expanded="false">${ic("mail")}${esc(t("Contact"))}</button>` : ""}</div></div></div>
       <nav class="tabs" role="tablist" aria-label="${esc(t(`${p.name}'s profile`))}">${tabs.map(([k, l, n]) => `<a role="tab" id="tab-${k}" href="${esc(BASE + Paths.profile(p.handle, k))}" aria-selected="${k === tab}" aria-controls="panel"${k === tab ? "" : ' tabindex="-1"'}>${esc(t(l))}${n === null ? "" : ` <span class="cnt">${n}</span>`}</a>`).join("")}</nav>
       <div id="panel" role="tabpanel" aria-labelledby="tab-${tab}"></div>`;
     this.panel();

@@ -21,7 +21,7 @@ import { wireLogo } from "@/lib/logo";
 import { Ico, Mark, Avatar, Art, LangGroup } from "./atoms";
 
 type Mode = "full" | "mini" | "none";
-const DETAIL = ["project", "profile", "post", "upload", "settings"];
+const DETAIL = ["project", "profile", "upload", "settings"];
 const CONTACTS: [string, string, string, boolean][] = [
   ["Facebook", "Hamster Hub", "https://www.facebook.com/", true],
   ["LINE", "@smart-school", "https://line.me/R/ti/p/@smart-school", true],
@@ -133,7 +133,7 @@ function AccountMenu({ btn, last, onClose }: { btn: HTMLElement; last: boolean; 
   const items = (
     <>
       {row("user", "Your profile", Paths.profile(user.handle))}
-      {row("plus", "Create", Paths.post())}
+      {row("plus", "Create", Paths.upload())}
       {row("gear", "Settings", Paths.settings())}
       <div className="am__sep" role="separator" />
       <button className="am__it" role="menuitem" tabIndex={-1} type="button" data-am="out"><Ico k="out" /><span>{t("Log out")}</span></button>
@@ -183,7 +183,7 @@ export function Shell({ children }: { children: ReactNode }) {
     b.classList.toggle("signed", Session.signedIn);
     const stored = Store.get("nest-menu");
     let m: Mode;
-    if (ph || page === "project" || page === "upload" || page === "post") m = "none";
+    if (ph || page === "project" || page === "upload") m = "none";
     else if (w >= 1280) m = (expanded.current ?? stored !== "mini") ? "full" : "mini";
     else m = expanded.current ? "full" : "mini";
     if (drawerRef.current) return;
@@ -229,7 +229,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const sbEnd = useRef(0);
   const toggleMenu = useCallback(() => {
     const w = innerWidth, b = document.body;
-    if (w < 900 || page === "project" || page === "upload" || page === "post") return drawerRef.current ? closeDrawer() : openDrawer();
+    if (w < 900 || page === "project" || page === "upload") return drawerRef.current ? closeDrawer() : openDrawer();
     const settle = () => { clearTimeout(sbEnd.current); sbEnd.current = window.setTimeout(() => b.classList.remove("sb-anim"), D.medium + 50); };
     if (sbFold.current) {
       clearTimeout(sbFold.current); sbFold.current = 0;
@@ -421,7 +421,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <button type="button" className="ibtn thm" aria-pressed={dark} aria-label={t("Dark theme")} title={t("Dark theme")}><Ico k="sun" cls="ico thm__sun" /><Ico k="moon" cls="ico thm__moon" /></button>
               {signedIn ? (
                 <>
-                  <Link className="btn btn--line" href={Paths.post()}><Ico k="plus" />{t("Create")}</Link>
+                  <Link className="btn btn--line" href={Paths.upload()}><Ico k="plus" />{t("Create")}</Link>
                   <span className="acct-wrap">{acctBtn("acct")}</span>
                 </>
               ) : (
@@ -447,7 +447,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   <Link href={Paths.profile(user.handle)}><Avatar size={40} /><span><b lang={thaiLang(name)}>{name}</b><small>{t("View your profile")}</small></span></Link>
                   <button type="button" className="btn btn--line" data-act="logout">{t("Log out")}</button>
                 </div>
-                <Link className="btn btn--line post" href={Paths.post()}><Ico k="plus" />{t("Create")}</Link>
+                <Link className="btn btn--line post" href={Paths.upload()}><Ico k="plus" />{t("Create")}</Link>
                 <hr />
               </div>
             )}
