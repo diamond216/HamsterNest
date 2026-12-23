@@ -1102,6 +1102,7 @@ svg{display:block;flex:none}
       dupCleared: false,
       dupJoinSent: false,
       possibleDuplicateOf: "",
+      autoSubtitle: false,
       errors: {},
       form: {
         consent: false,
@@ -1280,6 +1281,7 @@ svg{display:block;flex:none}
     state.leaderConfirmed = true;
     state.maxVisited = 4;
     state.submitted = false;
+    state.autoSubtitle = false;
     state.errors = {};
     state.pvSlide = 0;
     renderAll();
@@ -2032,6 +2034,7 @@ svg{display:block;flex:none}
       if (!el) return;
       el.addEventListener("input", () => {
         f[key] = el.value;
+        if (key === "subtitle") state.autoSubtitle = false;
         if (cntSel) {
           const c = root.querySelector(cntSel);
           if (c) c.textContent = `${el.value.length} / ${max}`;
@@ -2055,10 +2058,19 @@ svg{display:block;flex:none}
       renderPreview();
     });
     root.querySelector("#f-category")?.addEventListener("change", (ev) => {
+      const prevAuto = isAutoCategory(f.category);
+      const prevMeta = getCategoryMeta(f.category);
       f.category = ev.target.value;
       const meta = getCategoryMeta(f.category);
-      if (isAutoCategory(f.category) && meta) f.subtitle = meta.autoSubtitle;
+      if (isAutoCategory(f.category) && meta) {
+        f.subtitle = meta.autoSubtitle;
+        state.autoSubtitle = true;
+      } else if (prevAuto || state.autoSubtitle || (prevMeta && prevMeta.autoSubtitle && f.subtitle === prevMeta.autoSubtitle)) {
+        f.subtitle = "";
+        state.autoSubtitle = false;
+      }
       delete state.errors.category;
+      delete state.errors.subtitle;
       renderStep();
       renderPreview();
     });
@@ -2102,15 +2114,35 @@ svg{display:block;flex:none}
     });
 
     // Links repeater
+    const syncLinkErr = (idx) => {
+      const key = "link_" + idx;
+      if (!state.errors[key]) return;
+      const lk = f.links[idx];
+      const val = (lk.url || "").trim();
+      const msg = val ? validateUrl(val, lk.type) : null;
+      const row = root.querySelector(`[data-lk-url="${idx}"]`)?.closest(".link-row");
+      const errEl = row?.querySelector(".link-row__err");
+      if (!msg) {
+        delete state.errors[key];
+        if (errEl) errEl.remove();
+      } else {
+        state.errors[key] = msg;
+        if (errEl) errEl.textContent = msg;
+      }
+    };
     root.querySelectorAll("[data-lk-type]").forEach((sel) => {
       sel.addEventListener("change", () => {
-        f.links[Number(sel.dataset.lkType)].type = sel.value;
+        const idx = Number(sel.dataset.lkType);
+        f.links[idx].type = sel.value;
+        syncLinkErr(idx);
         renderPreview();
       });
     });
     root.querySelectorAll("[data-lk-url]").forEach((inp) => {
       inp.addEventListener("input", () => {
-        f.links[Number(inp.dataset.lkUrl)].url = inp.value;
+        const idx = Number(inp.dataset.lkUrl);
+        f.links[idx].url = inp.value;
+        syncLinkErr(idx);
         renderPreview();
       });
     });
@@ -2501,6 +2533,7 @@ svg{display:block;flex:none}
   // Expose tiny verification hook for automated checks
   window.__uploadMockup = {
     getState: () => state,
+    buildPayload,
     provinceCount: () => PROVINCES.length,
     uniqueProvinceCount: () => new Set(PROVINCES).size
   };
