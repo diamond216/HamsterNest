@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Post from "@/components/pages/Post";
+import Upload from "@/components/pages/Upload";
 
-export const metadata: Metadata = { title: "Build · Hamster Nest" };
+export const metadata: Metadata = { title: "Publish · Hamster Nest" };
 
 export default function Page() {
-  return <Post />;
+  return <Upload />;
 }
