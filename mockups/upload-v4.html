@@ -607,8 +607,8 @@ svg{display:block;flex:none}
   const MAX_TEAMMATES = 19;
   const IMAGE_MIMES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
   const IMAGE_EXTS = [".jpg", ".jpeg", ".png", ".webp", ".gif"];
-  const VIDEO_MIMES = ["video/mp4", "video/webm", "video/quicktime", "video/x-msvideo", "video/x-matroska", "video/x-m4v"];
-  const VIDEO_EXTS = [".mp4", ".webm", ".mov", ".m4v", ".avi", ".mkv"];
+  const VIDEO_MIMES = ["video/mp4", "video/quicktime"];
+  const VIDEO_EXTS = [".mp4", ".mov"];
 
   const I18N = {
     en: {
@@ -620,7 +620,7 @@ svg{display:block;flex:none}
       dropCoverSub: "JPG, PNG, WebP, GIF · max 2 MB",
       replaceCover: "Replace cover",
       addVideo: "Add showcase video",
-      videoSpec: "MP4, MOV, WebM, M4V, AVI, MKV · max 30 MB",
+      videoSpec: "MP4, MOV · max 30 MB",
       watchClip: "Clip",
       showCover: "Cover",
       galleryLbl: "Gallery frames",
@@ -703,7 +703,7 @@ svg{display:block;flex:none}
       errVideo: "Add a showcase video.",
       errImgType: "Use JPG, PNG, WebP, or GIF.",
       errImgSize: "Max 2 MB.",
-      errVidType: "Use MP4, MOV, WebM, M4V, AVI, or MKV.",
+      errVidType: "Use MP4 or MOV.",
       errVidSize: "Max 30 MB.",
       errGalMax: "Max 5 gallery frames.",
       errProvince: "Pick one of the 77 Thai provinces.",
@@ -737,7 +737,7 @@ svg{display:block;flex:none}
       dropCoverSub: "JPG, PNG, WebP, GIF · สูงสุด 2 MB",
       replaceCover: "เปลี่ยนภาพปก",
       addVideo: "เพิ่มวิดีโอนำเสนอ",
-      videoSpec: "MP4, MOV, WebM, M4V, AVI, MKV · สูงสุด 30 MB",
+      videoSpec: "MP4, MOV · สูงสุด 30 MB",
       watchClip: "วิดีโอ",
       showCover: "ภาพปก",
       galleryLbl: "ภาพแกลเลอรี",
@@ -820,7 +820,7 @@ svg{display:block;flex:none}
       errVideo: "กรุณาเพิ่มวิดีโอนำเสนอ",
       errImgType: "รองรับ JPG, PNG, WebP, GIF",
       errImgSize: "ไม่เกิน 2 MB",
-      errVidType: "รองรับ MP4, MOV, WebM, M4V, AVI, MKV",
+      errVidType: "รองรับเฉพาะ MP4 หรือ MOV",
       errVidSize: "ไม่เกิน 30 MB",
       errGalMax: "สูงสุด 5 รูป",
       errProvince: "เลือกจาก 77 จังหวัดของไทย",
@@ -1162,7 +1162,7 @@ svg{display:block;flex:none}
 
           <div class="fl${e.video ? " err" : ""}">
             <div class="vid-row${!f.video ? " is-empty" : ""}" id="drop-video">
-              ${!f.video ? `<input class="vid-row__in" type="file" id="in-video" accept="video/mp4,video/webm,video/quicktime,video/x-msvideo,video/x-matroska,video/x-m4v,.mp4,.webm,.mov,.m4v,.avi,.mkv" aria-label="${esc(t("addVideo"))}">` : ""}
+              ${!f.video ? `<input class="vid-row__in" type="file" id="in-video" accept="video/mp4,video/quicktime,.mp4,.mov" aria-label="${esc(t("addVideo"))}">` : ""}
               <div class="vid-row__l">
                 <b>${esc(f.video ? f.video.name : t("addVideo"))}<span class="req">*</span></b>
                 <span>${esc(f.video ? fmtBytes(f.video.size) : t("videoSpec"))}</span>
