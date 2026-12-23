@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNest } from "@/lib/nest";
+import UploadPublished from "@/components/pages/UploadPublished";
 import {
   CATEGORY_GROUPS,
   CURRENT_USER,
@@ -20,6 +21,8 @@ import {
   fmtBytes,
   getCategoryMeta,
   isAutoCategory,
+  makeProjectSlug,
+  makePublishedIso,
   makeUuid,
   safeHostname,
   validateImageFile,
@@ -65,7 +68,7 @@ export default function Upload() {
   const [ticketPop, setTicketPop] = useState(0);
 
   const [submitted, setSubmitted] = useState(false);
-  const [projectId, setProjectId] = useState("");
+  const [published, setPublished] = useState<{ key: string; slug: string; iso: string } | null>(null);
 
   const [autoSubtitle, setAutoSubtitle] = useState(false);
   const [openSchool, setOpenSchool] = useState(false);
@@ -78,14 +81,12 @@ export default function Upload() {
   const [memberOpen, setMemberOpen] = useState(false);
   const [customRoleDrafts, setCustomRoleDrafts] = useState<Record<string, string>>({});
   const [dragOver, setDragOver] = useState<"cover" | "video" | "gallery" | null>(null);
-  const [copiedUrl, setCopiedUrl] = useState(false);
 
   const objectUrlsRef = useRef<Set<string>>(new Set());
   const studioRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLInputElement>(null);
   const pvOpenBtnRef = useRef<HTMLButtonElement>(null);
   const pvCloseBtnRef = useRef<HTMLButtonElement>(null);
-  const copyTimerRef = useRef<number>(0);
 
   const trackUrl = useCallback((url: string) => {
     if (url.startsWith("blob:")) objectUrlsRef.current.add(url);
@@ -107,7 +108,6 @@ export default function Upload() {
   useEffect(() => {
     return () => {
       revokeAllUrls();
-      window.clearTimeout(copyTimerRef.current);
     };
   }, [revokeAllUrls]);
 
@@ -160,7 +160,7 @@ export default function Upload() {
     setForm(createEmptyUploadForm());
     setStageView("cover");
     setSubmitted(false);
-    setProjectId("");
+    setPublished(null);
     setAutoSubtitle(false);
     setOpenSchool(false);
     setOpenExtras(false);
@@ -207,7 +207,7 @@ export default function Upload() {
     }
 
     const key = makeUuid();
-    setProjectId(`prj_${key.slice(0, 8)}`);
+    setPublished({ key, slug: makeProjectSlug(form.title, key), iso: makePublishedIso() });
     setSubmitted(true);
     window.scrollTo({ top: 0, behavior: "auto" });
   };
@@ -451,40 +451,22 @@ export default function Upload() {
     <div className="up-page" data-room={activeRoom}>
       <div className="up-wash" aria-hidden="true" />
 
-      <div className="up-studio" ref={studioRef}>
-        {submitted ? (
-          <section className="up-receipt">
-            <div className="up-receipt__head">
-              <h2>{copy.doneTitle}</h2>
-              {form.members.length > 0 && (
-                <span className="up-badge up-badge--pend">{copy.pendingCount(form.members.length)}</span>
-              )}
-            </div>
-            <div className="up-share-bar">
-              <code>{`https://hamsterhub.co/nest/p/${projectId}`}</code>
-              <button
-                type="button"
-                className="up-pub-btn"
-                style={{ height: 36, padding: "0 16px", fontSize: 13 }}
-                onClick={() => {
-                  (navigator.clipboard ? navigator.clipboard.writeText(`https://hamsterhub.co/nest/p/${projectId}`) : Promise.reject()).catch(() => {});
-                  setCopiedUrl(true);
-                  window.clearTimeout(copyTimerRef.current);
-                  copyTimerRef.current = window.setTimeout(() => setCopiedUrl(false), 1200);
-                }}
-              >
-                {copiedUrl ? copy.copied : copy.copyLink}
-              </button>
-            </div>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <button type="button" className="up-pill-btn" onClick={() => setSubmitted(false)}>
-                {copy.backToEdit}
-              </button>
-              <button type="button" className="up-pill-btn" onClick={resetAll}>
-                {copy.uploadAnother}
-              </button>
-            </div>
-          </section>
+      <div className={`up-studio${submitted && published ? " up-studio--pub" : ""}`} ref={studioRef}>
+        {submitted && published ? (
+          <UploadPublished
+            form={form}
+            slug={published.slug}
+            submissionKey={published.key}
+            publishedAt={published.iso}
+            onEdit={() => {
+              setSubmitted(false);
+              window.scrollTo({ top: 0, behavior: "auto" });
+            }}
+            onPostAnother={() => {
+              resetAll();
+              window.scrollTo({ top: 0, behavior: "auto" });
+            }}
+          />
         ) : (
           <>
             <div className="up-room-bar">

@@ -1152,54 +1152,6 @@ html.theme-swap .up-page *::after {
   gap: 4px;
 }
 
-/* Receipt confirmation */
-.up-receipt {
-  display: grid;
-  gap: 20px;
-  padding: 12px 0;
-  animation: up-settle 240ms var(--up-ease);
-}
-
-.up-receipt__head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.up-receipt__head h2 {
-  margin: 0;
-  font: 600 28px/1.2 var(--disp);
-  letter-spacing: -.02em;
-}
-
-.up-share-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: var(--up-surface);
-  min-width: 0;
-}
-
-.up-share-bar code {
-  font: 500 13px/1.4 var(--mono);
-  word-break: break-all;
-}
-
-.up-payload-pre {
-  margin: 10px 0 0;
-  padding: 14px;
-  border-radius: 10px;
-  background: var(--up-surface);
-  font: 400 12px/1.5 var(--mono);
-  overflow-x: auto;
-  max-height: 280px;
-}
-
 /* On-demand Full Project Preview Modal */
 .up-modal {
   position: fixed;
@@ -1350,5 +1302,601 @@ html.theme-swap .up-page *::after {
   .up-mob-pub .up-pub-btn {
     flex: 1;
     height: 42px;
+  }
+}
+
+/* =========================================================
+   Published v5 confirmation: Hero Showcase + Share/QR Rail
+   Ported from mockups/published-v5.html, scoped to .up-pub
+   ========================================================= */
+.up-page {
+  --up-pub-shadow: 0 18px 42px -18px rgba(31, 27, 22, .22), 0 2px 8px rgba(31, 27, 22, .06);
+}
+
+:root[data-theme="dark"] .up-page {
+  --up-pub-shadow: 0 22px 48px -16px rgba(0, 0, 0, .78), 0 2px 10px rgba(0, 0, 0, .45);
+}
+
+.up-studio--pub {
+  max-width: 1080px;
+  padding: 28px 24px 64px;
+}
+
+.up-pub {
+  min-width: 0;
+}
+
+/* Zone 1: quiet status header */
+.up-pub-head {
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--up-hair);
+}
+
+.up-pub-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font: 600 12px/1 var(--mono);
+  color: var(--t2);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.up-pub-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--up-acc);
+  flex: none;
+}
+
+.up-pub-head h1 {
+  margin: 0;
+  font: 600 clamp(26px, 3vw, 34px)/1.14 var(--disp);
+  letter-spacing: -.02em;
+  color: var(--t1);
+}
+
+.up-pub-head-meta {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--t2);
+  overflow-wrap: anywhere;
+}
+
+/* Zone 2: asymmetric hero showcase + share rail */
+.up-pub-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+@keyframes up-card-settle {
+  0% { opacity: 0; transform: translateY(-14px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes up-ticket-stamp {
+  0% { opacity: 0; transform: rotate(-12deg) scale(.85); }
+  68% { opacity: 1; transform: rotate(1deg) scale(1.05); }
+  100% { opacity: 1; transform: rotate(-2deg) scale(1); }
+}
+
+.up-pub-hero.is-entering .up-hero-card {
+  animation: up-card-settle 420ms var(--up-spring) both;
+}
+
+.up-pub-hero.is-entering .up-hero-card .up-ticket {
+  animation: up-ticket-stamp 340ms var(--up-spring) 80ms both;
+}
+
+.up-hero-card {
+  min-width: 0;
+}
+
+.up-hero-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #140D1B;
+  box-shadow: var(--up-pub-shadow);
+}
+
+.up-hero-media img,
+.up-hero-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.up-clip-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(15, 15, 15, .82);
+  color: #FAF9F6;
+  font: 500 13px/1 var(--f);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color var(--up-dur) var(--up-ease);
+}
+
+.up-clip-btn:hover {
+  background: rgba(15, 15, 15, .95);
+}
+
+.up-hero-info {
+  padding-top: 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.up-hero-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.up-hero-title-row h2 {
+  margin: 0;
+  min-width: 0;
+  font: 600 22px/1.25 var(--disp);
+  letter-spacing: -.015em;
+  color: var(--t1);
+  overflow-wrap: anywhere;
+}
+
+.up-hero-tagline {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--t2);
+  overflow-wrap: anywhere;
+}
+
+.up-hero-byline {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--t3);
+  overflow-wrap: anywhere;
+}
+
+.up-ticket--inline {
+  position: static;
+  pointer-events: auto;
+  transform: rotate(-2deg);
+}
+
+/* Right rail: borderless tonal actions and share */
+.up-rail {
+  background: var(--up-surface);
+  border-radius: 14px;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.up-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--up-acc);
+  color: var(--up-on-acc);
+  font: 600 15px/1 var(--disp);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--up-dur) var(--up-ease);
+}
+
+.up-cta:hover {
+  background: var(--up-acc-hover);
+}
+
+.up-url-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 52px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 10px;
+  background: var(--card);
+  min-width: 0;
+}
+
+.up-url-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: 500 13px/1.2 var(--mono);
+  color: var(--t2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.up-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: none;
+  height: 44px;
+  min-width: 80px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--up-surface);
+  color: var(--t1);
+  font: 600 13px/1 var(--f);
+  cursor: pointer;
+  transition: background-color var(--up-dur) var(--up-ease), color var(--up-dur) var(--up-ease);
+}
+
+.up-copy-btn:hover {
+  background: var(--up-surface2);
+}
+
+.up-copy-btn.is-ok {
+  background: var(--up-acc);
+  color: var(--up-on-acc);
+}
+
+.up-share-lbl {
+  margin: 2px 0 -6px;
+  font: 500 12px/1 var(--f);
+  color: var(--t3);
+}
+
+.up-share-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.up-share-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--t1);
+  font: 500 11px/1.1 var(--f);
+  cursor: pointer;
+  text-align: center;
+  transition: background-color var(--up-dur) var(--up-ease), color var(--up-dur) var(--up-ease);
+}
+
+.up-share-btn:hover {
+  background: var(--up-surface2);
+}
+
+.up-share-btn[aria-expanded="true"] {
+  background: var(--up-acc);
+  color: var(--up-on-acc);
+}
+
+.up-qr-panel {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.up-qr-panel[hidden] {
+  display: none;
+}
+
+.up-qr-panel canvas {
+  display: block;
+  border-radius: 6px;
+  background: #FFFFFF;
+  padding: 8px;
+}
+
+.up-qr-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--up-surface);
+  color: var(--t1);
+  font: 500 13px/1 var(--f);
+  cursor: pointer;
+  transition: background-color var(--up-dur) var(--up-ease);
+}
+
+.up-qr-save:hover {
+  background: var(--up-surface2);
+}
+
+.up-trust {
+  margin: 0;
+  font-size: 12px;
+  color: var(--t3);
+}
+
+/* Zone 3: actionable teammate tracker (hairline separated) */
+.up-team {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--up-hair);
+}
+
+.up-team-h {
+  margin: 0 0 14px;
+  font: 600 15px/1.2 var(--disp);
+  color: var(--t1);
+}
+
+.up-team-list {
+  display: grid;
+  gap: 0;
+}
+
+.up-tm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--up-hair);
+}
+
+.up-tm-row:last-child {
+  border-bottom: 0;
+}
+
+.up-tm-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.up-tm-meta {
+  min-width: 0;
+}
+
+.up-tm-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font: 600 14px/1.3 var(--f);
+  color: var(--t1);
+  overflow-wrap: anywhere;
+}
+
+.up-tm-role {
+  font-size: 13px;
+  color: var(--t3);
+  overflow-wrap: anywhere;
+}
+
+.up-pub .up-badge {
+  font-weight: 600;
+}
+
+.up-inv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--up-surface);
+  color: var(--t1);
+  font: 500 13px/1 var(--f);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--up-dur) var(--up-ease), color var(--up-dur) var(--up-ease);
+}
+
+.up-inv-btn:hover {
+  background: var(--up-surface2);
+}
+
+.up-inv-btn.is-ok {
+  background: var(--up-acc);
+  color: var(--up-on-acc);
+}
+
+/* Zone 4: quiet next actions and collapsed receipt */
+.up-foot {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--up-hair);
+  display: grid;
+  gap: 16px;
+}
+
+.up-next-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.up-q-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 14px/1 var(--f);
+  color: var(--t2);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--up-hair);
+  text-underline-offset: 4px;
+  transition: color var(--up-dur) var(--up-ease);
+}
+
+.up-q-link:hover {
+  color: var(--t1);
+  text-decoration-color: var(--t1);
+}
+
+.up-det summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font: 500 13px/1 var(--mono);
+  color: var(--t3);
+}
+
+.up-det summary::-webkit-details-marker {
+  display: none;
+}
+
+.up-det summary:hover {
+  color: var(--t1);
+}
+
+.up-det__chev {
+  transition: transform var(--up-dur) var(--up-ease);
+}
+
+.up-det[open] > summary .up-det__chev {
+  transform: rotate(180deg);
+}
+
+.up-det-body {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--up-surface);
+  display: grid;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--t1);
+}
+
+.up-det--json {
+  min-width: 0;
+}
+
+.up-rec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.up-rec-row code {
+  font: 500 12px/1.4 var(--mono);
+  word-break: break-all;
+  color: var(--t1);
+}
+
+.up-payload-pre {
+  margin: 8px 0 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--t1);
+  font: 400 12px/1.5 var(--mono);
+  overflow-x: auto;
+  max-height: 240px;
+}
+
+/* Toast */
+.up-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 80;
+  transform: translateX(-50%) translateY(14px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--t1);
+  color: var(--page);
+  font: 500 13px/1.2 var(--f);
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  transition: opacity var(--up-dur) var(--up-ease), transform 200ms var(--up-spring);
+}
+
+.up-toast.is-on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 859px) {
+  .up-pub-hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 599px) {
+  .up-studio.up-studio--pub {
+    padding: 18px 16px 48px;
+  }
+  .up-pub-head {
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+  .up-pub-head h1 {
+    font-size: 24px;
+  }
+  .up-hero-info {
+    padding-top: 12px;
+  }
+  .up-hero-title-row h2 {
+    font-size: 19px;
+  }
+  .up-rail {
+    padding: 16px;
+    gap: 12px;
+  }
+  .up-share-btn {
+    min-height: 52px;
   }
 }

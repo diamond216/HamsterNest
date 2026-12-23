@@ -218,6 +218,35 @@ export const UPLOAD_I18N = {
     refId: "Reference ID",
     moveLeft: "Move left",
     moveRight: "Move right",
+    publishedEyebrow: "Live · Public",
+    publishedH1: "Your project is live",
+    viewProject: "View project page",
+    copyAction: "Copy",
+    shareLabel: "Share",
+    discord: "Discord",
+    line: "LINE",
+    xShare: "X",
+    qr: "QR code",
+    saveQr: "Save QR PNG",
+    trust: "Edit or hide anytime in My Projects.",
+    playClip: "Play clip",
+    stopClip: "Pause clip",
+    justNow: "Just now",
+    teamHead: (confirmed: number, total: number) => `Team · ${confirmed} of ${total} confirmed`,
+    leaderTag: "Leader",
+    waitingTag: "Waiting",
+    copyInvite: "Copy invite",
+    editProject: "Edit project",
+    postAnother: "Post another",
+    publishedAt: "Published",
+    copyId: "Copy ID",
+    jsonToggle: "JSON payload",
+    toastLink: "Project link copied",
+    toastDiscord: (title: string) => `"${title}" copied for Discord`,
+    toastInvite: (name: string) => `Copied invite link for ${name}`,
+    toastQr: "QR image saved",
+    qrAria: "QR code for project link",
+    shareAria: "Share and actions",
   },
   th: {
     fullPreview: "ดูตัวอย่าง",
@@ -318,6 +347,35 @@ export const UPLOAD_I18N = {
     refId: "รหัสอ้างอิง",
     moveLeft: "เลื่อนซ้าย",
     moveRight: "เลื่อนขวา",
+    publishedEyebrow: "เผยแพร่แล้ว · สาธารณะ",
+    publishedH1: "ผลงานออนไลน์แล้ว",
+    viewProject: "ดูหน้าโปรเจกต์",
+    copyAction: "คัดลอก",
+    shareLabel: "แชร์",
+    discord: "Discord",
+    line: "LINE",
+    xShare: "X",
+    qr: "คิวอาร์โค้ด",
+    saveQr: "บันทึก QR PNG",
+    trust: "แก้ไขหรือซ่อนได้ตลอดในผลงานของฉัน",
+    playClip: "เล่นคลิป",
+    stopClip: "หยุดคลิป",
+    justNow: "เมื่อสักครู่",
+    teamHead: (confirmed: number, total: number) => `ทีม · ยืนยันแล้ว ${confirmed} จาก ${total}`,
+    leaderTag: "หัวหน้าทีม",
+    waitingTag: "รอยืนยัน",
+    copyInvite: "คัดลอกคำเชิญ",
+    editProject: "แก้ไขผลงาน",
+    postAnother: "ส่งผลงานเพิ่ม",
+    publishedAt: "เวลาเผยแพร่",
+    copyId: "คัดลอกรหัส",
+    jsonToggle: "ข้อมูล JSON",
+    toastLink: "คัดลอกลิงก์ผลงานแล้ว",
+    toastDiscord: (title: string) => `คัดลอกข้อความ "${title}" สำหรับ Discord แล้ว`,
+    toastInvite: (name: string) => `คัดลอกลิงก์เชิญสำหรับ ${name} แล้ว`,
+    toastQr: "บันทึกภาพคิวอาร์โค้ดแล้ว",
+    qrAria: "คิวอาร์โค้ดสำหรับลิงก์ผลงาน",
+    shareAria: "แชร์และจัดการผลงาน",
   },
 } as const;
 
@@ -397,6 +455,22 @@ export function createEmptyUploadForm(): UploadForm {
     members: [],
     accepted: false,
   };
+}
+
+export function makeProjectSlug(title: string, key: string): string {
+  const base = title
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 64)
+    .replace(/-+$/g, "");
+  return base || `project-${key.slice(0, 8)}`;
+}
+
+export function makePublishedIso(d: Date = new Date()): string {
+  return new Date(d.getTime() + 7 * 60 * 60 * 1000).toISOString().replace(/\.\d{3}Z$/, "+07:00");
 }
 
 export function getCategoryMeta(id: string): CategoryItem | null {
