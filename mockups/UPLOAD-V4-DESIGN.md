@@ -28,3 +28,8 @@ Grounds match `web/app/styles/nest.css`: Light `#FAF9F6` / `#F2EFE9` / `#1F1B16`
 1. **Room switch:** accent tint and notched room ticket pop (`220ms` springy cubic-bezier).
 2. **Media drop:** 16:9 cover/gallery tile settles in cleanly (`200ms` scale `0.985 -> 1`).
 3. **Publish receipt:** receipt fades/rises gently into view (`220ms`); all animations disabled under `prefers-reduced-motion: reduce` or `?static=1`.
+4. **Theme swap:** atomic 1-frame transition freeze (`html.theme-swap`) so light/dark switches never flash intermediate contrast.
+
+## 5. Intentional decisions vs live `/nest/upload`
+- **Video formats (`MP4` / `MOV` only):** Per owner request (`7cfb1d4`), `#in-video` and JS validation accept only `.mp4` and `.mov` (narrower than live `UPLOAD-SPEC.md`'s `mp4/webm/mov/m4v/avi/mkv`).
+- **6 room accents (`Game`, `IoT`, `Web`, `AI`, `Idea`, `Other`):** Matches `/nest/upload`'s 6 `details.genre` values with dedicated AA-passing room colors, extending live `works.json`'s 3 rooms (`Game`/`IoT`/`Web`).
