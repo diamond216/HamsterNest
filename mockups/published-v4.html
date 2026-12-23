@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Published · Hamster Nest</title>
+<title>On the shelf · Hamster Nest</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -12,13 +12,12 @@
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --top:56px;
   --ease:cubic-bezier(.22,1,.36,1);
-  --spring:cubic-bezier(.34,1.45,.64,1);
-  --dur:180ms;
+  --spring:cubic-bezier(.34,1.35,.64,1);
   --page:#FAF9F6;
   --surface:#F1EEE8;
   --surface2:#E7E2D8;
   --card:#FFFFFF;
-  --hair:rgba(31,27,22,.12);
+  --hair:rgba(31,27,22,.13);
   --ink:#1F1B16;
   --ink2:#57504A;
   --ink3:#6E665C;
@@ -26,30 +25,26 @@
   --on-ink:#FFFFFF;
   --warn:#7A4900;
   --warn-bg:rgba(196,134,20,.14);
-  --ok:#1B5E3A;
-  --ok-bg:rgba(27,94,58,.12);
-  --frost:color-mix(in srgb,var(--page) 86%,transparent);
+  --frost:color-mix(in srgb,var(--page) 88%,transparent);
   --frost-fx:blur(14px) saturate(120%);
-  --card-shadow:0 24px 60px -18px rgba(31,27,22,.22),0 4px 14px rgba(31,27,22,.08);
-  /* Default room: Game */
+  --lift:0 16px 34px -16px rgba(31,27,22,.28);
   --acc:#7A0BB5;
   --acc-hover:#620891;
-  --acc-tint:rgba(140,13,206,.10);
-  --acc-wash:rgba(140,13,206,.16);
+  --acc-tint:rgba(140,13,206,.09);
   color-scheme:light;
 }
-:root[data-room="iot"]{--acc:#3E6614;--acc-hover:#2F4F0E;--acc-tint:rgba(167,201,87,.20);--acc-wash:rgba(167,201,87,.28)}
-:root[data-room="website"]{--acc:#006B82;--acc-hover:#005466;--acc-tint:rgba(0,180,216,.13);--acc-wash:rgba(0,180,216,.20)}
-:root[data-room="ai"]{--acc:#B43D18;--acc-hover:#923012;--acc-tint:rgba(224,116,78,.14);--acc-wash:rgba(224,116,78,.22)}
-:root[data-room="idea"]{--acc:#7C5214;--acc-hover:#613F0E;--acc-tint:rgba(208,176,128,.22);--acc-wash:rgba(208,176,128,.30)}
-:root[data-room="other"]{--acc:#4A433C;--acc-hover:#35302B;--acc-tint:rgba(74,67,60,.10);--acc-wash:rgba(74,67,60,.14)}
+:root[data-room="iot"]{--acc:#3E6614;--acc-hover:#2F4F0E;--acc-tint:rgba(167,201,87,.18)}
+:root[data-room="website"]{--acc:#006B82;--acc-hover:#005466;--acc-tint:rgba(0,180,216,.12)}
+:root[data-room="ai"]{--acc:#B43D18;--acc-hover:#923012;--acc-tint:rgba(224,116,78,.13)}
+:root[data-room="idea"]{--acc:#7C5214;--acc-hover:#613F0E;--acc-tint:rgba(208,176,128,.20)}
+:root[data-room="other"]{--acc:#4A433C;--acc-hover:#35302B;--acc-tint:rgba(74,67,60,.09)}
 
 :root[data-theme="dark"]{
   --page:#0F0F0F;
   --surface:#1A1A1A;
   --surface2:#262626;
   --card:#161616;
-  --hair:rgba(236,231,223,.13);
+  --hair:rgba(236,231,223,.14);
   --ink:#ECE7DF;
   --ink2:#BDB5AA;
   --ink3:#A39B90;
@@ -57,17 +52,15 @@
   --on-ink:#0F0F0F;
   --warn:#F0C46B;
   --warn-bg:rgba(240,196,107,.14);
-  --ok:#7BD4A0;
-  --ok-bg:rgba(123,212,160,.15);
-  --card-shadow:0 28px 68px -16px rgba(0,0,0,.78),0 4px 16px rgba(0,0,0,.45);
-  --acc:#D494F9;--acc-hover:#E1B2FC;--acc-tint:rgba(212,148,249,.14);--acc-wash:rgba(212,148,249,.20);
+  --lift:0 20px 42px -14px rgba(0,0,0,.75);
+  --acc:#D494F9;--acc-hover:#E1B2FC;--acc-tint:rgba(212,148,249,.13);
   color-scheme:dark;
 }
-:root[data-theme="dark"][data-room="iot"]{--acc:#B3D468;--acc-hover:#C5E084;--acc-tint:rgba(179,212,104,.15);--acc-wash:rgba(179,212,104,.22)}
-:root[data-theme="dark"][data-room="website"]{--acc:#5CD4EC;--acc-hover:#80E0F3;--acc-tint:rgba(92,212,236,.14);--acc-wash:rgba(92,212,236,.20)}
-:root[data-theme="dark"][data-room="ai"]{--acc:#F59D7E;--acc-hover:#F9B59D;--acc-tint:rgba(245,157,126,.14);--acc-wash:rgba(245,157,126,.20)}
-:root[data-theme="dark"][data-room="idea"]{--acc:#E5C287;--acc-hover:#EED2A3;--acc-tint:rgba(229,194,135,.15);--acc-wash:rgba(229,194,135,.22)}
-:root[data-theme="dark"][data-room="other"]{--acc:#C8C0B6;--acc-hover:#DBD4CB;--acc-tint:rgba(200,192,182,.12);--acc-wash:rgba(200,192,182,.16)}
+:root[data-theme="dark"][data-room="iot"]{--acc:#B3D468;--acc-hover:#C5E084;--acc-tint:rgba(179,212,104,.14)}
+:root[data-theme="dark"][data-room="website"]{--acc:#5CD4EC;--acc-hover:#80E0F3;--acc-tint:rgba(92,212,236,.13)}
+:root[data-theme="dark"][data-room="ai"]{--acc:#F59D7E;--acc-hover:#F9B59D;--acc-tint:rgba(245,157,126,.13)}
+:root[data-theme="dark"][data-room="idea"]{--acc:#E5C287;--acc-hover:#EED2A3;--acc-tint:rgba(229,194,135,.14)}
+:root[data-theme="dark"][data-room="other"]{--acc:#C8C0B6;--acc-hover:#DBD4CB;--acc-tint:rgba(200,192,182,.11)}
 
 @supports not (backdrop-filter:blur(1px)){:root{--frost:var(--page)}}
 html.calm *,html.calm *::before,html.calm *::after,
@@ -82,13 +75,7 @@ button{font:inherit;color:inherit}
 svg{display:block;flex:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-/* Room ambient celebration wash */
-.pub-wash{
-  position:fixed;inset:0 0 auto;height:520px;pointer-events:none;z-index:0;
-  background:radial-gradient(60% 75% at 50% 0%,var(--acc-wash),transparent 76%);
-}
-
-/* Minimal top bar matching Hamster Nest */
+/* Top bar */
 .tb{
   position:sticky;top:0;z-index:40;height:var(--top);
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -101,235 +88,228 @@ svg{display:block;flex:none}
 [data-theme="dark"] .mark__logo{filter:drop-shadow(0 0 .6px rgba(255,255,255,.7)) drop-shadow(0 0 3px rgba(255,255,255,.14))}
 .mark__w{font:600 16px/1 var(--disp);letter-spacing:-.01em;white-space:nowrap}
 .tb__r{display:flex;align-items:center;gap:8px;flex:none}
-.lang{display:inline-flex;padding:3px;border-radius:999px;background:var(--surface)}
+.lang{display:inline-flex;padding:3px;border-radius:8px;background:var(--surface)}
 .lang button{
-  border:0;background:none;height:28px;padding:0 10px;border-radius:999px;
+  border:0;background:none;height:28px;padding:0 10px;border-radius:6px;
   font:500 13px/1 var(--f);cursor:pointer;color:var(--ink2);
 }
 .lang button[aria-pressed="true"]{background:var(--card);color:var(--ink)}
 .ibtn{
-  display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:999px;
+  display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:8px;
   background:var(--surface);cursor:pointer;color:var(--ink);
 }
 .ibtn:hover{background:var(--surface2)}
 [data-theme="dark"] .thm__sun,:root:not([data-theme="dark"]) .thm__moon{display:none}
 
-/* Main Stage */
-.stage-wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:44px 24px 64px}
+/* Page canvas */
+.wrap{max-width:1160px;margin:0 auto;padding:32px 24px 64px}
 
-/* Entrance animations */
-@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@keyframes cardDeal{
-  0%{opacity:0;transform:translateY(26px) rotate(-3.5deg) scale(.94)}
-  68%{opacity:1;transform:translateY(-3px) rotate(-1deg) scale(1.01)}
-  100%{opacity:1;transform:translateY(0) rotate(-1.4deg) scale(1)}
+/* Top editorial confirmation header (zero SaaS pills, zero corner glow) */
+.top-band{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  padding-bottom:24px;border-bottom:1px solid var(--hair);
 }
-@keyframes stampLand{
-  0%{opacity:0;transform:rotate(14deg) scale(1.9)}
-  70%{opacity:1;transform:rotate(5deg) scale(.95)}
-  100%{opacity:1;transform:rotate(7deg) scale(1)}
+.top-copy{min-width:0}
+.top-kicker{
+  margin:0 0 6px;font:600 12px/1 var(--mono);color:var(--acc);
+  letter-spacing:.06em;text-transform:uppercase;
 }
-@keyframes ringPop{
-  0%{transform:scale(.6);opacity:0}
-  65%{transform:scale(1.08);opacity:1}
-  100%{transform:scale(1);opacity:1}
+.top-band h1{
+  margin:0;font:600 clamp(26px,3.2vw,34px)/1.12 var(--disp);letter-spacing:-.02em;color:var(--ink);
 }
-
-/* Top Live Kicker */
-.hero-grid{
-  display:grid;grid-template-columns:1.08fr 1fr;gap:44px;align-items:center;
-}
-.hero-copy{display:grid;gap:18px;min-width:0}
-.live-kicker{
-  display:inline-flex;align-items:center;gap:8px;width:fit-content;
-  padding:5px 12px 5px 8px;border-radius:999px;
-  background:var(--ok-bg);color:var(--ok);font:600 12px/1 var(--mono);
-  letter-spacing:.03em;text-transform:uppercase;
-  animation:riseIn 340ms var(--ease) both;
-}
-.live-check{
-  width:18px;height:18px;border-radius:999px;background:var(--ok);color:var(--on-acc);
-  display:grid;place-items:center;animation:ringPop 420ms var(--spring) 80ms both;
-}
-.hero-title{
-  margin:0;font:700 clamp(32px,4.4vw,46px)/1.08 var(--disp);letter-spacing:-.025em;
-  color:var(--ink);text-wrap:balance;
-  animation:riseIn 400ms var(--ease) 70ms both;
-}
-.hero-title em{font-style:normal;color:var(--acc)}
-.hero-sub{
-  margin:0;font:400 16px/1.55 var(--f);color:var(--ink2);max-width:44ch;
-  animation:riseIn 420ms var(--ease) 130ms both;
-}
-
-/* Primary Action Cluster */
-.cta-row{
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;
-  animation:riseIn 440ms var(--ease) 190ms both;
-}
+.top-meta{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+.top-acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .btn-pri{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  height:48px;padding:0 24px;border:0;border-radius:999px;
-  background:var(--acc);color:var(--on-acc);font:600 15px/1 var(--disp);
-  cursor:pointer;white-space:nowrap;
-  transition:background-color var(--dur) var(--ease),transform 160ms var(--spring);
-}
-.btn-pri:hover{background:var(--acc-hover);transform:translateY(-2px)}
-.btn-pri:active{transform:scale(.97)}
-.btn-sec{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  height:48px;padding:0 18px;border:0;border-radius:999px;
-  background:var(--surface);color:var(--ink);font:500 14px/1 var(--f);
+  height:42px;padding:0 20px;border:0;border-radius:8px;
+  background:var(--acc);color:var(--on-acc);font:600 14px/1 var(--disp);
   cursor:pointer;white-space:nowrap;
-  transition:background-color var(--dur) var(--ease),transform 160ms var(--spring);
 }
-.btn-sec:hover{background:var(--surface2);transform:translateY(-1px)}
-.btn-sec:active{transform:scale(.97)}
+.btn-pri:hover{background:var(--acc-hover)}
+.btn-line{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:42px;padding:0 16px;border:1px solid var(--hair);border-radius:8px;
+  background:var(--card);color:var(--ink);font:500 14px/1 var(--f);
+  cursor:pointer;white-space:nowrap;
+}
+.btn-line:hover{background:var(--surface)}
 
-/* Share URL strip */
-.share-strip{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:8px 8px 8px 14px;border-radius:999px;background:var(--surface);
-  animation:riseIn 460ms var(--ease) 240ms both;min-width:0;
+/* Centerpiece: Live Hamster Nest Shelf */
+.shelf-sec{padding:28px 0 32px;border-bottom:1px solid var(--hair)}
+.shelf-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  margin-bottom:16px;
 }
-.share-url{
-  font:500 13px/1 var(--mono);color:var(--ink2);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;
-}
-.share-copy{
-  display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;flex:none;
-  border:0;border-radius:999px;background:var(--card);color:var(--ink);
-  font:600 13px/1 var(--f);cursor:pointer;
-  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),transform 140ms var(--spring);
-}
-.share-copy:hover{background:var(--surface2)}
-.share-copy.is-ok{background:var(--acc);color:var(--on-acc);transform:scale(1.03)}
+.shelf-head h2{margin:0;font:600 16px/1.2 var(--disp);letter-spacing:-.01em}
+.shelf-head span{font:500 12px/1 var(--mono);color:var(--ink3)}
 
-/* Right: Hero Printed Project Card Proof */
-.card-hero-col{position:relative;display:grid;place-items:center;padding:8px 0}
-.proof-card{
-  position:relative;width:100%;max-width:440px;border-radius:18px;
-  background:var(--card);box-shadow:var(--card-shadow);padding:12px;
-  transform:rotate(-1.4deg);
-  transition:transform 280ms var(--spring),box-shadow 280ms var(--ease);
-  animation:cardDeal 520ms var(--spring) 90ms both;
-}
-.proof-card:hover{transform:rotate(0deg) translateY(-4px)}
-.proof-media{
-  position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;
-  background:#140D1B;
-}
-.proof-media img{width:100%;height:100%;object-fit:cover;display:block}
-.proof-vtag{
-  position:absolute;right:10px;bottom:10px;padding:4px 8px;border-radius:6px;
-  background:rgba(15,15,15,.82);color:#FAF9F6;font:600 11px/1 var(--mono);
-  backdrop-filter:blur(6px);
+.shelf{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start;
 }
 
-/* Notched Hamster Nest Room Ticket */
-.ticket{
-  position:absolute;left:12px;top:12px;z-index:4;
-  display:inline-flex;align-items:center;height:25px;padding:0 12px;
-  color:#1F1B16;font:600 12px/1 var(--f);
+/* Entrance ONLY when .is-entering is set on mount or Replay */
+@keyframes shelfDrop{
+  0%{opacity:0;transform:translateY(-22px) scale(1.03)}
+  65%{opacity:1;transform:translateY(3px) scale(.995)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes neighborNudge{
+  0%{transform:translateX(-14px)}
+  100%{transform:translateX(0)}
+}
+.shelf.is-entering .pc--yours{animation:shelfDrop 460ms var(--spring) both}
+.shelf.is-entering .pc--neighbor{animation:neighborNudge 380ms var(--ease) 60ms both}
+
+/* Real Hamster Nest card (.pc) grammar */
+.pc{display:block;min-width:0;position:relative}
+.pc--yours{
+  padding:10px;margin:-10px;border-radius:12px;
+  background:var(--card);box-shadow:var(--lift);
+  border-bottom:3px solid var(--acc);
+}
+.pc--neighbor{opacity:.76;transition:opacity 160ms var(--ease)}
+.pc--neighbor:hover{opacity:1}
+.pc__pic{
+  position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;
+  background:var(--surface);
+}
+.pc__pic--yours{background:var(--acc-tint)}
+.pc__cover{
+  width:100%;height:100%;display:grid;place-items:center;position:relative;
+  background-image:radial-gradient(circle at 1px 1px,var(--hair) 1px,transparent 0);
+  background-size:16px 16px;
+}
+.pc__room-badge{
+  width:44px;height:44px;border-radius:10px;background:var(--card);
+  display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+.pc__room-img{width:24px;height:24px;object-fit:contain;display:block}
+.pc__spec-bar{
+  position:absolute;left:8px;right:8px;bottom:8px;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.pc__new{
+  padding:3px 7px;border-radius:4px;background:var(--acc);color:var(--on-acc);
+  font:700 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+}
+.pc__vtag{
+  padding:3px 7px;border-radius:4px;background:rgba(15,15,15,.78);color:#FAF9F6;
+  font:500 10px/1 var(--mono);margin-left:auto;
+}
+.pc__row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-top:10px}
+.pc__title-wrap{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.pc__rk{width:17px;height:17px;object-fit:contain;flex:none}
+.pc__name{
+  margin:0;font:600 15px/1.35 var(--disp);color:var(--ink);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.pc__sub{margin:3px 0 0;font-size:13px;color:var(--ink2)}
+.pc__when{color:var(--ink3);font-size:12px}
+.pc__when::before{content:" · "}
+.pc__blurb{
+  margin:6px 0 0;font-size:13px;line-height:1.45;color:var(--ink2);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+
+/* Notched room ticket matching nest.css */
+.tag{
+  flex:none;display:inline-flex;align-items:center;height:21px;padding:0 9px;
+  color:#1F1B16;font:600 11px/1 var(--f);
   clip-path:polygon(4px 0,calc(100% - 3px) 0,100% 18%,calc(100% - 4px) 34%,100% 52%,calc(100% - 3px) 70%,100% 86%,calc(100% - 2px) 100%,3px 100%,0 84%,4px 66%,0 48%,3px 30%,0 14%);
-  transform:rotate(-2.5deg);
+  transform:rotate(-2deg);
 }
-.ticket[data-genre="game"]{background:linear-gradient(135deg,#9E76B4 0%,#B896CA 50%,#DEC5EC 100%)}
-.ticket[data-genre="iot"]{background:linear-gradient(135deg,#8CB342 0%,#A7C957 55%,#CBE08E 100%)}
-.ticket[data-genre="website"]{background:linear-gradient(135deg,#38B6D8 0%,#66CBE6 55%,#9AE0F2 100%)}
-.ticket[data-genre="ai"]{background:linear-gradient(135deg,#E09A7E 0%,#EBB59E 55%,#F6D4C4 100%)}
-.ticket[data-genre="idea"]{background:linear-gradient(135deg,#D0B080 0%,#DFC69E 55%,#EEDCC0 100%)}
-.ticket[data-genre="other"]{background:linear-gradient(135deg,#C4BCB0 0%,#D6D0C6 55%,#E6E1D8 100%)}
+.tag[data-genre="game"]{background:linear-gradient(135deg,#9E76B4 0%,#B896CA 50%,#DEC5EC 100%)}
+.tag[data-genre="iot"]{background:linear-gradient(135deg,#8CB342 0%,#A7C957 55%,#CBE08E 100%)}
+.tag[data-genre="website"]{background:linear-gradient(135deg,#38B6D8 0%,#66CBE6 55%,#9AE0F2 100%)}
+.tag[data-genre="ai"]{background:linear-gradient(135deg,#E09A7E 0%,#EBB59E 55%,#F6D4C4 100%)}
+.tag[data-genre="idea"]{background:linear-gradient(135deg,#D0B080 0%,#DFC69E 55%,#EEDCC0 100%)}
+.tag[data-genre="other"]{background:linear-gradient(135deg,#C4BCB0 0%,#D6D0C6 55%,#E6E1D8 100%)}
 
-/* Ink Stamp Seal ("LIVE") */
-.stamp{
-  position:absolute;right:-10px;top:-14px;z-index:6;pointer-events:none;
-  padding:6px 12px;border-radius:8px;
-  border:2px solid var(--acc);background:var(--page);color:var(--acc);
-  font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
-  box-shadow:0 6px 18px rgba(0,0,0,.12);
-  transform:rotate(7deg);
-  animation:stampLand 380ms var(--spring) 180ms both;
+/* Clean Editorial Ledger below the shelf */
+.ledger{display:grid;gap:0}
+.ledger-row{
+  display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:16px;align-items:center;
+  padding:16px 0;border-bottom:1px solid var(--hair);
 }
-
-.proof-foot{padding:14px 6px 6px;display:grid;gap:6px}
-.proof-foot__row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.proof-foot h3{margin:0;font:600 18px/1.25 var(--disp);letter-spacing:-.01em}
-.proof-foot__meta{font:500 12px/1.3 var(--mono);color:var(--ink3)}
-.proof-foot p{margin:0;font-size:13px;line-height:1.45;color:var(--ink2)}
-.proof-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
-.proof-tag{padding:3px 8px;border-radius:999px;background:var(--surface);color:var(--ink2);font:500 11px/1.2 var(--mono)}
-
-/* Below-the-fold hairline section: Team & Next Steps */
-.lower{
-  margin-top:48px;padding-top:26px;border-top:1px solid var(--hair);
-  display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start;
-  animation:riseIn 480ms var(--ease) 300ms both;
+.ledger-k{font:500 13px/1.3 var(--f);color:var(--ink3)}
+.ledger-v{min-width:0;font-size:14px;color:var(--ink)}
+.url-line{
+  display:block;font:500 13px/1.4 var(--mono);color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
 }
-.sec-h{margin:0 0 14px;font:600 13px/1 var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}
-.team-strip{display:flex;flex-wrap:wrap;gap:12px}
-.member-pill{
-  display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;
-  border-radius:999px;background:var(--surface);
+.ledger-acts{display:flex;align-items:center;gap:8px;flex:none}
+.tbtn{
+  display:inline-flex;align-items:center;height:32px;padding:0 12px;
+  border:0;border-radius:6px;background:var(--surface);color:var(--ink);
+  font:500 13px/1 var(--f);cursor:pointer;white-space:nowrap;
 }
-.face{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--disp);color:#FFF;flex:none}
-.member-pill b{display:block;font:600 13px/1.2 var(--f)}
-.member-pill small{display:block;font:500 11px/1.2 var(--f);color:var(--ink3)}
-.badge{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;font:600 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.03em}
-.badge--lead{background:var(--acc-tint);color:var(--acc)}
-.badge--pend{background:var(--warn-bg);color:var(--warn)}
+.tbtn:hover{background:var(--surface2)}
+.tbtn--ok{background:var(--acc);color:var(--on-acc)}
 
-.next-links{display:flex;flex-wrap:wrap;gap:10px}
-.quiet-link{
-  display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;
-  border:0;border-radius:999px;background:var(--surface);color:var(--ink);
-  font:500 13px/1 var(--f);cursor:pointer;
-  transition:background-color var(--dur) var(--ease);
+.team-inline{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.tm-item{display:inline-flex;align-items:center;gap:7px;font-size:14px}
+.tm-item small{font:500 11px/1 var(--mono);color:var(--ink3)}
+.tm-item small.is-lead{color:var(--acc)}
+.tm-item small.is-pend{color:var(--warn)}
+
+.foot-links{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding-top:16px;
 }
-.quiet-link:hover{background:var(--surface2)}
-
-/* Toast feedback */
-.toast{
-  position:fixed;left:50%;bottom:24px;z-index:80;transform:translateX(-50%) translateY(16px);
-  opacity:0;pointer-events:none;padding:10px 16px;border-radius:999px;
-  background:var(--ink);color:var(--on-ink);font:500 13px/1 var(--f);
-  transition:opacity 180ms var(--ease),transform 220ms var(--spring);
+.text-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.text-link{
+  font:500 14px/1.3 var(--f);color:var(--ink2);
+  text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:4px;
 }
-.toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
+.text-link:hover{color:var(--ink);text-decoration-color:var(--ink)}
 
-/* Discreet mockup controls in footer */
+/* Quiet collapsed Receipt details (Bug #3) */
+.receipt-det{margin-top:12px}
+.receipt-det summary{
+  list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  font:500 13px/1.3 var(--mono);color:var(--ink3);
+}
+.receipt-det summary::-webkit-details-marker{display:none}
+.receipt-det summary:hover{color:var(--ink)}
+.receipt-box{
+  margin-top:12px;padding:14px 16px;border-radius:8px;background:var(--surface);display:grid;gap:10px;
+}
+.receipt-id{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+.receipt-id code{font:500 12px/1.4 var(--mono);word-break:break-all}
+.payload-pre{margin:0;padding:12px;border-radius:6px;background:var(--card);font:400 12px/1.5 var(--mono);overflow-x:auto;max-height:240px}
+
+/* Discreet mockup switcher at bottom */
 .dev-foot{
-  margin-top:56px;padding-top:16px;border-top:1px solid var(--hair);
+  margin-top:44px;padding-top:14px;border-top:1px solid var(--hair);
   display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
   font-size:12px;color:var(--ink3);
 }
 .dev-foot button{
   border:0;background:transparent;color:var(--ink3);font:500 12px/1 var(--mono);
-  padding:5px 9px;border-radius:999px;cursor:pointer;
+  padding:4px 9px;border-radius:6px;cursor:pointer;
 }
 .dev-foot button:hover,.dev-foot button[aria-pressed="true"]{background:var(--surface);color:var(--ink)}
 
-@media (max-width:859px){
-  .hero-grid{grid-template-columns:1fr;gap:32px}
-  .card-hero-col{order:-1}
-  .proof-card{max-width:520px;transform:rotate(-.8deg)}
-  .lower{grid-template-columns:1fr;gap:24px;margin-top:36px}
+@media (max-width:959px){
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 }
 @media (max-width:599px){
   .mark__w{display:none}
   .tb{padding:0 14px}
-  .stage-wrap{padding:24px 16px 48px}
-  .stamp{right:8px;top:-10px}
-  .cta-row{flex-direction:column;align-items:stretch}
-  .btn-pri,.btn-sec{width:100%}
+  .wrap{padding:20px 16px 48px}
+  .top-band{flex-direction:column;align-items:stretch;gap:14px}
+  .top-acts{display:grid;grid-template-columns:1fr}
+  .shelf{grid-template-columns:1fr;gap:18px}
+  .pc--yours{margin:0}
+  .pc--neighbor:nth-child(n+3){display:none}
+  .ledger-row{grid-template-columns:1fr;gap:8px;padding:14px 0}
+  .ledger-acts{justify-content:flex-start}
 }
 </style>
 </head>
 <body>
-<div class="pub-wash" aria-hidden="true"></div>
-
 <header class="tb">
-  <a class="mark" href="#top" aria-label="Hamster Nest">
+  <a class="mark" href="/" aria-label="Hamster Nest">
     <img class="mark__logo" src="../web/public/img/logo-mark.png" alt="" width="34" height="34">
     <span class="mark__w">Hamster Nest</span>
   </a>
@@ -345,8 +325,7 @@ svg{display:block;flex:none}
   </div>
 </header>
 
-<main class="stage-wrap" id="pub-root"></main>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<main class="wrap" id="pub-root"></main>
 
 <script>
 (() => {
@@ -354,67 +333,97 @@ svg{display:block;flex:none}
   if (new URLSearchParams(location.search).get("static") === "1") document.documentElement.classList.add("calm");
 
   const ROOMS = [
-    { id: "game", en: "Game", th: "เกม", c1: "#2A123D", c2: "#140D1B", stroke: "#D494F9" },
-    { id: "iot", en: "IoT", th: "IoT", c1: "#1D3014", c2: "#0F170B", stroke: "#B3D468" },
-    { id: "website", en: "Web", th: "เว็บ", c1: "#0B2C38", c2: "#09151A", stroke: "#5CD4EC" },
-    { id: "ai", en: "AI", th: "AI", c1: "#381B12", c2: "#1A0E0A", stroke: "#F59D7E" },
-    { id: "idea", en: "Idea", th: "ไอเดีย", c1: "#332613", c2: "#17120A", stroke: "#E5C287" },
-    { id: "other", en: "Other", th: "อื่น ๆ", c1: "#262320", c2: "#141210", stroke: "#C8C0B6" }
+    { id: "game", en: "Game", th: "เกม", icon: "../web/public/img/room-game@2x.png" },
+    { id: "iot", en: "IoT", th: "IoT", icon: "../web/public/img/room-iot@2x.png" },
+    { id: "website", en: "Web", th: "เว็บ", icon: "../web/public/img/room-web@2x.png" },
+    { id: "ai", en: "AI", th: "AI", icon: "../web/public/img/room-idea@2x.png" },
+    { id: "idea", en: "Idea", th: "ไอเดีย", icon: "../web/public/img/room-idea@2x.png" },
+    { id: "other", en: "Other", th: "อื่น ๆ", icon: "../web/public/img/room-idea@2x.png" }
+  ];
+
+  const NEIGHBORS = [
+    { name: "Burrow Knights", room: "game", roomLbl: "Game", maker: "Pim", when: "2d ago", blurb: "Dig, fight, and get lost underground with a friend.", icon: "../web/public/img/room-game@2x.png", rank: "../web/public/img/rank-platinum@2x.png", clip: "CLIP" },
+    { name: "WheelSense", room: "iot", roomLbl: "IoT", maker: "Mind", when: "4d ago", blurb: "A soil probe that texts you before your plants get thirsty.", icon: "../web/public/img/room-iot@2x.png", rank: "../web/public/img/rank-platinum@2x.png", clip: "" },
+    { name: "NestBoard", room: "website", roomLbl: "Web", maker: "Tonkla", when: "1w ago", blurb: "The class noticeboard the whole school checks before lunch.", icon: "../web/public/img/room-web@2x.png", rank: "../web/public/img/rank-platinum@2x.png", clip: "" }
   ];
 
   const I18N = {
     en: {
-      kicker: "Published on Hamster Nest",
-      headlineSuffix: "is live.",
-      subSolo: "Your project card is now public and ready to share.",
-      subTeam: (n) => `Your project card is live. ${n} teammates got an invite to confirm.`,
+      kicker: "Published",
+      heading: "On the shelf",
+      metaSolo: (room) => `Live in ${room} · Public on Hamster Nest`,
+      metaTeam: (room, n) => `Live in ${room} · ${n} teammates invited`,
       viewProject: "View project page",
-      shareDiscord: "Copy Discord post",
       copyLink: "Copy link",
       copied: "Copied",
-      stamp: "LIVE",
-      videoBadge: "CLIP + 3 FRAMES",
-      teamHeading: "Credited team",
-      nextHeading: "Next",
+      copyDiscord: "Copy Discord note",
+      shelfHeading: "New on Hamster Nest",
+      shelfPos: "Slot #1 · Just now",
+      newBadge: "NEW",
+      clipBadge: "CLIP + 3",
+      justNow: "Just now",
+      rowLink: "Share link",
+      rowTeam: "Team",
+      leader: "Leader",
+      pending: "Pending invite",
+      you: "Sakana (You)",
       editProject: "Edit project",
       postAnother: "Post another",
-      leader: "Leader",
-      pending: "Pending",
-      you: "Sakana (You)",
-      toastLink: "Project link copied",
-      toastDiscord: "Discord share message copied",
-      toastView: "Opens live project page",
+      receiptToggle: "Receipt details",
+      refId: "Reference ID",
+      copyId: "Copy ID",
       proto: "Mockup",
-      replay: "Replay",
-      soloMode: "Solo",
-      teamMode: "Team (3)"
+      solo: "Solo",
+      team: "Team (3)",
+      replay: "Replay drop"
     },
     th: {
-      kicker: "เผยแพร่บน Hamster Nest แล้ว",
-      headlineSuffix: "ออนไลน์แล้ว",
-      subSolo: "การ์ดผลงานของคุณเผยแพร่แบบสาธารณะและพร้อมแชร์แล้ว",
-      subTeam: (n) => `การ์ดผลงานออนไลน์แล้ว ส่งคำเชิญยืนยันให้เพื่อนร่วมทีม ${n} คน`,
+      kicker: "เผยแพร่แล้ว",
+      heading: "ขึ้นชั้นแล้ว",
+      metaSolo: (room) => `ออนไลน์ในหมวด ${room} · สาธารณะบน Hamster Nest`,
+      metaTeam: (room, n) => `ออนไลน์ในหมวด ${room} · ส่งคำเชิญให้เพื่อน ${n} คน`,
       viewProject: "ดูหน้าโปรเจกต์",
-      shareDiscord: "คัดลอกข้อความลง Discord",
       copyLink: "คัดลอกลิงก์",
       copied: "คัดลอกแล้ว",
-      stamp: "LIVE",
-      videoBadge: "วิดีโอ + 3 ภาพ",
-      teamHeading: "ทีมผู้จัดทำ",
-      nextHeading: "ทำต่อ",
-      editProject: "แก้ไขผลงาน",
-      postAnother: "ส่งผลงานเพิ่ม",
-      leader: "หัวหน้า",
+      copyDiscord: "คัดลอกข้อความลง Discord",
+      shelfHeading: "มาใหม่บน Hamster Nest",
+      shelfPos: "ตำแหน่ง #1 · เมื่อสักครู่",
+      newBadge: "ใหม่",
+      clipBadge: "วิดีโอ + 3",
+      justNow: "เมื่อสักครู่",
+      rowLink: "ลิงก์แชร์",
+      rowTeam: "ทีม",
+      leader: "หัวหน้าทีม",
       pending: "รอยืนยัน",
       you: "Sakana (คุณ)",
-      toastLink: "คัดลอกลิงก์ผลงานแล้ว",
-      toastDiscord: "คัดลอกข้อความสำหรับ Discord แล้ว",
-      toastView: "เปิดหน้าโปรเจกต์จริง",
+      editProject: "แก้ไขผลงาน",
+      postAnother: "ส่งผลงานเพิ่ม",
+      receiptToggle: "รายละเอียดใบเสร็จ",
+      refId: "รหัสอ้างอิง",
+      copyId: "คัดลอกรหัส",
       proto: "ตัวอย่าง",
-      replay: "เล่นใหม่",
-      soloMode: "ทำคนเดียว",
-      teamMode: "ทีม (3 คน)"
+      solo: "ทำคนเดียว",
+      team: "ทีม (3 คน)",
+      replay: "เล่นแอนิเมชัน"
     }
+  };
+
+  const PROJECT = {
+    slug: "orbital-noodle-express",
+    id: "prj_7f92a1c4",
+    submissionKey: "7f92a1c4-4d8a-4e21-9b30-2c18a9f4e112",
+    title: "Orbital Noodle Express",
+    tagline: "Cook and sling hot ramen across zero-gravity space stations.",
+    teamName: "Studio Mee-Krob",
+    origin: "Hamster Game Jam 2026",
+    school: "Triam Udom Suksa School",
+    province: "กรุงเทพมหานคร",
+    tools: ["Godot 4", "GDScript", "Aseprite"],
+    url: "https://hamsterhub.co/nest/p/prj_7f92a1c4",
+    members: [
+      { name: "Pimchanok Srisai", role: "Art", pending: true },
+      { name: "Kittipat Rattana", role: "Audio", pending: true }
+    ]
   };
 
   const state = {
@@ -422,62 +431,14 @@ svg{display:block;flex:none}
     theme: "light",
     room: "game",
     hasTeam: true,
-    copied: false,
-    coverUrl: ""
-  };
-
-  const PROJECT = {
-    title: "Orbital Noodle Express",
-    tagline: "Cook and sling hot ramen across zero-gravity space stations.",
-    origin: "Hamster Game Jam 2026",
-    school: "Triam Udom Suksa School",
-    province: "กรุงเทพมหานคร",
-    tools: ["Godot 4", "GDScript", "Aseprite"],
-    url: "https://hamsterhub.co/nest/p/prj_7f92a1c4",
-    members: [
-      { name: "Pimchanok Srisai", role: "Art", hue: 332, pending: true },
-      { name: "Kittipat Rattana", role: "Audio", hue: 28, pending: true }
-    ]
+    copiedLink: false,
+    copiedDiscord: false,
+    copiedId: false,
+    receiptOpen: false
   };
 
   const t = (k) => I18N[state.lang][k];
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-
-  let toastTimer = 0;
-  function showToast(msg) {
-    const el = document.getElementById("toast");
-    el.textContent = msg;
-    el.classList.add("is-on");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("is-on"), 1800);
-  }
-
-  function makeCoverDataUrl(roomId) {
-    const r = ROOMS.find((x) => x.id === roomId) || ROOMS[0];
-    const c = document.createElement("canvas");
-    c.width = 960; c.height = 540;
-    const ctx = c.getContext("2d");
-    const g = ctx.createLinearGradient(0, 0, 960, 540);
-    g.addColorStop(0, r.c1); g.addColorStop(1, r.c2);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 960, 540);
-    // Subtle orbital rings artwork
-    ctx.strokeStyle = r.stroke;
-    ctx.globalAlpha = 0.24; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(700, 210, 170, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(700, 210, 250, 0, Math.PI * 2); ctx.stroke();
-    ctx.globalAlpha = 0.9;
-    ctx.fillStyle = r.stroke;
-    ctx.beginPath(); ctx.arc(572, 102, 10, 0, Math.PI * 2); ctx.fill();
-    ctx.fillRect(58, 368, 168, 7);
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = "#FAF9F6";
-    ctx.font = "700 44px system-ui, sans-serif";
-    ctx.fillText(PROJECT.title, 58, 344);
-    ctx.fillStyle = "rgba(250,249,246,0.72)";
-    ctx.font = "500 20px monospace";
-    ctx.fillText(PROJECT.origin.toUpperCase(), 58, 418);
-    return c.toDataURL("image/png");
-  }
 
   function applyChrome() {
     document.documentElement.lang = state.lang;
@@ -487,134 +448,184 @@ svg{display:block;flex:none}
     document.getElementById("btn-theme").setAttribute("aria-pressed", String(state.theme === "dark"));
   }
 
-  function render() {
+  function buildReceiptPayload() {
+    return {
+      projectId: PROJECT.id,
+      submissionKey: PROJECT.submissionKey,
+      title: PROJECT.title,
+      genre: state.room,
+      origin: PROJECT.origin,
+      school: PROJECT.school,
+      province: PROJECT.province,
+      teamName: state.hasTeam ? PROJECT.teamName : "",
+      pendingInvites: state.hasTeam ? PROJECT.members.length : 0,
+      url: PROJECT.url
+    };
+  }
+
+  function render(animateShelf = false) {
     applyChrome();
     const roomObj = ROOMS.find((x) => x.id === state.room) || ROOMS[0];
     const roomLbl = state.lang === "th" ? roomObj.th : roomObj.en;
-    const coverSrc = makeCoverDataUrl(state.room);
     const teamList = [
-      { name: t("you"), role: "Code, Design", hue: 280, leader: true, pending: false },
+      { name: t("you"), leader: true, pending: false },
       ...(state.hasTeam ? PROJECT.members : [])
     ];
 
     const root = document.getElementById("pub-root");
     root.innerHTML = `
-      <section class="hero-grid">
-        <div class="hero-copy">
-          <div class="live-kicker">
-            <span class="live-check" aria-hidden="true">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            </span>
-            <span>${esc(t("kicker"))}</span>
-          </div>
-
-          <h1 class="hero-title">${esc(PROJECT.title)} <em>${esc(t("headlineSuffix"))}</em></h1>
-          <p class="hero-sub">${esc(state.hasTeam ? t("subTeam")(PROJECT.members.length) : t("subSolo"))}</p>
-
-          <div class="cta-row">
-            <button type="button" class="btn-pri" id="btn-view">
-              <span>${esc(t("viewProject"))}</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
-            </button>
-            <button type="button" class="btn-sec" id="btn-discord">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-              <span>${esc(t("shareDiscord"))}</span>
-            </button>
-          </div>
-
-          <div class="share-strip">
-            <code class="share-url">${esc(PROJECT.url)}</code>
-            <button type="button" class="share-copy${state.copied ? " is-ok" : ""}" id="btn-copy">
-              <span>${esc(state.copied ? t("copied") : t("copyLink"))}</span>
-            </button>
-          </div>
+      <section class="top-band">
+        <div class="top-copy">
+          <p class="top-kicker">${esc(t("kicker"))}</p>
+          <h1>${esc(t("heading"))}</h1>
+          <p class="top-meta">${esc(state.hasTeam ? t("metaTeam")(roomLbl, PROJECT.members.length) : t("metaSolo")(roomLbl))}</p>
         </div>
-
-        <div class="card-hero-col">
-          <article class="proof-card" aria-label="Published project card">
-            <span class="stamp" aria-hidden="true">${esc(t("stamp"))}</span>
-            <div class="proof-media">
-              <span class="ticket" data-genre="${esc(state.room)}">${esc(roomLbl)}</span>
-              <img src="${coverSrc}" alt="${esc(PROJECT.title)} cover">
-              <span class="proof-vtag">${esc(t("videoBadge"))}</span>
-            </div>
-            <div class="proof-foot">
-              <div class="proof-foot__row">
-                <h3>${esc(PROJECT.title)}</h3>
-              </div>
-              <div class="proof-foot__meta">${esc(PROJECT.origin)} · ${esc(PROJECT.province)}</div>
-              <p>${esc(PROJECT.tagline)}</p>
-              <div class="proof-tags">
-                ${PROJECT.tools.map((x) => `<span class="proof-tag">${esc(x)}</span>`).join("")}
-              </div>
-            </div>
-          </article>
+        <div class="top-acts">
+          <a class="btn-pri" id="link-view" href="/project/#${esc(PROJECT.slug)}">${esc(t("viewProject"))}</a>
         </div>
       </section>
 
-      <section class="lower">
-        <div>
-          <h2 class="sec-h">${esc(t("teamHeading"))}</h2>
-          <div class="team-strip">
-            ${teamList.map((m) => `<div class="member-pill">
-              <span class="face" style="background:hsl(${m.hue} 45% 34%)" aria-hidden="true">${esc(m.name[0])}</span>
-              <div>
-                <b>${esc(m.name)}</b>
-                <small>${esc(m.role)}</small>
-              </div>
-              ${m.leader ? `<span class="badge badge--lead">${esc(t("leader"))}</span>` : ""}
-              ${m.pending ? `<span class="badge badge--pend">${esc(t("pending"))}</span>` : ""}
-            </div>`).join("")}
+      <section class="shelf-sec" aria-labelledby="shelf-h">
+        <div class="shelf-head">
+          <h2 id="shelf-h">${esc(t("shelfHeading"))}</h2>
+          <span>${esc(t("shelfPos"))}</span>
+        </div>
+
+        <div class="shelf${animateShelf ? " is-entering" : ""}" id="nest-shelf">
+          <a class="pc pc--yours" href="/project/#${esc(PROJECT.slug)}">
+            <span class="pc__pic pc__pic--yours">
+              <span class="pc__cover">
+                <span class="pc__room-badge"><img class="pc__room-img" src="${esc(roomObj.icon)}" alt="" width="24" height="24"></span>
+                <span class="pc__spec-bar">
+                  <span class="pc__new">${esc(t("newBadge"))}</span>
+                  <span class="pc__vtag">${esc(t("clipBadge"))}</span>
+                </span>
+              </span>
+            </span>
+            <span class="pc__row">
+              <span class="pc__title-wrap">
+                <h3 class="pc__name">${esc(PROJECT.title)}</h3>
+              </span>
+              <span class="tag" data-genre="${esc(state.room)}">${esc(roomLbl)}</span>
+            </span>
+            <p class="pc__sub">${esc(state.hasTeam ? PROJECT.teamName : t("you"))}<span class="pc__when">${esc(t("justNow"))}</span></p>
+            <p class="pc__blurb">${esc(PROJECT.tagline)}</p>
+          </a>
+
+          ${NEIGHBORS.map((n) => `<div class="pc pc--neighbor" aria-hidden="true">
+            <span class="pc__pic">
+              <span class="pc__cover">
+                <span class="pc__room-badge"><img class="pc__room-img" src="${esc(n.icon)}" alt="" width="24" height="24"></span>
+                ${n.clip ? `<span class="pc__spec-bar"><span class="pc__vtag">${esc(n.clip)}</span></span>` : ""}
+              </span>
+            </span>
+            <span class="pc__row">
+              <span class="pc__title-wrap">
+                <img class="pc__rk" src="${esc(n.rank)}" alt="" width="17" height="17">
+                <h3 class="pc__name">${esc(n.name)}</h3>
+              </span>
+              <span class="tag" data-genre="${esc(n.room)}">${esc(n.roomLbl)}</span>
+            </span>
+            <p class="pc__sub">${esc(n.maker)}<span class="pc__when">${esc(n.when)}</span></p>
+            <p class="pc__blurb">${esc(n.blurb)}</p>
+          </div>`).join("")}
+        </div>
+      </section>
+
+      <section class="ledger" aria-label="Submission summary">
+        <div class="ledger-row">
+          <span class="ledger-k">${esc(t("rowLink"))}</span>
+          <div class="ledger-v"><code class="url-line" id="share-url">${esc(PROJECT.url)}</code></div>
+          <div class="ledger-acts">
+            <button type="button" class="tbtn${state.copiedLink ? " tbtn--ok" : ""}" id="btn-copy-link">${esc(state.copiedLink ? t("copied") : t("copyLink"))}</button>
+            <button type="button" class="tbtn${state.copiedDiscord ? " tbtn--ok" : ""}" id="btn-copy-discord">${esc(state.copiedDiscord ? t("copied") : t("copyDiscord"))}</button>
           </div>
         </div>
 
-        <div>
-          <h2 class="sec-h">${esc(t("nextHeading"))}</h2>
-          <div class="next-links">
-            <button type="button" class="quiet-link" id="btn-edit">${esc(t("editProject"))}</button>
-            <button type="button" class="quiet-link" id="btn-another">${esc(t("postAnother"))}</button>
+        <div class="ledger-row">
+          <span class="ledger-k">${esc(t("rowTeam"))}</span>
+          <div class="ledger-v">
+            <div class="team-inline">
+              ${teamList.map((m) => `<span class="tm-item">
+                <b>${esc(m.name)}</b>
+                ${m.leader ? `<small class="is-lead">${esc(t("leader"))}</small>` : ""}
+                ${m.pending ? `<small class="is-pend">${esc(t("pending"))}</small>` : ""}
+              </span>`).join("")}
+            </div>
+          </div>
+          <div class="ledger-acts"></div>
+        </div>
+
+        <div class="foot-links">
+          <div class="text-links">
+            <a class="text-link" href="/upload/">${esc(t("editProject"))}</a>
+            <a class="text-link" href="/upload/">${esc(t("postAnother"))}</a>
           </div>
         </div>
+
+        <details class="receipt-det" id="det-receipt" ${state.receiptOpen ? "open" : ""}>
+          <summary>${esc(t("receiptToggle"))}</summary>
+          <div class="receipt-box">
+            <div class="receipt-id">
+              <span><b>${esc(t("refId"))}:</b> <code id="sub-key-val">${esc(PROJECT.submissionKey)}</code></span>
+              <button type="button" class="tbtn${state.copiedId ? " tbtn--ok" : ""}" id="btn-copy-id">${esc(state.copiedId ? t("copied") : t("copyId"))}</button>
+            </div>
+            <pre class="payload-pre">${esc(JSON.stringify(buildReceiptPayload(), null, 2))}</pre>
+          </div>
+        </details>
       </section>
 
       <footer class="dev-foot" aria-label="Mockup controls">
         <span>${esc(t("proto"))}:</span>
         ${ROOMS.map((r) => `<button type="button" data-room-pick="${r.id}" aria-pressed="${state.room === r.id}">${esc(state.lang === "th" ? r.th : r.en)}</button>`).join("")}
-        <button type="button" id="btn-team-mode" aria-pressed="${state.hasTeam}">${esc(state.hasTeam ? t("teamMode") : t("soloMode"))}</button>
+        <button type="button" id="btn-team-mode" aria-pressed="${state.hasTeam}">${esc(state.hasTeam ? t("team") : t("solo"))}</button>
         <button type="button" id="btn-replay">${esc(t("replay"))}</button>
       </footer>
     `;
 
-    root.querySelector("#btn-copy").addEventListener("click", () => {
+    const doCopyLink = () => {
       (navigator.clipboard ? navigator.clipboard.writeText(PROJECT.url) : Promise.reject()).catch(() => {});
-      state.copied = true;
-      showToast(t("toastLink"));
-      render();
-      setTimeout(() => { state.copied = false; render(); }, 1600);
-    });
-    root.querySelector("#btn-discord").addEventListener("click", () => {
+      state.copiedLink = true;
+      render(false);
+      setTimeout(() => { state.copiedLink = false; render(false); }, 1400);
+    };
+    root.querySelector("#btn-copy-link").addEventListener("click", doCopyLink);
+    root.querySelector("#btn-copy-discord").addEventListener("click", () => {
       const msg = `${PROJECT.title} — ${PROJECT.tagline}\n${PROJECT.url}`;
       (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).catch(() => {});
-      showToast(t("toastDiscord"));
+      state.copiedDiscord = true;
+      render(false);
+      setTimeout(() => { state.copiedDiscord = false; render(false); }, 1400);
     });
-    root.querySelector("#btn-view").addEventListener("click", () => showToast(t("toastView")));
-    root.querySelector("#btn-edit").addEventListener("click", () => showToast(t("editProject")));
-    root.querySelector("#btn-another").addEventListener("click", () => showToast(t("postAnother")));
+    root.querySelector("#btn-copy-id").addEventListener("click", () => {
+      (navigator.clipboard ? navigator.clipboard.writeText(PROJECT.submissionKey) : Promise.reject()).catch(() => {});
+      state.copiedId = true;
+      render(false);
+      setTimeout(() => { state.copiedId = false; render(false); }, 1400);
+    });
+    root.querySelector("#det-receipt").addEventListener("toggle", (ev) => { state.receiptOpen = ev.target.open; });
+
+    // Toggling room or team NEVER blanks or replays entrance animation (Bug #1)
     root.querySelectorAll("[data-room-pick]").forEach((b) => b.addEventListener("click", () => {
       state.room = b.dataset.roomPick;
-      render();
+      render(false);
     }));
     root.querySelector("#btn-team-mode").addEventListener("click", () => {
       state.hasTeam = !state.hasTeam;
-      render();
+      render(false);
     });
     root.querySelector("#btn-replay").addEventListener("click", () => {
-      root.innerHTML = "";
-      requestAnimationFrame(render);
+      render(false);
+      const shelf = document.getElementById("nest-shelf");
+      if (shelf) {
+        shelf.classList.remove("is-entering");
+        void shelf.offsetWidth;
+        shelf.classList.add("is-entering");
+      }
     });
   }
 
-  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { state.lang = b.dataset.lang; render(); }));
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { state.lang = b.dataset.lang; render(false); }));
   document.getElementById("btn-theme").addEventListener("click", () => {
     document.documentElement.classList.add("theme-swap");
     state.theme = state.theme === "dark" ? "light" : "dark";
@@ -622,7 +633,7 @@ svg{display:block;flex:none}
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("theme-swap")));
   });
 
-  render();
+  render(true);
 })();
 </script>
 </body>
