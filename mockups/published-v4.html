@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en" data-room="game">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Published · Hamster Nest</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --f:"IBM Plex Sans Thai Looped","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --disp:"Bai Jamjuree","IBM Plex Sans Thai Looped",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --top:56px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.45,.64,1);
+  --dur:180ms;
+  --page:#FAF9F6;
+  --surface:#F1EEE8;
+  --surface2:#E7E2D8;
+  --card:#FFFFFF;
+  --hair:rgba(31,27,22,.12);
+  --ink:#1F1B16;
+  --ink2:#57504A;
+  --ink3:#6E665C;
+  --on-acc:#FFFFFF;
+  --on-ink:#FFFFFF;
+  --warn:#7A4900;
+  --warn-bg:rgba(196,134,20,.14);
+  --ok:#1B5E3A;
+  --ok-bg:rgba(27,94,58,.12);
+  --frost:color-mix(in srgb,var(--page) 86%,transparent);
+  --frost-fx:blur(14px) saturate(120%);
+  --card-shadow:0 24px 60px -18px rgba(31,27,22,.22),0 4px 14px rgba(31,27,22,.08);
+  /* Default room: Game */
+  --acc:#7A0BB5;
+  --acc-hover:#620891;
+  --acc-tint:rgba(140,13,206,.10);
+  --acc-wash:rgba(140,13,206,.16);
+  color-scheme:light;
+}
+:root[data-room="iot"]{--acc:#3E6614;--acc-hover:#2F4F0E;--acc-tint:rgba(167,201,87,.20);--acc-wash:rgba(167,201,87,.28)}
+:root[data-room="website"]{--acc:#006B82;--acc-hover:#005466;--acc-tint:rgba(0,180,216,.13);--acc-wash:rgba(0,180,216,.20)}
+:root[data-room="ai"]{--acc:#B43D18;--acc-hover:#923012;--acc-tint:rgba(224,116,78,.14);--acc-wash:rgba(224,116,78,.22)}
+:root[data-room="idea"]{--acc:#7C5214;--acc-hover:#613F0E;--acc-tint:rgba(208,176,128,.22);--acc-wash:rgba(208,176,128,.30)}
+:root[data-room="other"]{--acc:#4A433C;--acc-hover:#35302B;--acc-tint:rgba(74,67,60,.10);--acc-wash:rgba(74,67,60,.14)}
+
+:root[data-theme="dark"]{
+  --page:#0F0F0F;
+  --surface:#1A1A1A;
+  --surface2:#262626;
+  --card:#161616;
+  --hair:rgba(236,231,223,.13);
+  --ink:#ECE7DF;
+  --ink2:#BDB5AA;
+  --ink3:#A39B90;
+  --on-acc:#0F0F0F;
+  --on-ink:#0F0F0F;
+  --warn:#F0C46B;
+  --warn-bg:rgba(240,196,107,.14);
+  --ok:#7BD4A0;
+  --ok-bg:rgba(123,212,160,.15);
+  --card-shadow:0 28px 68px -16px rgba(0,0,0,.78),0 4px 16px rgba(0,0,0,.45);
+  --acc:#D494F9;--acc-hover:#E1B2FC;--acc-tint:rgba(212,148,249,.14);--acc-wash:rgba(212,148,249,.20);
+  color-scheme:dark;
+}
+:root[data-theme="dark"][data-room="iot"]{--acc:#B3D468;--acc-hover:#C5E084;--acc-tint:rgba(179,212,104,.15);--acc-wash:rgba(179,212,104,.22)}
+:root[data-theme="dark"][data-room="website"]{--acc:#5CD4EC;--acc-hover:#80E0F3;--acc-tint:rgba(92,212,236,.14);--acc-wash:rgba(92,212,236,.20)}
+:root[data-theme="dark"][data-room="ai"]{--acc:#F59D7E;--acc-hover:#F9B59D;--acc-tint:rgba(245,157,126,.14);--acc-wash:rgba(245,157,126,.20)}
+:root[data-theme="dark"][data-room="idea"]{--acc:#E5C287;--acc-hover:#EED2A3;--acc-tint:rgba(229,194,135,.15);--acc-wash:rgba(229,194,135,.22)}
+:root[data-theme="dark"][data-room="other"]{--acc:#C8C0B6;--acc-hover:#DBD4CB;--acc-tint:rgba(200,192,182,.12);--acc-wash:rgba(200,192,182,.16)}
+
+@supports not (backdrop-filter:blur(1px)){:root{--frost:var(--page)}}
+html.calm *,html.calm *::before,html.calm *::after,
+html.theme-swap *,html.theme-swap *::before,html.theme-swap *::after{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.5;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+svg{display:block;flex:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* Room ambient celebration wash */
+.pub-wash{
+  position:fixed;inset:0 0 auto;height:520px;pointer-events:none;z-index:0;
+  background:radial-gradient(60% 75% at 50% 0%,var(--acc-wash),transparent 76%);
+}
+
+/* Minimal top bar matching Hamster Nest */
+.tb{
+  position:sticky;top:0;z-index:40;height:var(--top);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 24px;background:var(--frost);
+  -webkit-backdrop-filter:var(--frost-fx);backdrop-filter:var(--frost-fx);
+  border-bottom:1px solid var(--hair);
+}
+.mark{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.mark__logo{display:block;width:auto;height:34px;flex:none}
+[data-theme="dark"] .mark__logo{filter:drop-shadow(0 0 .6px rgba(255,255,255,.7)) drop-shadow(0 0 3px rgba(255,255,255,.14))}
+.mark__w{font:600 16px/1 var(--disp);letter-spacing:-.01em;white-space:nowrap}
+.tb__r{display:flex;align-items:center;gap:8px;flex:none}
+.lang{display:inline-flex;padding:3px;border-radius:999px;background:var(--surface)}
+.lang button{
+  border:0;background:none;height:28px;padding:0 10px;border-radius:999px;
+  font:500 13px/1 var(--f);cursor:pointer;color:var(--ink2);
+}
+.lang button[aria-pressed="true"]{background:var(--card);color:var(--ink)}
+.ibtn{
+  display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:999px;
+  background:var(--surface);cursor:pointer;color:var(--ink);
+}
+.ibtn:hover{background:var(--surface2)}
+[data-theme="dark"] .thm__sun,:root:not([data-theme="dark"]) .thm__moon{display:none}
+
+/* Main Stage */
+.stage-wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:44px 24px 64px}
+
+/* Entrance animations */
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardDeal{
+  0%{opacity:0;transform:translateY(26px) rotate(-3.5deg) scale(.94)}
+  68%{opacity:1;transform:translateY(-3px) rotate(-1deg) scale(1.01)}
+  100%{opacity:1;transform:translateY(0) rotate(-1.4deg) scale(1)}
+}
+@keyframes stampLand{
+  0%{opacity:0;transform:rotate(14deg) scale(1.9)}
+  70%{opacity:1;transform:rotate(5deg) scale(.95)}
+  100%{opacity:1;transform:rotate(7deg) scale(1)}
+}
+@keyframes ringPop{
+  0%{transform:scale(.6);opacity:0}
+  65%{transform:scale(1.08);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+
+/* Top Live Kicker */
+.hero-grid{
+  display:grid;grid-template-columns:1.08fr 1fr;gap:44px;align-items:center;
+}
+.hero-copy{display:grid;gap:18px;min-width:0}
+.live-kicker{
+  display:inline-flex;align-items:center;gap:8px;width:fit-content;
+  padding:5px 12px 5px 8px;border-radius:999px;
+  background:var(--ok-bg);color:var(--ok);font:600 12px/1 var(--mono);
+  letter-spacing:.03em;text-transform:uppercase;
+  animation:riseIn 340ms var(--ease) both;
+}
+.live-check{
+  width:18px;height:18px;border-radius:999px;background:var(--ok);color:var(--on-acc);
+  display:grid;place-items:center;animation:ringPop 420ms var(--spring) 80ms both;
+}
+.hero-title{
+  margin:0;font:700 clamp(32px,4.4vw,46px)/1.08 var(--disp);letter-spacing:-.025em;
+  color:var(--ink);text-wrap:balance;
+  animation:riseIn 400ms var(--ease) 70ms both;
+}
+.hero-title em{font-style:normal;color:var(--acc)}
+.hero-sub{
+  margin:0;font:400 16px/1.55 var(--f);color:var(--ink2);max-width:44ch;
+  animation:riseIn 420ms var(--ease) 130ms both;
+}
+
+/* Primary Action Cluster */
+.cta-row{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;
+  animation:riseIn 440ms var(--ease) 190ms both;
+}
+.btn-pri{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:48px;padding:0 24px;border:0;border-radius:999px;
+  background:var(--acc);color:var(--on-acc);font:600 15px/1 var(--disp);
+  cursor:pointer;white-space:nowrap;
+  transition:background-color var(--dur) var(--ease),transform 160ms var(--spring);
+}
+.btn-pri:hover{background:var(--acc-hover);transform:translateY(-2px)}
+.btn-pri:active{transform:scale(.97)}
+.btn-sec{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:48px;padding:0 18px;border:0;border-radius:999px;
+  background:var(--surface);color:var(--ink);font:500 14px/1 var(--f);
+  cursor:pointer;white-space:nowrap;
+  transition:background-color var(--dur) var(--ease),transform 160ms var(--spring);
+}
+.btn-sec:hover{background:var(--surface2);transform:translateY(-1px)}
+.btn-sec:active{transform:scale(.97)}
+
+/* Share URL strip */
+.share-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 8px 8px 14px;border-radius:999px;background:var(--surface);
+  animation:riseIn 460ms var(--ease) 240ms both;min-width:0;
+}
+.share-url{
+  font:500 13px/1 var(--mono);color:var(--ink2);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;
+}
+.share-copy{
+  display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;flex:none;
+  border:0;border-radius:999px;background:var(--card);color:var(--ink);
+  font:600 13px/1 var(--f);cursor:pointer;
+  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),transform 140ms var(--spring);
+}
+.share-copy:hover{background:var(--surface2)}
+.share-copy.is-ok{background:var(--acc);color:var(--on-acc);transform:scale(1.03)}
+
+/* Right: Hero Printed Project Card Proof */
+.card-hero-col{position:relative;display:grid;place-items:center;padding:8px 0}
+.proof-card{
+  position:relative;width:100%;max-width:440px;border-radius:18px;
+  background:var(--card);box-shadow:var(--card-shadow);padding:12px;
+  transform:rotate(-1.4deg);
+  transition:transform 280ms var(--spring),box-shadow 280ms var(--ease);
+  animation:cardDeal 520ms var(--spring) 90ms both;
+}
+.proof-card:hover{transform:rotate(0deg) translateY(-4px)}
+.proof-media{
+  position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;
+  background:#140D1B;
+}
+.proof-media img{width:100%;height:100%;object-fit:cover;display:block}
+.proof-vtag{
+  position:absolute;right:10px;bottom:10px;padding:4px 8px;border-radius:6px;
+  background:rgba(15,15,15,.82);color:#FAF9F6;font:600 11px/1 var(--mono);
+  backdrop-filter:blur(6px);
+}
+
+/* Notched Hamster Nest Room Ticket */
+.ticket{
+  position:absolute;left:12px;top:12px;z-index:4;
+  display:inline-flex;align-items:center;height:25px;padding:0 12px;
+  color:#1F1B16;font:600 12px/1 var(--f);
+  clip-path:polygon(4px 0,calc(100% - 3px) 0,100% 18%,calc(100% - 4px) 34%,100% 52%,calc(100% - 3px) 70%,100% 86%,calc(100% - 2px) 100%,3px 100%,0 84%,4px 66%,0 48%,3px 30%,0 14%);
+  transform:rotate(-2.5deg);
+}
+.ticket[data-genre="game"]{background:linear-gradient(135deg,#9E76B4 0%,#B896CA 50%,#DEC5EC 100%)}
+.ticket[data-genre="iot"]{background:linear-gradient(135deg,#8CB342 0%,#A7C957 55%,#CBE08E 100%)}
+.ticket[data-genre="website"]{background:linear-gradient(135deg,#38B6D8 0%,#66CBE6 55%,#9AE0F2 100%)}
+.ticket[data-genre="ai"]{background:linear-gradient(135deg,#E09A7E 0%,#EBB59E 55%,#F6D4C4 100%)}
+.ticket[data-genre="idea"]{background:linear-gradient(135deg,#D0B080 0%,#DFC69E 55%,#EEDCC0 100%)}
+.ticket[data-genre="other"]{background:linear-gradient(135deg,#C4BCB0 0%,#D6D0C6 55%,#E6E1D8 100%)}
+
+/* Ink Stamp Seal ("LIVE") */
+.stamp{
+  position:absolute;right:-10px;top:-14px;z-index:6;pointer-events:none;
+  padding:6px 12px;border-radius:8px;
+  border:2px solid var(--acc);background:var(--page);color:var(--acc);
+  font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:0 6px 18px rgba(0,0,0,.12);
+  transform:rotate(7deg);
+  animation:stampLand 380ms var(--spring) 180ms both;
+}
+
+.proof-foot{padding:14px 6px 6px;display:grid;gap:6px}
+.proof-foot__row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.proof-foot h3{margin:0;font:600 18px/1.25 var(--disp);letter-spacing:-.01em}
+.proof-foot__meta{font:500 12px/1.3 var(--mono);color:var(--ink3)}
+.proof-foot p{margin:0;font-size:13px;line-height:1.45;color:var(--ink2)}
+.proof-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.proof-tag{padding:3px 8px;border-radius:999px;background:var(--surface);color:var(--ink2);font:500 11px/1.2 var(--mono)}
+
+/* Below-the-fold hairline section: Team & Next Steps */
+.lower{
+  margin-top:48px;padding-top:26px;border-top:1px solid var(--hair);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start;
+  animation:riseIn 480ms var(--ease) 300ms both;
+}
+.sec-h{margin:0 0 14px;font:600 13px/1 var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}
+.team-strip{display:flex;flex-wrap:wrap;gap:12px}
+.member-pill{
+  display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;
+  border-radius:999px;background:var(--surface);
+}
+.face{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--disp);color:#FFF;flex:none}
+.member-pill b{display:block;font:600 13px/1.2 var(--f)}
+.member-pill small{display:block;font:500 11px/1.2 var(--f);color:var(--ink3)}
+.badge{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;font:600 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.03em}
+.badge--lead{background:var(--acc-tint);color:var(--acc)}
+.badge--pend{background:var(--warn-bg);color:var(--warn)}
+
+.next-links{display:flex;flex-wrap:wrap;gap:10px}
+.quiet-link{
+  display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;
+  border:0;border-radius:999px;background:var(--surface);color:var(--ink);
+  font:500 13px/1 var(--f);cursor:pointer;
+  transition:background-color var(--dur) var(--ease);
+}
+.quiet-link:hover{background:var(--surface2)}
+
+/* Toast feedback */
+.toast{
+  position:fixed;left:50%;bottom:24px;z-index:80;transform:translateX(-50%) translateY(16px);
+  opacity:0;pointer-events:none;padding:10px 16px;border-radius:999px;
+  background:var(--ink);color:var(--on-ink);font:500 13px/1 var(--f);
+  transition:opacity 180ms var(--ease),transform 220ms var(--spring);
+}
+.toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Discreet mockup controls in footer */
+.dev-foot{
+  margin-top:56px;padding-top:16px;border-top:1px solid var(--hair);
+  display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+  font-size:12px;color:var(--ink3);
+}
+.dev-foot button{
+  border:0;background:transparent;color:var(--ink3);font:500 12px/1 var(--mono);
+  padding:5px 9px;border-radius:999px;cursor:pointer;
+}
+.dev-foot button:hover,.dev-foot button[aria-pressed="true"]{background:var(--surface);color:var(--ink)}
+
+@media (max-width:859px){
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .card-hero-col{order:-1}
+  .proof-card{max-width:520px;transform:rotate(-.8deg)}
+  .lower{grid-template-columns:1fr;gap:24px;margin-top:36px}
+}
+@media (max-width:599px){
+  .mark__w{display:none}
+  .tb{padding:0 14px}
+  .stage-wrap{padding:24px 16px 48px}
+  .stamp{right:8px;top:-10px}
+  .cta-row{flex-direction:column;align-items:stretch}
+  .btn-pri,.btn-sec{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="pub-wash" aria-hidden="true"></div>
+
+<header class="tb">
+  <a class="mark" href="#top" aria-label="Hamster Nest">
+    <img class="mark__logo" src="../web/public/img/logo-mark.png" alt="" width="34" height="34">
+    <span class="mark__w">Hamster Nest</span>
+  </a>
+  <div class="tb__r">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="th" aria-pressed="false">ไทย</button>
+    </div>
+    <button type="button" class="ibtn thm" id="btn-theme" aria-pressed="false" aria-label="Toggle dark mode">
+      <svg class="thm__sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      <svg class="thm__moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="stage-wrap" id="pub-root"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+  if (new URLSearchParams(location.search).get("static") === "1") document.documentElement.classList.add("calm");
+
+  const ROOMS = [
+    { id: "game", en: "Game", th: "เกม", c1: "#2A123D", c2: "#140D1B", stroke: "#D494F9" },
+    { id: "iot", en: "IoT", th: "IoT", c1: "#1D3014", c2: "#0F170B", stroke: "#B3D468" },
+    { id: "website", en: "Web", th: "เว็บ", c1: "#0B2C38", c2: "#09151A", stroke: "#5CD4EC" },
+    { id: "ai", en: "AI", th: "AI", c1: "#381B12", c2: "#1A0E0A", stroke: "#F59D7E" },
+    { id: "idea", en: "Idea", th: "ไอเดีย", c1: "#332613", c2: "#17120A", stroke: "#E5C287" },
+    { id: "other", en: "Other", th: "อื่น ๆ", c1: "#262320", c2: "#141210", stroke: "#C8C0B6" }
+  ];
+
+  const I18N = {
+    en: {
+      kicker: "Published on Hamster Nest",
+      headlineSuffix: "is live.",
+      subSolo: "Your project card is now public and ready to share.",
+      subTeam: (n) => `Your project card is live. ${n} teammates got an invite to confirm.`,
+      viewProject: "View project page",
+      shareDiscord: "Copy Discord post",
+      copyLink: "Copy link",
+      copied: "Copied",
+      stamp: "LIVE",
+      videoBadge: "CLIP + 3 FRAMES",
+      teamHeading: "Credited team",
+      nextHeading: "Next",
+      editProject: "Edit project",
+      postAnother: "Post another",
+      leader: "Leader",
+      pending: "Pending",
+      you: "Sakana (You)",
+      toastLink: "Project link copied",
+      toastDiscord: "Discord share message copied",
+      toastView: "Opens live project page",
+      proto: "Mockup",
+      replay: "Replay",
+      soloMode: "Solo",
+      teamMode: "Team (3)"
+    },
+    th: {
+      kicker: "เผยแพร่บน Hamster Nest แล้ว",
+      headlineSuffix: "ออนไลน์แล้ว",
+      subSolo: "การ์ดผลงานของคุณเผยแพร่แบบสาธารณะและพร้อมแชร์แล้ว",
+      subTeam: (n) => `การ์ดผลงานออนไลน์แล้ว ส่งคำเชิญยืนยันให้เพื่อนร่วมทีม ${n} คน`,
+      viewProject: "ดูหน้าโปรเจกต์",
+      shareDiscord: "คัดลอกข้อความลง Discord",
+      copyLink: "คัดลอกลิงก์",
+      copied: "คัดลอกแล้ว",
+      stamp: "LIVE",
+      videoBadge: "วิดีโอ + 3 ภาพ",
+      teamHeading: "ทีมผู้จัดทำ",
+      nextHeading: "ทำต่อ",
+      editProject: "แก้ไขผลงาน",
+      postAnother: "ส่งผลงานเพิ่ม",
+      leader: "หัวหน้า",
+      pending: "รอยืนยัน",
+      you: "Sakana (คุณ)",
+      toastLink: "คัดลอกลิงก์ผลงานแล้ว",
+      toastDiscord: "คัดลอกข้อความสำหรับ Discord แล้ว",
+      toastView: "เปิดหน้าโปรเจกต์จริง",
+      proto: "ตัวอย่าง",
+      replay: "เล่นใหม่",
+      soloMode: "ทำคนเดียว",
+      teamMode: "ทีม (3 คน)"
+    }
+  };
+
+  const state = {
+    lang: "en",
+    theme: "light",
+    room: "game",
+    hasTeam: true,
+    copied: false,
+    coverUrl: ""
+  };
+
+  const PROJECT = {
+    title: "Orbital Noodle Express",
+    tagline: "Cook and sling hot ramen across zero-gravity space stations.",
+    origin: "Hamster Game Jam 2026",
+    school: "Triam Udom Suksa School",
+    province: "กรุงเทพมหานคร",
+    tools: ["Godot 4", "GDScript", "Aseprite"],
+    url: "https://hamsterhub.co/nest/p/prj_7f92a1c4",
+    members: [
+      { name: "Pimchanok Srisai", role: "Art", hue: 332, pending: true },
+      { name: "Kittipat Rattana", role: "Audio", hue: 28, pending: true }
+    ]
+  };
+
+  const t = (k) => I18N[state.lang][k];
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  let toastTimer = 0;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("is-on"), 1800);
+  }
+
+  function makeCoverDataUrl(roomId) {
+    const r = ROOMS.find((x) => x.id === roomId) || ROOMS[0];
+    const c = document.createElement("canvas");
+    c.width = 960; c.height = 540;
+    const ctx = c.getContext("2d");
+    const g = ctx.createLinearGradient(0, 0, 960, 540);
+    g.addColorStop(0, r.c1); g.addColorStop(1, r.c2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 960, 540);
+    // Subtle orbital rings artwork
+    ctx.strokeStyle = r.stroke;
+    ctx.globalAlpha = 0.24; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(700, 210, 170, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(700, 210, 250, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 0.9;
+    ctx.fillStyle = r.stroke;
+    ctx.beginPath(); ctx.arc(572, 102, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.fillRect(58, 368, 168, 7);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#FAF9F6";
+    ctx.font = "700 44px system-ui, sans-serif";
+    ctx.fillText(PROJECT.title, 58, 344);
+    ctx.fillStyle = "rgba(250,249,246,0.72)";
+    ctx.font = "500 20px monospace";
+    ctx.fillText(PROJECT.origin.toUpperCase(), 58, 418);
+    return c.toDataURL("image/png");
+  }
+
+  function applyChrome() {
+    document.documentElement.lang = state.lang;
+    document.documentElement.dataset.theme = state.theme === "dark" ? "dark" : "";
+    document.documentElement.dataset.room = state.room;
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
+    document.getElementById("btn-theme").setAttribute("aria-pressed", String(state.theme === "dark"));
+  }
+
+  function render() {
+    applyChrome();
+    const roomObj = ROOMS.find((x) => x.id === state.room) || ROOMS[0];
+    const roomLbl = state.lang === "th" ? roomObj.th : roomObj.en;
+    const coverSrc = makeCoverDataUrl(state.room);
+    const teamList = [
+      { name: t("you"), role: "Code, Design", hue: 280, leader: true, pending: false },
+      ...(state.hasTeam ? PROJECT.members : [])
+    ];
+
+    const root = document.getElementById("pub-root");
+    root.innerHTML = `
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <div class="live-kicker">
+            <span class="live-check" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span>${esc(t("kicker"))}</span>
+          </div>
+
+          <h1 class="hero-title">${esc(PROJECT.title)} <em>${esc(t("headlineSuffix"))}</em></h1>
+          <p class="hero-sub">${esc(state.hasTeam ? t("subTeam")(PROJECT.members.length) : t("subSolo"))}</p>
+
+          <div class="cta-row">
+            <button type="button" class="btn-pri" id="btn-view">
+              <span>${esc(t("viewProject"))}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </button>
+            <button type="button" class="btn-sec" id="btn-discord">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+              <span>${esc(t("shareDiscord"))}</span>
+            </button>
+          </div>
+
+          <div class="share-strip">
+            <code class="share-url">${esc(PROJECT.url)}</code>
+            <button type="button" class="share-copy${state.copied ? " is-ok" : ""}" id="btn-copy">
+              <span>${esc(state.copied ? t("copied") : t("copyLink"))}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-hero-col">
+          <article class="proof-card" aria-label="Published project card">
+            <span class="stamp" aria-hidden="true">${esc(t("stamp"))}</span>
+            <div class="proof-media">
+              <span class="ticket" data-genre="${esc(state.room)}">${esc(roomLbl)}</span>
+              <img src="${coverSrc}" alt="${esc(PROJECT.title)} cover">
+              <span class="proof-vtag">${esc(t("videoBadge"))}</span>
+            </div>
+            <div class="proof-foot">
+              <div class="proof-foot__row">
+                <h3>${esc(PROJECT.title)}</h3>
+              </div>
+              <div class="proof-foot__meta">${esc(PROJECT.origin)} · ${esc(PROJECT.province)}</div>
+              <p>${esc(PROJECT.tagline)}</p>
+              <div class="proof-tags">
+                ${PROJECT.tools.map((x) => `<span class="proof-tag">${esc(x)}</span>`).join("")}
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lower">
+        <div>
+          <h2 class="sec-h">${esc(t("teamHeading"))}</h2>
+          <div class="team-strip">
+            ${teamList.map((m) => `<div class="member-pill">
+              <span class="face" style="background:hsl(${m.hue} 45% 34%)" aria-hidden="true">${esc(m.name[0])}</span>
+              <div>
+                <b>${esc(m.name)}</b>
+                <small>${esc(m.role)}</small>
+              </div>
+              ${m.leader ? `<span class="badge badge--lead">${esc(t("leader"))}</span>` : ""}
+              ${m.pending ? `<span class="badge badge--pend">${esc(t("pending"))}</span>` : ""}
+            </div>`).join("")}
+          </div>
+        </div>
+
+        <div>
+          <h2 class="sec-h">${esc(t("nextHeading"))}</h2>
+          <div class="next-links">
+            <button type="button" class="quiet-link" id="btn-edit">${esc(t("editProject"))}</button>
+            <button type="button" class="quiet-link" id="btn-another">${esc(t("postAnother"))}</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="dev-foot" aria-label="Mockup controls">
+        <span>${esc(t("proto"))}:</span>
+        ${ROOMS.map((r) => `<button type="button" data-room-pick="${r.id}" aria-pressed="${state.room === r.id}">${esc(state.lang === "th" ? r.th : r.en)}</button>`).join("")}
+        <button type="button" id="btn-team-mode" aria-pressed="${state.hasTeam}">${esc(state.hasTeam ? t("teamMode") : t("soloMode"))}</button>
+        <button type="button" id="btn-replay">${esc(t("replay"))}</button>
+      </footer>
+    `;
+
+    root.querySelector("#btn-copy").addEventListener("click", () => {
+      (navigator.clipboard ? navigator.clipboard.writeText(PROJECT.url) : Promise.reject()).catch(() => {});
+      state.copied = true;
+      showToast(t("toastLink"));
+      render();
+      setTimeout(() => { state.copied = false; render(); }, 1600);
+    });
+    root.querySelector("#btn-discord").addEventListener("click", () => {
+      const msg = `${PROJECT.title} — ${PROJECT.tagline}\n${PROJECT.url}`;
+      (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).catch(() => {});
+      showToast(t("toastDiscord"));
+    });
+    root.querySelector("#btn-view").addEventListener("click", () => showToast(t("toastView")));
+    root.querySelector("#btn-edit").addEventListener("click", () => showToast(t("editProject")));
+    root.querySelector("#btn-another").addEventListener("click", () => showToast(t("postAnother")));
+    root.querySelectorAll("[data-room-pick]").forEach((b) => b.addEventListener("click", () => {
+      state.room = b.dataset.roomPick;
+      render();
+    }));
+    root.querySelector("#btn-team-mode").addEventListener("click", () => {
+      state.hasTeam = !state.hasTeam;
+      render();
+    });
+    root.querySelector("#btn-replay").addEventListener("click", () => {
+      root.innerHTML = "";
+      requestAnimationFrame(render);
+    });
+  }
+
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { state.lang = b.dataset.lang; render(); }));
+  document.getElementById("btn-theme").addEventListener("click", () => {
+    document.documentElement.classList.add("theme-swap");
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyChrome();
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove("theme-swap")));
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
