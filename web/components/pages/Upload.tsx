@@ -20,14 +20,12 @@ import {
   fmtBytes,
   getCategoryMeta,
   isAutoCategory,
-  makeCanvasBlob,
   makeUuid,
   safeHostname,
   validateImageFile,
   validateUploadUrl,
   validateVideoFile,
   type UploadForm,
-  type UploadMediaFile,
 } from "@/lib/upload-data";
 
 const ChevIcon = () => (
@@ -68,11 +66,6 @@ export default function Upload() {
 
   const [submitted, setSubmitted] = useState(false);
   const [projectId, setProjectId] = useState("");
-
-  const [simulateDup, setSimulateDup] = useState(false);
-  const [dupCleared, setDupCleared] = useState(false);
-  const [dupJoinSent, setDupJoinSent] = useState(false);
-  const [possibleDuplicateOf, setPossibleDuplicateOf] = useState("");
 
   const [autoSubtitle, setAutoSubtitle] = useState(false);
   const [openSchool, setOpenSchool] = useState(false);
@@ -168,9 +161,6 @@ export default function Upload() {
     setStageView("cover");
     setSubmitted(false);
     setProjectId("");
-    setDupCleared(false);
-    setDupJoinSent(false);
-    setPossibleDuplicateOf("");
     setAutoSubtitle(false);
     setOpenSchool(false);
     setOpenExtras(false);
@@ -182,59 +172,6 @@ export default function Upload() {
     setCustomRoleDrafts({});
     setPvSlide(0);
   }, [revokeAllUrls]);
-
-  const fillSample = useCallback(async () => {
-    revokeAllUrls();
-    const [coverBlob, g1, g2] = await Promise.all([
-      makeCanvasBlob("Orbital Noodle Express", "#2A123D", "#140D1B", "#D494F9"),
-      makeCanvasBlob("Kitchen HUD", "#1C2E1A", "#10170F", "#B3D468"),
-      makeCanvasBlob("Zero-G Map", "#0D2B36", "#0A171C", "#5CD4EC"),
-    ]);
-    const vBlob = new Blob([new Uint8Array(1024 * 64)], { type: "video/mp4" });
-    const coverUrl = coverBlob ? trackUrl(URL.createObjectURL(coverBlob)) : "";
-    const posterUrl = coverBlob ? trackUrl(URL.createObjectURL(coverBlob)) : "";
-    const vUrl = trackUrl(URL.createObjectURL(vBlob));
-
-    const images: UploadMediaFile[] = [];
-    if (g1) images.push({ name: "hud.png", size: g1.size, type: "image/png", url: trackUrl(URL.createObjectURL(g1)) });
-    if (g2) images.push({ name: "map.png", size: g2.size, type: "image/png", url: trackUrl(URL.createObjectURL(g2)) });
-
-    setForm({
-      title: "Orbital Noodle Express",
-      genre: "game",
-      genreOther: "",
-      category: "game_jam",
-      subtitle: "Hamster Game Jam 2026",
-      shortDescription: "Cook and sling hot ramen across zero-gravity space stations.",
-      description: "Built in 48 hours for Hamster Game Jam 2026. Balance thruster momentum, broth heat, and docking timers across 12 orbital kitchens.",
-      school: "Triam Udom Suksa School",
-      province: "กรุงเทพมหานคร",
-      tools: ["Godot 4", "GDScript", "Aseprite"],
-      links: [
-        { type: "itch", url: "https://hamsterjam.itch.io/orbital-noodle" },
-        { type: "github", url: "https://github.com/studio-meekrob/orbital-noodle" },
-      ],
-      periodFrom: "2026-11-14",
-      periodTo: "2026-12-18",
-      cover: coverBlob ? { name: "cover.png", size: coverBlob.size, type: "image/png", url: coverUrl } : null,
-      video: { name: "trailer.mp4", size: 6_420_000, type: "video/mp4", url: vUrl, poster: posterUrl, synthetic: true },
-      images,
-      teamName: "Studio Mee-Krob",
-      leader: "me",
-      myRoles: ["Code", "Design"],
-      myContribution: "Zero-G physics and level loop.",
-      members: [
-        { memberId: "m-102", name: "Pimchanok Srisai", nickname: "Pim", username: "pimart", hue: 332, roles: ["Art"], pending: true },
-        { memberId: "m-103", name: "Kittipat Rattana", nickname: "Ton", username: "ton_sfx", hue: 28, roles: ["Audio"], pending: true },
-      ],
-      accepted: true,
-    });
-    setStageView("cover");
-    setSubmitted(false);
-    setAutoSubtitle(false);
-    setErrors({});
-    setPvSlide(0);
-  }, [revokeAllUrls, trackUrl]);
 
   const handlePublish = () => {
     const errs: Record<string, string> = {};
@@ -1305,33 +1242,6 @@ export default function Upload() {
                 </div>
               </div>
 
-              {simulateDup && (
-                <div className="up-dup-strip">
-                  <div><b>{copy.dupText}:</b> {form.title || "Orbital Noodle Express"} (2025)</div>
-                  <div className="up-dup-acts">
-                    <button type="button" className="up-pill-btn" onClick={() => setDupJoinSent(true)}>
-                      {copy.dupJoin}
-                    </button>
-                    <button type="button" className="up-pill-btn" onClick={() => titleRef.current?.focus()}>
-                      {copy.dupEdit}
-                    </button>
-                    <button
-                      type="button"
-                      className="up-pub-btn"
-                      style={{ height: 34, padding: "0 14px", fontSize: 13 }}
-                      onClick={() => {
-                        setDupCleared(true);
-                        setPossibleDuplicateOf("prj_8492");
-                      }}
-                    >
-                      {copy.dupContinue}
-                    </button>
-                  </div>
-                  {dupCleared && <div style={{ flexBasis: "100%", color: "var(--up-ok)", fontWeight: 500 }}>{copy.dupCleared}</div>}
-                  {dupJoinSent && <div style={{ flexBasis: "100%", color: "var(--up-acc)", fontWeight: 500 }}>{copy.dupJoinSent}</div>}
-                </div>
-              )}
-
               <div className="up-pub-row">
                 <div className={`up-fl${errors.accepted ? " is-err" : ""}`}>
                   <label className="up-chk-line">
@@ -1363,29 +1273,6 @@ export default function Upload() {
             </section>
           </>
         )}
-
-        <footer className="up-dev-foot" aria-label="Prototype tools">
-          <span>{copy.proto}:</span>
-          <button type="button" onClick={fillSample}>{copy.fillSample}</button>
-          <button
-            type="button"
-            aria-pressed={simulateDup}
-            onClick={() => {
-              setSimulateDup((prev) => {
-                const next = !prev;
-                if (!next) {
-                  setDupCleared(false);
-                  setPossibleDuplicateOf("");
-                  setDupJoinSent(false);
-                }
-                return next;
-              });
-            }}
-          >
-            {copy.simDup}
-          </button>
-          <button type="button" onClick={resetAll}>{copy.reset}</button>
-        </footer>
       </div>
 
       {!submitted && (

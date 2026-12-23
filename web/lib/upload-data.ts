@@ -194,12 +194,6 @@ export const UPLOAD_I18N = {
       "Team leaders can edit or withdraw from My Projects.",
       "Similar titles are checked to avoid duplicates.",
     ],
-    dupText: "Similar project already exists",
-    dupJoin: "Join that team",
-    dupEdit: "Change title",
-    dupContinue: "It's different, continue",
-    dupCleared: "Confirmed as separate project.",
-    dupJoinSent: "Join request sent.",
     publish: "Publish project",
     errRequired: "Required.",
     errCover: "Add a 16:9 cover image.",
@@ -222,10 +216,6 @@ export const UPLOAD_I18N = {
     backToEdit: "Back to studio",
     receiptDetails: "Receipt details",
     refId: "Reference ID",
-    proto: "Prototype",
-    fillSample: "Fill sample",
-    simDup: "Sim dup",
-    reset: "Reset",
     moveLeft: "Move left",
     moveRight: "Move right",
   },
@@ -304,12 +294,6 @@ export const UPLOAD_I18N = {
       "หัวหน้าทีมแก้ไขหรือถอนผลงานได้จากหน้าโปรเจกต์ของฉัน",
       "ระบบตรวจชื่อที่คล้ายกันเพื่อลดการส่งซ้ำ",
     ],
-    dupText: "พบชื่อผลงานที่คล้ายกัน",
-    dupJoin: "ขอเข้าทีมนั้น",
-    dupEdit: "แก้ชื่อ",
-    dupContinue: "คนละงาน ไปต่อ",
-    dupCleared: "ยืนยันว่าเป็นคนละผลงานแล้ว",
-    dupJoinSent: "ส่งคำขอเข้าร่วมแล้ว",
     publish: "เผยแพร่ผลงาน",
     errRequired: "จำเป็นต้องกรอก",
     errCover: "กรุณาเพิ่มภาพปก 16:9",
@@ -332,10 +316,6 @@ export const UPLOAD_I18N = {
     backToEdit: "กลับไปแก้ไข",
     receiptDetails: "รายละเอียดใบเสร็จ",
     refId: "รหัสอ้างอิง",
-    proto: "โปรโตไทป์",
-    fillSample: "กรอกตัวอย่าง",
-    simDup: "จำลองซ้ำ",
-    reset: "ล้าง",
     moveLeft: "เลื่อนซ้าย",
     moveRight: "เลื่อนขวา",
   },
@@ -478,24 +458,4 @@ export function safeHostname(raw: string): string {
   }
 }
 
-export function makeCanvasBlob(label: string, bg1: string, bg2: string, accent: string): Promise<Blob | null> {
-  const c = document.createElement("canvas");
-  c.width = 640;
-  c.height = 360;
-  const ctx = c.getContext("2d");
-  if (!ctx) return Promise.resolve(null);
-  const g = ctx.createLinearGradient(0, 0, 640, 360);
-  g.addColorStop(0, bg1);
-  g.addColorStop(1, bg2);
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 640, 360);
-  ctx.strokeStyle = accent;
-  ctx.lineWidth = 3;
-  ctx.strokeRect(24, 24, 592, 312);
-  ctx.fillStyle = accent;
-  ctx.fillRect(48, 250, 128, 6);
-  ctx.fillStyle = "#FAF9F6";
-  ctx.font = "600 28px system-ui, sans-serif";
-  ctx.fillText(label, 48, 232);
-  return new Promise((res) => c.toBlob(res, "image/png"));
-}
+
