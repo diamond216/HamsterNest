@@ -273,16 +273,16 @@ svg{display:block;flex:none}
 .ed-meta{display:flex;align-items:center;justify-content:space-between;font:500 12px/1 var(--f);color:var(--ink3)}
 .ed-meta .mono{font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
 .ed-title{
-  width:100%;border:0;border-bottom:1.5px solid var(--hair);border-radius:0;
-  background:transparent;padding:4px 0 8px;
+  display:block;width:100%;border:0;border-bottom:1.5px solid var(--hair);border-radius:0;
+  background:transparent;padding:4px 0 8px;resize:none;overflow:hidden;
   font:600 26px/1.2 var(--disp);letter-spacing:-.02em;color:var(--ink);
   transition:border-color var(--dur) var(--ease);
 }
 .ed-title:focus{outline:none;border-bottom-color:var(--acc)}
 .ed-title::placeholder{color:var(--ink3);opacity:.65}
 .ed-tagline{
-  width:100%;border:0;border-bottom:1.5px solid var(--hair);border-radius:0;
-  background:transparent;padding:4px 0 6px;resize:none;
+  display:block;width:100%;border:0;border-bottom:1.5px solid var(--hair);border-radius:0;
+  background:transparent;padding:4px 0 6px;resize:none;overflow:hidden;
   font:400 15px/1.45 var(--f);color:var(--ink);
   transition:border-color var(--dur) var(--ease);
 }
@@ -298,7 +298,8 @@ svg{display:block;flex:none}
 }
 .well:focus{outline:none;background:var(--card);box-shadow:inset 0 0 0 2px var(--acc)}
 .well::placeholder{color:var(--ink3)}
-.well--ta{height:auto;min-height:84px;padding:10px 12px;resize:vertical}
+.well--ta{height:auto;min-height:84px;padding:10px 12px;resize:none;overflow:hidden}
+.well--auto{height:auto;min-height:40px;padding:9px 12px;resize:none;overflow:hidden}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .fl{display:grid;gap:5px;min-width:0}
 .fl.err .ed-title,.fl.err .ed-tagline{border-bottom-color:var(--err)}
@@ -1217,13 +1218,13 @@ svg{display:block;flex:none}
 
           <div class="ed-field fl${e.title ? " err" : ""}">
             <div class="ed-meta"><label for="f-title">${esc(t("phTitle"))}<span class="req">*</span></label><span class="mono" id="cnt-title">${f.title.length}/120</span></div>
-            <input class="ed-title" id="f-title" type="text" maxlength="120" value="${esc(f.title)}" placeholder="${esc(t("phTitle"))}">
+            <textarea class="ed-title" id="f-title" rows="1" maxlength="120" data-autogrow="1" placeholder="${esc(t("phTitle"))}">${esc(f.title)}</textarea>
             <p class="ferr">${esc(e.title || "")}</p>
           </div>
 
           <div class="ed-field fl${e.shortDescription ? " err" : ""}">
             <div class="ed-meta"><label for="f-short">${esc(t("lblTagline"))}<span class="req">*</span></label><span class="mono" id="cnt-short">${f.shortDescription.length}/150</span></div>
-            <textarea class="ed-tagline" id="f-short" rows="2" maxlength="150" placeholder="${esc(t("phTagline"))}">${esc(f.shortDescription)}</textarea>
+            <textarea class="ed-tagline" id="f-short" rows="1" maxlength="150" data-autogrow="1" placeholder="${esc(t("phTagline"))}">${esc(f.shortDescription)}</textarea>
             <p class="ferr">${esc(e.shortDescription || "")}</p>
           </div>
 
@@ -1244,7 +1245,7 @@ svg{display:block;flex:none}
 
           <div class="fl">
             <div class="ed-meta"><label for="f-desc">${esc(t("lblStory"))}</label><span class="mono" id="cnt-desc">${f.description.length}/600</span></div>
-            <textarea class="well well--ta" id="f-desc" rows="3" maxlength="600" placeholder="${esc(t("phStory"))}">${esc(f.description)}</textarea>
+            <textarea class="well well--ta" id="f-desc" rows="3" maxlength="600" data-autogrow="1" placeholder="${esc(t("phStory"))}">${esc(f.description)}</textarea>
           </div>
         </div>
       </section>
@@ -1329,7 +1330,7 @@ svg{display:block;flex:none}
               </div>
               <div class="fl">
                 <div class="ed-meta"><label for="f-contrib">${esc(t("lblContrib"))}</label><span class="mono" id="cnt-contrib">${f.myContribution.length}/500</span></div>
-                <input class="well" id="f-contrib" type="text" maxlength="500" value="${esc(f.myContribution)}" placeholder="${esc(t("phContrib"))}">
+                <textarea class="well well--auto" id="f-contrib" rows="1" maxlength="500" data-autogrow="1" placeholder="${esc(t("phContrib"))}">${esc(f.myContribution)}</textarea>
               </div>
             </div>
 
@@ -1524,14 +1525,29 @@ svg{display:block;flex:none}
       document.getElementById("room-ticket")?.classList.add("pop");
     }));
 
+    // Auto-extend textareas vertically (especially on mobile)
+    const autoGrow = (el) => {
+      if (!el || el.tagName !== "TEXTAREA") return;
+      el.style.height = "auto";
+      if (el.scrollHeight > 0) el.style.height = el.scrollHeight + "px";
+    };
+    const syncAllAutoGrow = () => root.querySelectorAll("textarea[data-autogrow]").forEach(autoGrow);
+
+    // Prevent Enter newlines in Title so it stays a clean wrapping title
+    root.querySelector("#f-title")?.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") ev.preventDefault();
+    });
+
     // Text bindings
     const bindText = (sel, key, cntSel, max) => {
       const el = root.querySelector(sel);
       if (!el) return;
       el.addEventListener("input", () => {
+        if (key === "title" && /[\r\n]/.test(el.value)) el.value = el.value.replace(/[\r\n]+/g, " ");
         f[key] = el.value;
         if (key === "subtitle") state.autoSubtitle = false;
         if (cntSel) { const c = root.querySelector(cntSel); if (c) c.textContent = `${el.value.length}/${max}`; }
+        autoGrow(el);
         if (state.errors[key] && el.value.trim()) {
           delete state.errors[key];
           el.closest(".fl")?.classList.remove("err");
@@ -1563,7 +1579,8 @@ svg{display:block;flex:none}
 
     root.querySelector("#det-school")?.addEventListener("toggle", (ev) => { state.openSchool = ev.target.open; });
     root.querySelector("#det-extras")?.addEventListener("toggle", (ev) => { state.openExtras = ev.target.open; });
-    root.querySelector("#det-team")?.addEventListener("toggle", (ev) => { state.openTeam = ev.target.open; });
+    root.querySelector("#det-team")?.addEventListener("toggle", (ev) => { state.openTeam = ev.target.open; if (ev.target.open) syncAllAutoGrow(); });
+    syncAllAutoGrow();
 
     // Media drops
     const wireDrop = (dropSel, inpSel, handler) => {
@@ -1816,6 +1833,13 @@ svg{display:block;flex:none}
   document.getElementById("btn-pv-close").addEventListener("click", closeModal);
   pvModal.addEventListener("click", (ev) => { if (ev.target === pvModal) closeModal(); });
   document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !pvModal.hidden) closeModal(); });
+
+  window.addEventListener("resize", () => {
+    document.querySelectorAll("textarea[data-autogrow]").forEach((el) => {
+      el.style.height = "auto";
+      if (el.scrollHeight > 0) el.style.height = el.scrollHeight + "px";
+    });
+  });
 
   window.__uploadV4 = {
     getState: () => state,
