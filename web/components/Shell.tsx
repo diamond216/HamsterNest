@@ -21,7 +21,7 @@ import { wireLogo } from "@/lib/logo";
 import { Ico, Mark, Avatar, Art, LangGroup } from "./atoms";
 
 type Mode = "full" | "mini" | "none";
-const DETAIL = ["project", "profile", "post", "settings"];
+const DETAIL = ["project", "profile", "post", "upload", "settings"];
 const CONTACTS: [string, string, string, boolean][] = [
   ["Facebook", "Hamster Hub", "https://www.facebook.com/", true],
   ["LINE", "@smart-school", "https://line.me/R/ti/p/@smart-school", true],
@@ -183,7 +183,7 @@ export function Shell({ children }: { children: ReactNode }) {
     b.classList.toggle("signed", Session.signedIn);
     const stored = Store.get("nest-menu");
     let m: Mode;
-    if (ph || page === "project") m = "none";
+    if (ph || page === "project" || page === "upload") m = "none";
     else if (w >= 1280) m = (expanded.current ?? stored !== "mini") ? "full" : "mini";
     else m = expanded.current ? "full" : "mini";
     if (drawerRef.current) return;
@@ -229,7 +229,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const sbEnd = useRef(0);
   const toggleMenu = useCallback(() => {
     const w = innerWidth, b = document.body;
-    if (w < 900 || page === "project") return drawerRef.current ? closeDrawer() : openDrawer();
+    if (w < 900 || page === "project" || page === "upload") return drawerRef.current ? closeDrawer() : openDrawer();
     const settle = () => { clearTimeout(sbEnd.current); sbEnd.current = window.setTimeout(() => b.classList.remove("sb-anim"), D.medium + 50); };
     if (sbFold.current) {
       clearTimeout(sbFold.current); sbFold.current = 0;
