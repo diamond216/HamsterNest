@@ -221,18 +221,31 @@ svg{display:block;flex:none}
 /* 5-slot Gallery Filmstrip */
 .gal-head{display:flex;align-items:center;justify-content:space-between;font:500 12px/1 var(--mono);color:var(--ink3)}
 .strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.strip-item{position:relative;border-radius:8px;overflow:hidden;background:var(--surface);aspect-ratio:16/9}
-.strip-item img{width:100%;height:100%;object-fit:cover;display:block;animation:settle 200ms var(--ease)}
-.strip-ctl{
-  position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;gap:2px;
-  padding:3px;background:linear-gradient(transparent,rgba(15,15,15,.8));
+.strip-item{
+  position:relative;border-radius:8px;overflow:hidden;background:var(--surface);aspect-ratio:16/9;
+  cursor:grab;touch-action:none;user-select:none;
+  transition:transform 160ms var(--spring),opacity 140ms var(--ease),box-shadow 140ms var(--ease);
 }
-.strip-ctl button{
-  border:0;background:rgba(255,255,255,.18);color:#FFF;width:20px;height:20px;
-  border-radius:4px;font-size:11px;cursor:pointer;display:grid;place-items:center;
+.strip-item:active{cursor:grabbing}
+.strip-item.is-dragging{opacity:.32;box-shadow:inset 0 0 0 2px var(--acc)}
+.strip-item.is-drop-target{transform:scale(1.04);box-shadow:0 0 0 2.5px var(--acc)}
+.strip-item img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;animation:settle 200ms var(--ease)}
+.strip-idx{
+  position:absolute;left:5px;top:5px;padding:1px 5px;border-radius:4px;pointer-events:none;
+  background:rgba(15,15,15,.72);color:#FAF9F6;font:600 10px/1.3 var(--mono);
 }
-.strip-ctl button:hover:not(:disabled){background:rgba(255,255,255,.35)}
-.strip-ctl button:disabled{opacity:.3;cursor:not-allowed}
+.strip-ghost{
+  position:fixed;left:0;top:0;z-index:85;pointer-events:none;
+  border-radius:8px;overflow:hidden;box-shadow:var(--shadow);
+  outline:2px solid var(--acc);transform-origin:center;
+}
+.strip-ghost img{width:100%;height:100%;object-fit:cover;display:block}
+.strip-rm{
+  position:absolute;right:4px;top:4px;z-index:2;
+  border:0;background:rgba(15,15,15,.72);color:#FAF9F6;width:20px;height:20px;
+  border-radius:999px;font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;
+}
+.strip-rm:hover{background:rgba(15,15,15,.94)}
 .strip-add{
   position:relative;aspect-ratio:16/9;border:1.5px dashed var(--hair-strong);border-radius:8px;
   background:transparent;display:grid;place-items:center;cursor:pointer;
@@ -611,6 +624,7 @@ svg{display:block;flex:none}
       watchClip: "Clip",
       showCover: "Cover",
       galleryLbl: "Gallery frames",
+      dragHint: "Drag to reorder",
       addFrame: "+ Frame",
       phTitle: "Project title",
       lblTagline: "Tagline",
@@ -727,6 +741,7 @@ svg{display:block;flex:none}
       watchClip: "วิดีโอ",
       showCover: "ภาพปก",
       galleryLbl: "ภาพแกลเลอรี",
+      dragHint: "ลากเพื่อเรียงลำดับ",
       addFrame: "+ เพิ่มภาพ",
       phTitle: "ชื่อโปรเจกต์",
       lblTagline: "คำอธิบายสั้น",
@@ -931,6 +946,7 @@ svg{display:block;flex:none}
     const coverBlob = await makeCanvasBlob("Orbital Noodle Express", "#2A123D", "#140D1B", "#D494F9");
     const g1 = await makeCanvasBlob("Kitchen HUD", "#1C2E1A", "#10170F", "#B3D468");
     const g2 = await makeCanvasBlob("Zero-G Map", "#0D2B36", "#0A171C", "#5CD4EC");
+    const g3 = await makeCanvasBlob("Boss Rush", "#361B12", "#1A0E0A", "#F59D7E");
     const vBlob = new Blob([new Uint8Array(1024 * 64)], { type: "video/mp4" });
 
     state.form = {
@@ -954,7 +970,8 @@ svg{display:block;flex:none}
       video: { name: "trailer.mp4", size: 6420000, type: "video/mp4", url: trackUrl(URL.createObjectURL(vBlob)), poster: trackUrl(URL.createObjectURL(coverBlob)), synthetic: true },
       images: [
         { name: "hud.png", size: g1.size, type: "image/png", url: trackUrl(URL.createObjectURL(g1)) },
-        { name: "map.png", size: g2.size, type: "image/png", url: trackUrl(URL.createObjectURL(g2)) }
+        { name: "map.png", size: g2.size, type: "image/png", url: trackUrl(URL.createObjectURL(g2)) },
+        { name: "boss.png", size: g3.size, type: "image/png", url: trackUrl(URL.createObjectURL(g3)) }
       ],
       teamName: "Studio Mee-Krob",
       leader: "me",
@@ -1156,15 +1173,12 @@ svg{display:block;flex:none}
           </div>
 
           <div class="fl${e.images ? " err" : ""}">
-            <div class="gal-head"><span>${esc(t("galleryLbl"))}</span><span>${f.images.length}/5 · 2 MB</span></div>
-            <div class="strip">
-              ${f.images.map((im, i) => `<div class="strip-item">
+            <div class="gal-head"><span>${esc(t("galleryLbl"))}${f.images.length > 1 ? ` · ${esc(t("dragHint"))}` : ""}</span><span>${f.images.length}/5 · 2 MB</span></div>
+            <div class="strip" id="gal-strip">
+              ${f.images.map((im, i) => `<div class="strip-item" data-gal-idx="${i}" tabindex="0" aria-label="Gallery ${i + 1} of ${f.images.length}. Drag or use arrow keys to reorder.">
                 <img src="${esc(im.url)}" alt="Gallery ${i + 1}">
-                <div class="strip-ctl">
-                  <button type="button" data-gal-move="${i}:-1" ${i === 0 ? "disabled" : ""} aria-label="Move left">&larr;</button>
-                  <button type="button" data-gal-move="${i}:1" ${i === f.images.length - 1 ? "disabled" : ""} aria-label="Move right">&rarr;</button>
-                  <button type="button" data-gal-rm="${i}" aria-label="${esc(t("remove"))}">&times;</button>
-                </div>
+                <span class="strip-idx">0${i + 1}</span>
+                <button type="button" class="strip-rm" data-gal-rm="${i}" aria-label="${esc(t("remove"))}">&times;</button>
               </div>`).join("")}
               ${emptySlots > 0 ? `<label class="strip-add" id="drop-gallery">
                 <input type="file" id="in-gallery" multiple accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif">
@@ -1573,10 +1587,82 @@ svg{display:block;flex:none}
       renderAll();
     });
     root.querySelectorAll("[data-gal-rm]").forEach((b) => b.addEventListener("click", () => { f.images.splice(Number(b.dataset.galRm), 1); delete state.errors.images; renderAll(); }));
-    root.querySelectorAll("[data-gal-move]").forEach((b) => b.addEventListener("click", () => {
-      const [i, d] = b.dataset.galMove.split(":").map(Number), n = i + d;
-      if (n >= 0 && n < f.images.length) { const [it] = f.images.splice(i, 1); f.images.splice(n, 0, it); renderAll(); }
-    }));
+    // Keyboard ArrowLeft/ArrowRight + Mouse/pointer drag-to-reorder for the 5 gallery frames
+    root.querySelectorAll(".strip-item[data-gal-idx]").forEach((item) => {
+      item.addEventListener("keydown", (ev) => {
+        if (ev.target !== item) return;
+        const i = Number(item.dataset.galIdx);
+        const d = ev.key === "ArrowLeft" ? -1 : ev.key === "ArrowRight" ? 1 : 0;
+        if (!d) return;
+        const n = i + d;
+        if (n >= 0 && n < f.images.length) {
+          ev.preventDefault();
+          const [it] = f.images.splice(i, 1);
+          f.images.splice(n, 0, it);
+          renderAll();
+          document.querySelector(`.strip-item[data-gal-idx="${n}"]`)?.focus();
+        }
+      });
+      item.addEventListener("pointerdown", (ev) => {
+        if (ev.button !== 0 || ev.target.closest("button")) return;
+        const fromIdx = Number(item.dataset.galIdx);
+        const rect = item.getBoundingClientRect();
+        const offX = ev.clientX - rect.left;
+        const offY = ev.clientY - rect.top;
+        const startX = ev.clientX, startY = ev.clientY;
+        let dragging = false, ghost = null, targetIdx = fromIdx;
+
+        try { item.setPointerCapture(ev.pointerId); } catch {}
+
+        const clearTargets = () => root.querySelectorAll(".strip-item.is-drop-target").forEach((el) => el.classList.remove("is-drop-target"));
+
+        const onMove = (me) => {
+          if (!dragging && Math.hypot(me.clientX - startX, me.clientY - startY) < 4) return;
+          if (!dragging) {
+            dragging = true;
+            item.classList.add("is-dragging");
+            ghost = document.createElement("div");
+            ghost.className = "strip-ghost";
+            ghost.style.width = rect.width + "px";
+            ghost.style.height = rect.height + "px";
+            ghost.innerHTML = `<img src="${esc(f.images[fromIdx].url)}" alt="">`;
+            document.body.appendChild(ghost);
+          }
+          ghost.style.transform = `translate3d(${me.clientX - offX}px, ${me.clientY - offY}px, 0) scale(1.05)`;
+          clearTargets();
+          targetIdx = fromIdx;
+          const items = [...root.querySelectorAll(".strip-item[data-gal-idx]")];
+          for (const cand of items) {
+            const r = cand.getBoundingClientRect();
+            if (me.clientX >= r.left && me.clientX <= r.right && me.clientY >= r.top - 24 && me.clientY <= r.bottom + 24) {
+              targetIdx = Number(cand.dataset.galIdx);
+              if (targetIdx !== fromIdx) cand.classList.add("is-drop-target");
+              break;
+            }
+          }
+        };
+
+        const finish = (apply) => {
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onUp);
+          window.removeEventListener("pointercancel", onCancel);
+          clearTargets();
+          item.classList.remove("is-dragging");
+          if (ghost) { ghost.remove(); ghost = null; }
+          if (apply && dragging && targetIdx !== fromIdx) {
+            const [moved] = f.images.splice(fromIdx, 1);
+            f.images.splice(targetIdx, 0, moved);
+            renderAll();
+          }
+        };
+        const onUp = () => finish(true);
+        const onCancel = () => finish(false);
+
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointercancel", onCancel);
+      });
+    });
 
     // Links with live-clearing Roblox/URL error
     const syncLinkErr = (idx) => {
