@@ -177,13 +177,6 @@ export const UPLOAD_I18N = {
     phContrib: "What you worked on",
     required: "Required",
     optional: "Optional",
-    leaderToggle: "I am the team leader",
-    leaderHint: "One submission per team.",
-    ageLabel: "Age",
-    ageAdult: "20+",
-    ageMinor: "Under 20",
-    guardianLabel: "A parent or guardian approved this upload.",
-    guardianNote: "Under 10? Submit with a parent.",
     visPubLabel: "Everyone sees",
     visPubChips: ["Title", "Media", "School", "Province", "Team roles", "Links"],
     visPrivLabel: "Staff only",
@@ -220,8 +213,6 @@ export const UPLOAD_I18N = {
     errUrl: "Use http:// or https:// URL.",
     errRoblox: "Roblox links must use roblox.com or ro.blox.com.",
     errPeriod: "Start must be before finish.",
-    errLeader: "Confirm you are the team leader.",
-    errGuardian: "Confirm parent or guardian approval.",
     errAccepted: "Tick this box to publish.",
     doneTitle: "Project published",
     pendingCount: (n: number) => `${n} teammate${n === 1 ? "" : "s"} pending OK`,
@@ -296,13 +287,6 @@ export const UPLOAD_I18N = {
     phContrib: "สรุปหน้าที่ของคุณ",
     required: "จำเป็น",
     optional: "ไม่บังคับ",
-    leaderToggle: "ฉันเป็นหัวหน้าทีม",
-    leaderHint: "ส่งหนึ่งครั้งต่อหนึ่งโปรเจกต์",
-    ageLabel: "อายุ",
-    ageAdult: "20 ปีขึ้นไป",
-    ageMinor: "ต่ำกว่า 20 ปี",
-    guardianLabel: "ผู้ปกครองอนุญาตให้ส่งผลงานนี้แล้ว",
-    guardianNote: "ต่ำกว่า 10 ปี ให้ผู้ปกครองส่งด้วย",
     visPubLabel: "ทุกคนเห็น",
     visPubChips: ["ชื่อผลงาน", "ไฟล์สื่อ", "โรงเรียน", "จังหวัด", "หน้าที่ทีม", "ลิงก์"],
     visPrivLabel: "ทีมงานเท่านั้น",
@@ -339,8 +323,6 @@ export const UPLOAD_I18N = {
     errUrl: "ต้องขึ้นต้นด้วย http:// หรือ https://",
     errRoblox: "ลิงก์ Roblox ต้องเป็น roblox.com หรือ ro.blox.com",
     errPeriod: "วันเริ่มต้องไม่เกินวันเสร็จ",
-    errLeader: "กรุณายืนยันว่าคุณเป็นหัวหน้าทีม",
-    errGuardian: "กรุณายืนยันการอนุญาตจากผู้ปกครอง",
     errAccepted: "ติ๊กช่องนี้ก่อนเผยแพร่",
     doneTitle: "เผยแพร่ผลงานเรียบร้อย",
     pendingCount: (n: number) => `เพื่อน ${n} คนรอยืนยัน`,
@@ -407,9 +389,6 @@ export type UploadForm = {
   myRoles: string[];
   myContribution: string;
   members: UploadMember[];
-  leaderCheck: boolean;
-  ageGroup: "20+" | "under20";
-  guardianOk: boolean;
   accepted: boolean;
 };
 
@@ -436,9 +415,6 @@ export function createEmptyUploadForm(): UploadForm {
     myRoles: [],
     myContribution: "",
     members: [],
-    leaderCheck: false,
-    ageGroup: "20+",
-    guardianOk: false,
     accepted: false,
   };
 }

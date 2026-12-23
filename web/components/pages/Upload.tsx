@@ -227,9 +227,6 @@ export default function Upload() {
         { memberId: "m-102", name: "Pimchanok Srisai", nickname: "Pim", username: "pimart", hue: 332, roles: ["Art"], pending: true },
         { memberId: "m-103", name: "Kittipat Rattana", nickname: "Ton", username: "ton_sfx", hue: 28, roles: ["Audio"], pending: true },
       ],
-      leaderCheck: true,
-      ageGroup: "under20",
-      guardianOk: true,
       accepted: true,
     });
     setStageView("cover");
@@ -259,8 +256,6 @@ export default function Upload() {
       }
     });
     if (form.periodFrom && form.periodTo && form.periodFrom > form.periodTo) errs.period = copy.errPeriod;
-    if (!form.leaderCheck) errs.leaderCheck = copy.errLeader;
-    if (form.ageGroup === "under20" && !form.guardianOk) errs.guardianOk = copy.errGuardian;
     if (!form.accepted) errs.accepted = copy.errAccepted;
 
     if (errs.school || errs.province) setOpenSchool(true);
@@ -1295,65 +1290,6 @@ export default function Upload() {
             </section>
 
             <section className="up-sec up-signoff">
-              <div className="up-sign-row">
-                <div className={`up-fl${errors.leaderCheck ? " is-err" : ""}`}>
-                  <label className="up-chk-line">
-                    <input
-                      type="checkbox"
-                      checked={form.leaderCheck}
-                      onChange={(e) => {
-                        setForm((f) => ({ ...f, leaderCheck: e.target.checked }));
-                        clearError("leaderCheck");
-                      }}
-                    />
-                    <span>
-                      <b>{copy.leaderToggle}</b>
-                      <small>{copy.leaderHint}</small>
-                    </span>
-                  </label>
-                  {errors.leaderCheck && <p className="up-ferr">{errors.leaderCheck}</p>}
-                </div>
-                <div className="up-age-seg" role="group" aria-label={copy.ageLabel}>
-                  <button
-                    type="button"
-                    aria-pressed={form.ageGroup === "20+"}
-                    onClick={() => {
-                      setForm((f) => ({ ...f, ageGroup: "20+" }));
-                      clearError("guardianOk");
-                    }}
-                  >
-                    {copy.ageAdult}
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={form.ageGroup === "under20"}
-                    onClick={() => setForm((f) => ({ ...f, ageGroup: "under20" }))}
-                  >
-                    {copy.ageMinor}
-                  </button>
-                </div>
-              </div>
-
-              {form.ageGroup === "under20" && (
-                <div className={`up-fl${errors.guardianOk ? " is-err" : ""}`}>
-                  <label className="up-chk-line">
-                    <input
-                      type="checkbox"
-                      checked={form.guardianOk}
-                      onChange={(e) => {
-                        setForm((f) => ({ ...f, guardianOk: e.target.checked }));
-                        clearError("guardianOk");
-                      }}
-                    />
-                    <span>
-                      {copy.guardianLabel}
-                      <small>{copy.guardianNote}</small>
-                    </span>
-                  </label>
-                  {errors.guardianOk && <p className="up-ferr">{errors.guardianOk}</p>}
-                </div>
-              )}
-
               <div className="up-vis-strip">
                 <div className="up-vis-row">
                   <span className="up-vis-lbl"><EyeIcon /><span>{copy.visPubLabel}</span></span>
