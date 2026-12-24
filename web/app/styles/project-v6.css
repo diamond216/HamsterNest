@@ -584,6 +584,111 @@ html.theme-swap .pj-v6 *::after {
   align-content: start;
 }
 
+/* Boxed SelectDropdown styles inside Edit theme drawer */
+.pj-drawer .up-org-field {
+  position: relative;
+}
+
+.pj-drawer .up-org-trig {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--pj-line);
+  border-radius: 10px;
+  background: var(--pj-raised);
+  color: var(--t1);
+  font: 500 13.5px/1.25 var(--f);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms var(--pj-ease), border-color 140ms var(--pj-ease);
+}
+
+.pj-drawer .up-org-trig:hover {
+  background: var(--pj-raised2);
+}
+
+.pj-drawer .up-org-trig[aria-expanded="true"] {
+  background: var(--card);
+  border-color: var(--t1);
+}
+
+.pj-drawer .up-org-trig__val {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.pj-drawer .up-org-trig__val span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pj-drawer .up-org-trig__chev {
+  flex: none;
+  color: var(--t2);
+  transition: transform 160ms var(--pj-ease);
+}
+
+.pj-drawer .up-org-trig[aria-expanded="true"] .up-org-trig__chev {
+  transform: rotate(180deg);
+}
+
+.pj-drawer .up-org-pop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 90;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--pj-line);
+  background: var(--card);
+  box-shadow: 0 16px 38px -12px rgba(0, 0, 0, .52);
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.pj-drawer .up-org-grp__items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pj-drawer .up-org-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--t1);
+  font: 500 13.5px/1.2 var(--f);
+  text-align: left;
+  cursor: pointer;
+}
+
+.pj-drawer .up-org-opt:hover,
+.pj-drawer .up-org-opt.is-act {
+  background: var(--pj-raised);
+}
+
+.pj-drawer .up-org-opt[aria-selected="true"] {
+  background: var(--pj-raised2);
+  font-weight: 600;
+}
+
 .pj-d-row {
   display: grid;
   gap: 6px;
