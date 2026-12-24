@@ -87,7 +87,7 @@ body.m-drawer.ph .drawer-login{display:block}
 .rki{display:inline-block;flex:none;object-fit:contain}
 .chip .rki{margin-left:-2px}
 .chip .ico{width:16px;height:16px}
-.hero{position:relative;margin:16px 0 8px;border-radius:12px;overflow:hidden;aspect-ratio:1280/440;max-height:440px;width:100%;background:#14120F}
+.hero{position:relative;margin:16px 0 8px;border-radius:12px;overflow:hidden;aspect-ratio:31/10;width:100%;background:#14120F}
 .hero img{width:100%;height:100%;object-fit:cover;display:block}
 .hero__in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:40px;background:linear-gradient(90deg,rgba(14,12,10,.9),rgba(14,12,10,.8) 50%,rgba(14,12,10,0));color:#fff}
 .hero h2{margin:12px 0 8px;font:500 44px/1.05 var(--f);letter-spacing:-.02em}
