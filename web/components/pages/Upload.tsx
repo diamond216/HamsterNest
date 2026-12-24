@@ -1857,7 +1857,7 @@ export default function Upload() {
             if (e.target === e.currentTarget) setTermsOpen(false);
           }}
         >
-          <div className="up-modal__box">
+          <div className="up-modal__box up-modal__box--terms">
             <div className="up-modal__top">
               <b id="up-terms-modal-h">{copy.termsToggle}</b>
               <button
