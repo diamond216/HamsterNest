@@ -2050,12 +2050,13 @@ html.theme-swap .up-page *::after {
 }
 
 .up-tm-add-btn[aria-expanded="true"] {
-  background: var(--up-surface);
-  color: var(--t1);
+  background: var(--up-acc);
+  color: var(--up-on-acc);
+  box-shadow: 0 0 0 3px var(--up-acc-tint);
 }
 
 .up-tm-add-btn[aria-expanded="true"]:hover:not(:disabled) {
-  background: var(--up-surface2);
+  background: var(--up-acc-hover);
 }
 
 /* Search bar (counter cleanly above input so placeholder never clips) */
