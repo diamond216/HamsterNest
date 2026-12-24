@@ -2243,6 +2243,11 @@ html.theme-swap .up-page *::after {
   border-bottom: 1px solid var(--up-hair);
 }
 
+.up-tm-rrow:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
 .up-tm-rtop {
   display: flex;
   align-items: center;

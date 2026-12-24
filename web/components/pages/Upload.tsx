@@ -1480,8 +1480,6 @@ export default function Upload() {
                   })}
                 </div>
               )}
-
-              {form.members.length === 0 && <p className="up-tm-solo-note">{copy.tmSoloNote}</p>}
             </section>
 
             {tmToastMsg && (
