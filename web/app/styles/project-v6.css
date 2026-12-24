@@ -713,10 +713,12 @@ html.theme-swap .pj-v6 *::after {
   .pj-owner-actions { display: none; }
   .pj-manage-wrap { display: inline-flex; }
   .pj-manage-trig { min-height: 44px; min-width: 44px; padding: 0 12px; }
+  .pj-topbar { min-height: 44px; margin-bottom: -44px; }
+  .pj-v6 .back-row { min-height: 44px; margin: 0; padding: 0; }
   .pj-back,
   .pj-v6 .backl,
   .pj-v6 .pj-link-btn { min-height: 44px; }
-  .pj-v6 .backl { display: inline-flex; align-items: center; }
+  .pj-v6 .backl { display: inline-flex; align-items: center; margin: 0; padding: 0; }
   .pj-title { font-size: calc(26px * var(--pj-hscale)); }
   .pj-drawer {
     left: 0;
