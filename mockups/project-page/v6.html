@@ -127,25 +127,25 @@ svg{display:block;flex:none}
 :root:not([data-chrome="light"]) .mark img{filter:drop-shadow(0 0 .6px rgba(255,255,255,.7))}
 .mark b{font:600 16px/1 var(--chrome-disp);letter-spacing:-.01em;white-space:nowrap}
 .tb__r{display:flex;align-items:center;gap:8px;flex:none}
-.lang{display:inline-flex;padding:3px;border-radius:9px;background:var(--chrome-surf)}
+.lang{display:inline-flex;align-items:center;height:34px;padding:3px;border-radius:9px;background:var(--chrome-surf)}
 .lang button{
-  border:0;background:none;min-height:34px;min-width:38px;padding:0 9px;border-radius:6px;
-  font:500 13px/1 var(--chrome-f);color:var(--chrome-ink2);cursor:pointer;
+  border:0;background:none;height:28px;min-width:36px;padding:0 9px;border-radius:6px;
+  font:500 12.5px/1 var(--chrome-f);color:var(--chrome-ink2);cursor:pointer;
   transition:background-color 140ms var(--ease),color 140ms var(--ease),transform 120ms var(--ease);
 }
 .lang button:hover:not([aria-pressed="true"]){color:var(--chrome-ink);background:rgba(128,128,128,.16)}
 .lang button[aria-pressed="true"]{background:var(--chrome-ink);color:var(--chrome-bg)}
 .lang button:active{transform:scale(.96)}
 .ibtn{
-  display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:9px;
+  display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:9px;
   background:var(--chrome-surf);color:var(--chrome-ink);cursor:pointer;
   transition:background-color 140ms var(--ease),transform 120ms var(--ease);
 }
 .ibtn:hover{background:rgba(128,128,128,.22)}
 .ibtn:active{transform:scale(.95)}
 .edit-btn{
-  display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border:0;border-radius:999px;
-  background:var(--chrome-acc);color:var(--chrome-on-acc);font:600 12px/1 var(--chrome-disp);cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:0;border-radius:9px;
+  background:var(--chrome-acc);color:var(--chrome-on-acc);font:600 12.5px/1 var(--chrome-disp);cursor:pointer;white-space:nowrap;
   transition:filter 140ms var(--ease),transform 140ms var(--spring),background-color 200ms var(--ease),color 200ms var(--ease);
 }
 .edit-btn:hover{filter:brightness(1.08)}
@@ -156,7 +156,7 @@ svg{display:block;flex:none}
 }
 .edit-btn--ghost:hover{background:var(--chrome-surf2);filter:none}
 .owner-actions{display:inline-flex;align-items:center;gap:8px}
-.owner-actions .edit-btn{min-width:104px;justify-content:center}
+.owner-actions .edit-btn{width:112px;height:34px;padding:0 8px;justify-content:center}
 .manage-wrap{position:relative;display:none}
 .manage-trig{gap:6px}
 .manage-trig .chev{transition:transform 180ms var(--ease)}
@@ -551,7 +551,8 @@ body.drawer-open .drawer{transform:translateX(0)}
   .mark b{display:none}
   .owner-actions{display:none}
   .manage-wrap{display:block}
-  .lang button,.ibtn,.edit-btn{min-height:44px;min-width:44px}
+  .lang{height:auto;min-height:44px}
+  .lang button,.ibtn,.edit-btn{min-height:44px;min-width:44px;height:auto}
   .edit-btn{padding:0 12px;font-size:13px;gap:5px}
   .wrap{padding:18px 14px 64px}
   h1.p-title{font-size:calc(27px * var(--hscale))}
