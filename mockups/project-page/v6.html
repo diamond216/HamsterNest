@@ -254,7 +254,8 @@ h1.p-title{margin:0;font:700 calc(34px * var(--hscale))/1.14 var(--disp);letter-
   position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;
   background:#110e18;box-shadow:var(--shadow);
 }
-.viewer canvas,.viewer img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity 220ms var(--ease),transform 260ms var(--ease)}
+.viewer canvas,.viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity 220ms var(--ease),transform 260ms var(--ease)}
+.viewer img{z-index:1}
 .viewer.is-switching canvas,.viewer.is-switching img{opacity:.45;transform:scale(1.015)}
 .viewer.is-playing::after{
   content:"";position:absolute;inset:0;pointer-events:none;
@@ -303,12 +304,13 @@ h1.p-title{margin:0;font:700 calc(34px * var(--hscale))/1.14 var(--disp);letter-
   box-shadow:inset 0 0 0 1px var(--line);
   transition:transform 160ms var(--spring),box-shadow 150ms var(--ease),opacity 150ms var(--ease);
 }
-.thumb canvas{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.thumb canvas,.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.thumb img{z-index:1}
 .thumb:hover{transform:translateY(-2px);opacity:1}
 .thumb:active{transform:scale(.96)}
 .thumb[aria-current="true"]{box-shadow:0 0 0 2px var(--page),0 0 0 4px var(--acc)}
 .thumb:not([aria-current="true"]){opacity:.76}
-.thumb__b{position:absolute;right:5px;bottom:5px;padding:2px 5px;border-radius:4px;background:var(--scrim);color:#FFF;font:600 9.5px/1 var(--mono)}
+.thumb__b{position:absolute;right:5px;bottom:5px;z-index:2;padding:2px 5px;border-radius:4px;background:var(--scrim);color:#FFF;font:600 9.5px/1 var(--mono)}
 
 /* Rich Description */
 .desc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -683,7 +685,8 @@ body.drawer-open .drawer{transform:translateX(0)}
       <!-- Media Viewer -->
       <section class="media-wrap" aria-label="Project media">
         <div class="viewer" id="viewer" tabindex="0">
-          <canvas id="stageCanvas" width="1280" height="720"></canvas>
+          <canvas id="stageCanvas" width="1280" height="720" aria-hidden="true"></canvas>
+          <img id="stageImg" src="assets/slide-1.jpg" alt="Loomlight" decoding="async" onerror="this.hidden=true">
           <span class="v-badge" id="vBadge">VIDEO 0:42</span>
           <span class="v-count" id="vCount">1 / 5</span>
           <button type="button" class="v-nav v-prev" id="vPrev" aria-label="Previous">
@@ -849,8 +852,15 @@ body.drawer-open .drawer{transform:translateX(0)}
     {name:"Narin Chaiyawat",roleEn:"Code & Physics",roleTh:"โค้ดและฟิสิกส์",hue:202},
     {name:"Kittipat Rattana",roleEn:"Audio & Chimes",roleTh:"เสียงและดนตรี",hue:28}
   ];
+  const SLIDES = [
+    "assets/slide-1.jpg",
+    "assets/slide-2.jpg",
+    "assets/slide-3.jpg",
+    "assets/slide-4.jpg",
+    "assets/slide-5.jpg"
+  ];
   const MORE = [
-    {title:"HydroPulse Soil Node",author:"Mint & Khao",updEn:"2 days ago",updTh:"2 วันที่แล้ว",cat:"iot",catEn:"IoT",catTh:"IoT",rank:"rank-diamond.png",rankEn:"Diamond",rankTh:"ไดมอนด์",art:5},
+    {title:"HydroPulse Soil Node",author:"Mint & Khao",updEn:"2 days ago",updTh:"2 วันที่แล้ว",cat:"iot",catEn:"IoT",catTh:"IoT",rank:"rank-diamond.png",rankEn:"Diamond",rankTh:"ไดมอนด์",art:5,img:"assets/card-hydropulse.jpg"},
     {title:"ChordBench Live",author:"Pim W.",updEn:"5 days ago",updTh:"5 วันที่แล้ว",cat:"web",catEn:"Web",catTh:"เว็บ",rank:"rank-gold.png",rankEn:"Gold",rankTh:"โกลด์",art:6,img:"assets/card-chordbench.jpg"},
     {title:"RE//SLASH",author:"Beam Studio",updEn:"1 week ago",updTh:"1 สัปดาห์ที่แล้ว",cat:"game",catEn:"Game",catTh:"เกม",rank:"rank-silver.png",rankEn:"Silver",rankTh:"ซิลเวอร์",art:7,img:"assets/card-reslash.jpg"},
     {title:"Transit Quiet Map",author:"Fahsai N.",updEn:"2 weeks ago",updTh:"2 สัปดาห์ที่แล้ว",cat:"idea",catEn:"Idea",catTh:"ไอเดีย",rank:"rank-bronze.png",rankEn:"Bronze",rankTh:"บรอนซ์",art:8,img:"assets/card-transitmap.jpg"}
@@ -1306,7 +1316,7 @@ body.drawer-open .drawer{transform:translateX(0)}
         <span class="dt">${t("updated")}</span>
       </div>`;
     if (draft.banner === "on"){
-      host.innerHTML = `<header class="hero-banner"><canvas id="bannerCanvas" width="1280" height="320"></canvas><div class="hero-banner__in">${inner}</div></header>`;
+      host.innerHTML = `<header class="hero-banner"><canvas id="bannerCanvas" width="1280" height="320" aria-hidden="true"></canvas><img src="assets/slide-1.jpg" alt="" decoding="async" onerror="this.remove()"><div class="hero-banner__in">${inner}</div></header>`;
       drawScene($("#bannerCanvas"), 0, draft.acc);
     } else {
       host.innerHTML = `<header class="p-head">${inner}</header>`;
@@ -1316,7 +1326,7 @@ body.drawer-open .drawer{transform:translateX(0)}
 
   function renderThumbs(){
     $("#thumbs").innerHTML = [0,1,2,3,4].map(i =>
-      `<button type="button" class="thumb" data-s="${i}" aria-current="${i===slide?"true":"false"}" aria-label="${i===0?t("vidBadge"):t("imgBadge")(i)}"><canvas width="320" height="180" data-art="${i}"></canvas>${i===0?`<span class="thumb__b">▶</span>`:""}</button>`
+      `<button type="button" class="thumb" data-s="${i}" aria-current="${i===slide?"true":"false"}" aria-label="${i===0?t("vidBadge"):t("imgBadge")(i)}"><canvas width="320" height="180" data-art="${i}" aria-hidden="true"></canvas><img src="${SLIDES[i]}" alt="" width="320" height="180" loading="lazy" decoding="async" onerror="this.remove()">${i===0?`<span class="thumb__b">▶</span>`:""}</button>`
     ).join("");
     document.querySelectorAll("#thumbs canvas").forEach(c => drawScene(c, +c.dataset.art, draft.acc));
   }
@@ -1325,7 +1335,12 @@ body.drawer-open .drawer{transform:translateX(0)}
     slide = (n + 5) % 5;
     if (slide !== 0) stopPlay();
     const v = $("#viewer"); v.classList.add("is-switching");
-    setTimeout(() => { drawScene($("#stageCanvas"), slide, draft.acc); v.classList.remove("is-switching"); }, 90);
+    setTimeout(() => {
+      const si = $("#stageImg");
+      if (si){ si.hidden = false; si.src = SLIDES[slide]; }
+      drawScene($("#stageCanvas"), slide, draft.acc);
+      v.classList.remove("is-switching");
+    }, 90);
     $("#vBadge").textContent = slide === 0 ? t("vidBadge") : t("imgBadge")(slide);
     $("#vCount").textContent = `${slide+1} / 5`;
     $("#vPlay").hidden = slide !== 0;
