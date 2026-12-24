@@ -157,15 +157,14 @@ export default function SelectDropdown({
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
         onClick={() => {
-          setOpen((prev) => {
-            if (!prev) {
-              window.dispatchEvent(new CustomEvent("hn:dropdown-open", { detail: instanceId }));
-              const idx = flatItems.findIndex((it) => it.id === value);
-              setActiveIdx(Math.max(0, idx));
-              setQuery("");
-            }
-            return !prev;
-          });
+          const nextOpen = !open;
+          if (nextOpen) {
+            window.dispatchEvent(new CustomEvent("hn:dropdown-open", { detail: instanceId }));
+            const idx = flatItems.findIndex((it) => it.id === value);
+            setActiveIdx(Math.max(0, idx));
+            setQuery("");
+          }
+          setOpen(nextOpen);
         }}
       >
         <span className="up-org-trig__val">

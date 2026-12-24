@@ -1114,13 +1114,12 @@ export default function Upload() {
                       aria-expanded={orgOpen}
                       aria-labelledby="up-category-lbl"
                       onClick={() => {
-                        setOrgOpen((open) => {
-                          if (!open) {
-                            window.dispatchEvent(new CustomEvent("hn:dropdown-open", { detail: "origin" }));
-                            setOrgIdx(Math.max(0, flatCategories.findIndex((it) => it.id === form.category)));
-                          }
-                          return !open;
-                        });
+                        const nextOpen = !orgOpen;
+                        if (nextOpen) {
+                          window.dispatchEvent(new CustomEvent("hn:dropdown-open", { detail: "origin" }));
+                          setOrgIdx(Math.max(0, flatCategories.findIndex((it) => it.id === form.category)));
+                        }
+                        setOrgOpen(nextOpen);
                       }}
                     >
                       <span className="up-org-trig__val">
