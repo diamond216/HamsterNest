@@ -358,17 +358,58 @@ html.theme-swap .pj-v6 *::after {
   font: 600 18px/1.2 var(--pj-disp);
 }
 
-/* Gallery thumbs with unclipped active ring */
+/* Gallery thumbs: full-width grid on desktop, larger scroll-snap row on mobile */
 .pj-v6 .thumbs-v2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 10px;
   padding: 4px;
-  scroll-snap-type: x proximity;
+  margin: -4px;
+  margin-top: 8px;
 }
 
 .pj-v6 .thumbs-v2 button {
-  width: 84px;
-  height: 47px;
-  flex: none;
-  scroll-snap-align: start;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  min-width: 0;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 140ms var(--pj-ease), box-shadow 140ms var(--pj-ease), opacity 140ms var(--pj-ease);
+}
+
+.pj-v6 .thumbs-v2 button:hover {
+  transform: translateY(-2px);
+}
+
+.pj-v6 .thumbs-v2 button:active {
+  transform: scale(.97);
+}
+
+.pj-v6 .thumbs-v2 button .thumb-v2__frame,
+.pj-v6 .thumbs-v2 button .thumb-v2__frame > img,
+.pj-v6 .thumbs-v2 button .thumb-v2__frame > svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 599px) {
+  .pj-v6 .thumbs-v2 {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    scroll-snap-type: x proximity;
+  }
+  .pj-v6 .thumbs-v2 button {
+    flex: 0 0 112px;
+    width: 112px;
+    height: 63px;
+    aspect-ratio: 16 / 9;
+    scroll-snap-align: start;
+  }
 }
 
 /* Right rail */
