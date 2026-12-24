@@ -116,14 +116,17 @@ export default function ProjectThemeDrawer({
 
             <div className="pj-d-row">
               <span className="pj-d-lbl">{isTh ? "รูปพื้นหลัง" : "Background image"}</span>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(e) => {
-                  handleImageFile(e.target.files?.[0], "bgImg");
-                  e.target.value = "";
-                }}
-              />
+              <label className="pj-d-btn pj-d-file">
+                <span>{isTh ? "เลือกรูปพื้นหลัง" : "Choose image"}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => {
+                    handleImageFile(e.target.files?.[0], "bgImg");
+                    e.target.value = "";
+                  }}
+                />
+              </label>
               {theme.bgImg && (
                 <button type="button" className="pj-d-btn" onClick={() => onChange({ bgImg: "" })}>
                   {isTh ? "ลบรูปพื้นหลัง" : "Remove image"}
@@ -177,14 +180,17 @@ export default function ProjectThemeDrawer({
                 {isTh ? "แบนเนอร์หัวข้อแบบกว้าง" : "Wide header banner"}
               </label>
               {theme.wideBanner && (
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) => {
-                    handleImageFile(e.target.files?.[0], "bannerImg");
-                    e.target.value = "";
-                  }}
-                />
+                <label className="pj-d-btn pj-d-file">
+                  <span>{isTh ? "เลือกรูปแบนเนอร์" : "Choose banner"}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                      handleImageFile(e.target.files?.[0], "bannerImg");
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
               )}
             </div>
           </>

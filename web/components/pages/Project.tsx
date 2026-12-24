@@ -106,8 +106,17 @@ function resolveSource(w: Work): { label: string; meta?: string } | null {
   return null;
 }
 
+const renderFrame = (w: Work, frame: number) => {
+  if (w.id === "re-slash" && frame === 0) {
+    return `<img src="${asset("/hero/reslash/reslash-1920.jpg")}" alt="${esc(w.name)}" style="width:100%;height:100%;object-fit:cover;display:block">`;
+  }
+  return draw(w, frame);
+};
+
 function markup(w: Work, c: Ctx) {
   const { t } = c;
+  const isTh = typeof document !== "undefined" && document.documentElement.lang === "th";
+  const lbl = (en: string, thText: string) => (isTh ? thText : t(en));
   const d = new SampleDetails(w);
   const tier = tiers.find((x) => x.id === w.tier)!;
   const place = tiers.indexOf(tier) * 10 + w.place;
@@ -142,18 +151,18 @@ function markup(w: Work, c: Ctx) {
       ${subtitle ? `<p class="pitch"${th(subtitle)}>${esc(subtitle)}</p>` : ""}
       <div class="meta-strip">
         <span class="meta-item">
-          <span class="meta-label">${esc(t("Rank"))}</span>
+          <span class="meta-label">${esc(lbl("Rank", "อันดับ"))}</span>
           ${rankIcon(w.tier, 18)}
-          <span class="meta-val">${esc(t(`${tier.name} #${place} of ${works.length}`))}</span>
+          <span class="meta-val">${esc(isTh ? `${tier.name} #${place} จาก ${works.length}` : t(`${tier.name} #${place} of ${works.length}`))}</span>
         </span>
         <span class="meta-sep" aria-hidden="true"></span>
         <span class="meta-item">
-          <span class="meta-label">${esc(t("Updated"))}</span>
+          <span class="meta-label">${esc(lbl("Updated", "อัปเดต"))}</span>
           <time class="meta-val meta-mono" datetime="${esc(w.posted)}">${esc(t(when))}</time>
         </span>
         ${periodLabel ? `<span class="meta-sep" aria-hidden="true"></span>
         <span class="meta-item meta-period">
-          <span class="meta-label">${esc(t("Period"))}</span>
+          <span class="meta-label">${esc(lbl("Period", "ช่วงเวลา"))}</span>
           <span class="meta-val meta-mono">${esc(periodLabel)}</span>
         </span>` : ""}
       </div>
@@ -170,14 +179,14 @@ function markup(w: Work, c: Ctx) {
       <span class="gal__prog" aria-hidden="true" hidden><i></i></span>
     </div>
     <div class="thumbs-v2" role="group" aria-label="${esc(t("Pictures"))}">
-      ${slides.map((s, i) => `<button type="button" data-i="${i}" aria-label="${esc(t(i ? `Picture ${i + 1} of ${slides.length}` : `Clip, 1 of ${slides.length}`))}"><span class="thumb-v2__frame">${draw(bare, s.frame)}<span class="thumb-v2__num">${String(i + 1).padStart(2, "0")}</span></span></button>`).join("")}
+      ${slides.map((s, i) => `<button type="button" data-i="${i}" aria-label="${esc(t(i ? `Picture ${i + 1} of ${slides.length}` : `Clip, 1 of ${slides.length}`))}"><span class="thumb-v2__frame">${renderFrame(bare, s.frame)}<span class="thumb-v2__num">${String(i + 1).padStart(2, "0")}</span></span></button>`).join("")}
     </div>
   </section>`;
 
   // 7. Description (no formatting guide)
   const desc = descHtml
     ? `<section class="desc-sec" aria-labelledby="desc-h">
-        <div class="desc-head"><h2 id="desc-h">${esc(t("Description"))}</h2></div>
+        <div class="desc-head"><h2 id="desc-h">${esc(lbl("Description", "รายละเอียด"))}</h2></div>
         <div class="desc-body"${th(descRaw)}>${descHtml}</div>
       </section>`
     : "";
@@ -203,7 +212,7 @@ function markup(w: Work, c: Ctx) {
 
   // 9. Source (event / course / origin)
   const sourceHtml = src
-    ? `<section class="box src-box"><h2>${esc(t("Source"))}</h2><div class="src-link"><span class="src-ico">${ic("logs")}</span><span class="src-text"><b${th(src.label)}>${esc(t(src.label))}</b>${src.meta ? `<span>${esc(t(src.meta))}</span>` : ""}</span></div></section>`
+    ? `<section class="box src-box"><h2>${esc(lbl("Source", "ที่มา"))}</h2><div class="src-link"><span class="src-ico">${ic("logs")}</span><span class="src-text"><b${th(src.label)}>${esc(t(src.label))}</b>${src.meta ? `<span>${esc(src.meta === "Event" ? lbl("Event", "กิจกรรม") : t(src.meta))}</span>` : ""}</span></div></section>`
     : "";
 
   // 10. Team
@@ -211,7 +220,7 @@ function markup(w: Work, c: Ctx) {
   const teamHtml = team.length
     ? `<section class="box"><h2>${esc(t("Team"))}</h2>${w.teamName ? `<p class="team-name"${th(w.teamName)}>${esc(w.teamName)}</p>` : ""}<div class="team-list">${team.map(([n, r]) => {
         const isLead = !!leaderKey && n.toLowerCase() === leaderKey;
-        return `<div class="tm tm--av">${face(n, c)}<span class="tmw"><span class="tm-row"><a class="tmn" href="${href(Paths.profile(n.toLowerCase()))}" data-go="${esc(Paths.profile(n.toLowerCase()))}"${th(n)}>${esc(n)}</a>${isLead ? `<span class="tm-lead">${esc(t("Leader"))}</span>` : ""}</span>${r ? `<span class="tm-role">${esc(t(r))}</span>` : ""}</span></div>`;
+        return `<div class="tm tm--av">${face(n, c)}<span class="tmw"><span class="tm-row"><a class="tmn" href="${href(Paths.profile(n.toLowerCase()))}" data-go="${esc(Paths.profile(n.toLowerCase()))}"${th(n)}>${esc(n)}</a>${isLead ? `<span class="tm-lead">${esc(lbl("Leader", "หัวหน้าทีม"))}</span>` : ""}</span>${r ? `<span class="tm-role">${esc(t(r))}</span>` : ""}</span></div>`;
       }).join("")}</div></section>`
     : "";
 
@@ -224,7 +233,7 @@ function markup(w: Work, c: Ctx) {
   const moreHtml = more.length
     ? `<section class="more-sec" aria-labelledby="more-h">
         <div class="sh"><h2 id="more-h">${esc(t("More projects"))}</h2><a href="${href(Paths.home())}">${esc(t("All projects"))}</a></div>
-        <div class="grid more-grid">${more.map((x, i) => cardHtml(x, i, t)).join("")}</div>
+        <div class="grid more-grid">${more.map((x, i) => cardHtml(x, i, t).replace(/\s*·\s*/g, ", ")).join("")}</div>
       </section>`
     : "";
 
@@ -288,7 +297,7 @@ class ProjectPage {
       this.at = Math.max(0, Math.min(slides.length - 1, i));
       const s = slides[this.at];
       const old = art.childElementCount && !calmNow() ? (art.cloneNode(true) as HTMLElement) : null;
-      art.innerHTML = draw(bare, s.frame);
+      art.innerHTML = renderFrame(bare, s.frame);
       if (old) {
         old.className = "gal__old";
         art.after(old);
@@ -446,6 +455,7 @@ export default function Project() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [visitorPreview, setVisitorPreview] = useState(false);
   const [manageOpen, setManageOpen] = useState(false);
+  const [hasCustomTheme, setHasCustomTheme] = useState(false);
   const [theme, setTheme] = useState<ProjectTheme>(() => defaultProjectTheme("dark"));
   const savedThemeRef = useRef<ProjectTheme | null>(null);
   const manageRef = useRef<HTMLDivElement>(null);
@@ -455,9 +465,22 @@ export default function Project() {
     const base = defaultProjectTheme(mode);
     const saved = loadSavedProjectTheme(slug);
     const merged = saved ? { ...base, ...saved } : base;
+    setHasCustomTheme(!!saved);
     setTheme(merged);
     savedThemeRef.current = merged;
   }, [slug]);
+
+  useEffect(() => {
+    const obs = new MutationObserver(() => {
+      if (hasCustomTheme) return;
+      const mode = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+      const fresh = defaultProjectTheme(mode);
+      setTheme(fresh);
+      savedThemeRef.current = fresh;
+    });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => obs.disconnect();
+  }, [hasCustomTheme]);
 
   useEffect(() => {
     const onHash = () => {
@@ -490,22 +513,26 @@ export default function Project() {
   const activeWork = works.find((x) => x.id === slug) || works[0];
 
   const handlePatchTheme = (patch: Partial<ProjectTheme>) => {
+    setHasCustomTheme(true);
     setTheme((prev) => ({ ...prev, ...patch }));
   };
 
   const handleSaveTheme = () => {
     saveProjectTheme(slug, theme);
     savedThemeRef.current = theme;
+    setHasCustomTheme(true);
     setDrawerOpen(false);
   };
 
   const handleCancelTheme = () => {
     if (savedThemeRef.current) setTheme(savedThemeRef.current);
+    setHasCustomTheme(!!loadSavedProjectTheme(slug));
     setDrawerOpen(false);
   };
 
   const handleResetTheme = () => {
     clearProjectTheme(slug);
+    setHasCustomTheme(false);
     const mode = document.documentElement.dataset.theme === "light" ? "light" : "dark";
     const fresh = defaultProjectTheme(mode);
     setTheme(fresh);
@@ -515,7 +542,7 @@ export default function Project() {
   return (
     <div
       className={`pj-v6${drawerOpen && !visitorPreview ? " is-drawer-open" : ""}`}
-      style={themeToCssVars(theme)}
+      style={hasCustomTheme ? themeToCssVars(theme) : undefined}
     >
       <div className="pj-bg-layer" aria-hidden="true" />
       <div className="pj-bg-halo" aria-hidden="true" />
