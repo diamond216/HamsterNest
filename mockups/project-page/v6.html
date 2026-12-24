@@ -311,12 +311,23 @@ h1.p-title{margin:0;font:700 calc(34px * var(--hscale))/1.14 var(--disp);letter-
 .r-sec:first-child{padding-top:0;border-top:0}
 .r-sec h3{margin:0 0 10px;font:700 12.5px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;color:var(--t2)}
 .cta{
-  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:0 18px;
-  border:0;border-radius:12px;background:var(--acc);color:var(--on-acc);font:700 15px/1 var(--disp);
-  cursor:pointer;transition:filter 140ms var(--ease),transform 140ms var(--spring);
+  display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px 10px 10px;
+  border:0;border-radius:12px;background:var(--raised);color:var(--t1);text-decoration:none;
+  box-shadow:var(--inset-ring);
+  cursor:pointer;transition:background-color 140ms var(--ease),box-shadow 140ms var(--ease),transform 140ms var(--spring);
 }
-.cta:hover{filter:brightness(1.08)}
-.cta:active{transform:scale(.97)}
+.cta:hover{background:var(--raised2);box-shadow:inset 0 0 0 1px var(--acc)}
+.cta:active{transform:scale(.98)}
+.cta__logo{
+  width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,#2A1B4E 0%,#5B3899 100%);color:#FFE4A3;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+}
+.cta__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cta__txt b{font:600 14px/1.2 var(--disp);color:var(--t1)}
+.cta__url{font:400 12px/1.2 var(--mono);color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cta__ext{color:var(--t2);flex:none;transition:transform 140ms var(--ease),color 140ms var(--ease)}
+.cta:hover .cta__ext{transform:translate(1px,-1px);color:var(--acc)}
 .sec-links{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .sec-link{
   display:flex;align-items:center;justify-content:space-between;min-height:42px;padding:8px 12px;border-radius:10px;
@@ -641,8 +652,14 @@ body.drawer-open .drawer{transform:translateX(0)}
         <div class="r-sec">
           <h3 data-i="rLinks">Links</h3>
           <a class="cta" href="https://loomlight.hamsterhub.co" target="_blank" rel="noopener noreferrer">
-            <span data-i="visitSite">Visit website</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            <span class="cta__logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v3"/><path d="M14 3v3"/><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 18v2h6v-2"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="cta__txt">
+              <b data-i="visitSite">Visit website</b>
+              <span class="cta__url">loomlight.hamsterhub.co</span>
+            </span>
+            <svg class="cta__ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
           </a>
         </div>
 
