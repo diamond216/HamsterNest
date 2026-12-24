@@ -1,8 +1,17 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useNest } from "@/lib/nest";
+import ProjectThemeDrawer from "@/components/ProjectThemeDrawer";
+import {
+  clearProjectTheme,
+  defaultProjectTheme,
+  loadSavedProjectTheme,
+  saveProjectTheme,
+  themeToCssVars,
+  type ProjectTheme,
+} from "@/lib/project-theme";
 import { works, tiers, type Work } from "@/lib/data/works";
 import { SampleDetails } from "@/lib/data/details";
 import { draw } from "@/lib/art";
@@ -25,7 +34,7 @@ type T = (s: string) => string;
 type Ctx = { t: T; userName: string; pic: [string, boolean] };
 type Preview = { start(): Promise<boolean> | void; stop(): void; progress(): number };
 
-const GENERIC = "Project · Hamster Nest";
+const GENERIC = "Project - Hamster Nest";
 const MAX_MEDIA = 7;
 const slidesFor = (w: Work) =>
   Array.from({ length: Math.max(1, Math.min(MAX_MEDIA, w.frames || 1)) }, (_, i) => ({ clip: i === 0, frame: i }));
@@ -135,7 +144,7 @@ function markup(w: Work, c: Ctx) {
         <span class="meta-item">
           <span class="meta-label">${esc(t("Rank"))}</span>
           ${rankIcon(w.tier, 18)}
-          <span class="meta-val">${esc(t(`${tier.name} · #${place} of ${works.length}`))}</span>
+          <span class="meta-val">${esc(t(`${tier.name} #${place} of ${works.length}`))}</span>
         </span>
         <span class="meta-sep" aria-hidden="true"></span>
         <span class="meta-item">
@@ -396,7 +405,7 @@ export default function Project() {
       shown.current = location.hash;
       const { w, part } = parse();
       p.stop(); p.render(w, ctx.current); NestHistory.add(w.id);
-      title.current = `${w.name} · Hamster Nest`;
+      title.current = `${w.name} - Hamster Nest`;
       document.title = title.current;
       const target = part === "updates" ? document.getElementById("updates") : null;
       scrollTo({ top: target ? target.getBoundingClientRect().top + scrollY - 72 : 0, behavior: "auto" });
@@ -433,5 +442,188 @@ export default function Project() {
     p.render(p.w, ctx.current, true);
   }, [lang, user.name, pic, ready]);
 
-  return <div id="proj" ref={ref} />;
+  const [slug, setSlug] = useState<string>(() => works[0]?.id || "re-slash");
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [visitorPreview, setVisitorPreview] = useState(false);
+  const [manageOpen, setManageOpen] = useState(false);
+  const [theme, setTheme] = useState<ProjectTheme>(() => defaultProjectTheme("dark"));
+  const savedThemeRef = useRef<ProjectTheme | null>(null);
+  const manageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mode = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const base = defaultProjectTheme(mode);
+    const saved = loadSavedProjectTheme(slug);
+    const merged = saved ? { ...base, ...saved } : base;
+    setTheme(merged);
+    savedThemeRef.current = merged;
+  }, [slug]);
+
+  useEffect(() => {
+    const onHash = () => {
+      const { w } = parse();
+      setSlug(w.id);
+    };
+    onHash();
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  useEffect(() => {
+    if (!manageOpen) return;
+    const onDown = (ev: Event) => {
+      if (manageRef.current && !manageRef.current.contains(ev.target as Node)) setManageOpen(false);
+    };
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") setManageOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown, true);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [manageOpen]);
+
+  const isTh = lang === "th";
+  const editHref = `${BASE}${Paths.upload()}?edit=${encodeURIComponent(slug)}`;
+  const activeWork = works.find((x) => x.id === slug) || works[0];
+
+  const handlePatchTheme = (patch: Partial<ProjectTheme>) => {
+    setTheme((prev) => ({ ...prev, ...patch }));
+  };
+
+  const handleSaveTheme = () => {
+    saveProjectTheme(slug, theme);
+    savedThemeRef.current = theme;
+    setDrawerOpen(false);
+  };
+
+  const handleCancelTheme = () => {
+    if (savedThemeRef.current) setTheme(savedThemeRef.current);
+    setDrawerOpen(false);
+  };
+
+  const handleResetTheme = () => {
+    clearProjectTheme(slug);
+    const mode = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const fresh = defaultProjectTheme(mode);
+    setTheme(fresh);
+    savedThemeRef.current = fresh;
+  };
+
+  return (
+    <div
+      className={`pj-v6${drawerOpen && !visitorPreview ? " is-drawer-open" : ""}`}
+      style={themeToCssVars(theme)}
+    >
+      <div className="pj-bg-layer" aria-hidden="true" />
+      <div className="pj-bg-halo" aria-hidden="true" />
+      {theme.bgImg && (
+        <div
+          className={`pj-bg-custom is-on${theme.bgFit === "tile" ? " is-tile" : ""}${theme.bgScroll === "scroll" ? " is-scroll" : ""}`}
+          style={{ backgroundImage: `url(${theme.bgImg})` }}
+          aria-hidden="true"
+        />
+      )}
+
+      {drawerOpen && !visitorPreview && (
+        <ProjectThemeDrawer
+          lang={isTh ? "th" : "en"}
+          theme={theme}
+          onChange={handlePatchTheme}
+          onSave={handleSaveTheme}
+          onCancel={handleCancelTheme}
+          onReset={handleResetTheme}
+          onPreviewVisitor={() => {
+            setVisitorPreview(true);
+            setDrawerOpen(false);
+          }}
+          onClose={handleCancelTheme}
+        />
+      )}
+
+      <div className="pj-shell">
+        <div className="pj-wrap">
+          {!visitorPreview && (
+            <div className="pj-topbar">
+              <span />
+              <div className="pj-owner-actions">
+                <a className="pj-owner-btn pj-owner-btn--ghost" href={editHref}>
+                  {isTh ? "แก้ไขเกม" : "Edit game"}
+                </a>
+                <button
+                  type="button"
+                  className="pj-owner-btn"
+                  onClick={() => setDrawerOpen((v) => !v)}
+                >
+                  {isTh ? "แก้ไขธีม" : "Edit theme"}
+                </button>
+              </div>
+              <div className="pj-manage-wrap" ref={manageRef}>
+                <button
+                  type="button"
+                  className="pj-owner-btn pj-manage-trig"
+                  aria-expanded={manageOpen}
+                  onClick={() => setManageOpen((v) => !v)}
+                >
+                  {isTh ? "จัดการ" : "Manage"}
+                </button>
+                {manageOpen && (
+                  <div className="pj-manage-pop" role="menu">
+                    <a className="pj-manage-item" href={editHref} role="menuitem">
+                      {isTh ? "แก้ไขเกม" : "Edit game"}
+                    </a>
+                    <button
+                      type="button"
+                      className="pj-manage-item"
+                      role="menuitem"
+                      onClick={() => {
+                        setManageOpen(false);
+                        setDrawerOpen(true);
+                      }}
+                    >
+                      {isTh ? "แก้ไขธีม" : "Edit theme"}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {theme.wideBanner && (
+            <div className="pj-hero-banner">
+              {theme.bannerImg && <img src={theme.bannerImg} alt="" />}
+              <div className="pj-hero-banner__in">
+                <div className="pj-title-row">
+                  <h2 className="pj-title" style={{ margin: 0 }}>{activeWork.name}</h2>
+                  <span className="pj-rank-badge">
+                    <img
+                      src={asset(`/img/rank-${activeWork.tier}.png`)}
+                      width={18}
+                      height={18}
+                      alt=""
+                    />
+                    <span>{tiers.find((x) => x.id === activeWork.tier)?.name}</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div id="proj" ref={ref} />
+        </div>
+      </div>
+
+      {visitorPreview && (
+        <button
+          type="button"
+          className="pj-exit-pv"
+          onClick={() => setVisitorPreview(false)}
+        >
+          {isTh ? "ออกจากมุมมองผู้เยี่ยมชม" : "Exit preview"}
+        </button>
+      )}
+    </div>
+  );
 }
