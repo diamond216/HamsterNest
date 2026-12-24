@@ -712,7 +712,7 @@ html.theme-swap .pj-v6 *::after {
 @media (max-width: 599px) {
   .pj-wrap { padding: 14px 14px 80px; }
   .pj-owner-actions { display: none; }
-  .pj-manage-wrap { display: inline-flex; margin-top: 8px; }
+  .pj-manage-wrap { display: inline-flex; position: relative; top: 8px; }
   .pj-manage-trig { min-height: 44px; min-width: 44px; padding: 0 12px; }
   .pj-topbar { min-height: 44px; margin-bottom: -44px; }
   .pj-v6 .back-row { min-height: 44px; margin: 0; padding: 0; }

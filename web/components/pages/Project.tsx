@@ -336,12 +336,16 @@ class ProjectPage {
       }
       play.hidden = !s.clip;
       if (s.clip) {
+        const prevLast = gal.lastElementChild;
         this.preview = previewFor(gal, bare);
-        (gal.lastElementChild as HTMLElement).className = "gal__clip";
+        if (gal.lastElementChild && gal.lastElementChild !== prevLast) {
+          (gal.lastElementChild as HTMLElement).className = "gal__clip";
+        }
         gal.append(play, ...gal.querySelectorAll(".gal__nav, .gal__count, .gal__prog"));
         setPlay(!still && !this.userPaused);
       }
-      $(".gal__count", gal).textContent = `${this.at + 1} / ${slides.length}`;
+      const countEl = gal.querySelector<HTMLElement>(".gal__count");
+      if (countEl) countEl.textContent = `${this.at + 1} / ${slides.length}`;
       thumbs.forEach((b, k) => (k === this.at ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
     };
     const flash = (on: boolean) => {
