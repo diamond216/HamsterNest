@@ -75,6 +75,7 @@ export default function Upload() {
   const [orgIdx, setOrgIdx] = useState(0);
   const [openSchool, setOpenSchool] = useState(false);
   const [openExtras, setOpenExtras] = useState(false);
+  const [openTeam, setOpenTeam] = useState(false);
 
   const [teamLayoutMode, setTeamLayoutMode] = useState<"rows" | "grid">("rows");
   const [teamLayoutManual, setTeamLayoutManual] = useState(false);
@@ -185,6 +186,7 @@ export default function Upload() {
     setAutoSubtitle(false);
     setOpenSchool(false);
     setOpenExtras(false);
+    setOpenTeam(false);
     setTeamLayoutMode("rows");
     setTeamLayoutManual(false);
     setEditingTeamName(false);
@@ -1235,9 +1237,26 @@ export default function Upload() {
             </section>
 
             <section className="up-sec up-tm-sec" aria-labelledby="up-team-heading">
+              <details
+                className="up-disc"
+                open={openTeam}
+                onToggle={(e) => setOpenTeam(e.currentTarget.open)}
+              >
+                <summary>
+                  <span id="up-team-heading">{copy.secTeam}</span>
+                  <span className="up-disc__r">
+                    <span className="up-stat-chip">
+                      {form.members.length === 0
+                        ? `${lang === "th" ? "เดี่ยว" : "Solo"} · 1/20`
+                        : `${form.teamName.trim() || copy.secTeam} · ${teamTotal}/20`}
+                    </span>
+                    <ChevIcon />
+                  </span>
+                </summary>
+                <div className="up-disc__body">
               <div className="up-tm-head">
                 <div className="up-tm-head__l">
-                  <h2 id="up-team-heading">{copy.secTeam}</h2>
+                  <h2 id="up-team-heading-inner">{copy.secTeam}</h2>
                   <span className="up-tm-count">{teamTotal} / 20</span>
                   {showTeamNameInput ? (
                     <span className="up-tm-name-inline">
@@ -1587,6 +1606,8 @@ export default function Upload() {
                   })}
                 </div>
               )}
+                </div>
+              </details>
             </section>
 
             {tmToastMsg && (
@@ -1596,21 +1617,6 @@ export default function Upload() {
             )}
 
             <section className="up-sec up-signoff">
-              <div className="up-vis-strip">
-                <div className="up-vis-row">
-                  <span className="up-vis-lbl"><EyeIcon /><span>{copy.visPubLabel}</span></span>
-                  {copy.visPubChips.map((c) => (
-                    <span key={c} className="up-vis-chip up-vis-chip--pub">{c}</span>
-                  ))}
-                </div>
-                <div className="up-vis-row">
-                  <span className="up-vis-lbl up-vis-lbl--priv"><LockIcon /><span>{copy.visPrivLabel}</span></span>
-                  {copy.visPrivChips.map((c) => (
-                    <span key={c} className="up-vis-chip">{c}</span>
-                  ))}
-                </div>
-              </div>
-
               <div className="up-pub-row">
                 <div className={`up-fl${errors.accepted ? " is-err" : ""}`}>
                   <label className="up-chk-line">
