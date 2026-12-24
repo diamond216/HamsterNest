@@ -150,6 +150,11 @@ svg{display:block;flex:none}
 }
 .edit-btn:hover{filter:brightness(1.08)}
 .edit-btn:active{transform:scale(.97)}
+.edit-btn--ghost{
+  background:var(--chrome-surf);color:var(--chrome-ink);
+  box-shadow:inset 0 0 0 1px var(--chrome-line);
+}
+.edit-btn--ghost:hover{background:var(--chrome-surf2);filter:none}
 :root[data-chrome="light"] .sun,:root:not([data-chrome="light"]) .moon{display:none}
 
 /* Floating exit-preview pill (Visitor mode) */
@@ -523,7 +528,8 @@ body.drawer-open .drawer{transform:translateX(0)}
   .mark{min-height:44px}
   .mark b{display:none}
   .lang button,.ibtn,.edit-btn{min-height:44px;min-width:44px}
-  .edit-btn{padding:0 12px;font-size:12.5px}
+  .edit-btn{padding:0 9px;font-size:12px;gap:5px}
+  .edit-btn svg{display:none}
   .wrap{padding:18px 14px 64px}
   h1.p-title{font-size:calc(27px * var(--hscale))}
   .desc-panel,.rail{padding:18px 16px}
@@ -558,6 +564,7 @@ body.drawer-open .drawer{transform:translateX(0)}
     <b>Hamster Nest</b>
   </a>
   <div class="tb__r">
+    <button type="button" class="edit-btn edit-btn--ghost" id="btnEditGame" data-i="editGame">Edit game</button>
     <button type="button" class="edit-btn" id="btnEditTheme" aria-expanded="false" aria-controls="drawer">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
       <span data-i="editTheme">Edit theme</span>
@@ -742,7 +749,7 @@ body.drawer-open .drawer{transform:translateX(0)}
     en:{
       back:"Back to projects",title:"Loomlight",cat:"Game",sub:"Guide a brass lantern across a flooded clocktower before the last bell rings.",
       rank:"Platinum",updated:"Updated Dec 2026",
-      editTheme:"Edit theme",dwTitle:"Edit theme",exitPv:"Back to editor",modeEdit:"Edit",modeVisit:"Visitor preview",
+      editTheme:"Edit theme",editGame:"Edit game",dwTitle:"Edit theme",exitPv:"Back to editor",modeEdit:"Edit",modeVisit:"Visitor preview",
       secColors:"Colors",secBg:"Background & banner",secFont:"Font & size",
       cPage:"Page background",cCard:"Panel surface",cT1:"Text ink",cT2:"Secondary ink",cAcc:"Accent & links",cAlpha:"Panel opacity",
       patStr:"Pattern strength",gradLbl:"Accent glow",glowOn:"On",bgRepeatLbl:"Image fit",optCover:"Cover",optTile:"Tile",bgScroll:"Scroll",optScroll:"Scroll",optFixed:"Fixed",bgUpload:"Upload BG image",clear:"Clear",
@@ -774,7 +781,7 @@ body.drawer-open .drawer{transform:translateX(0)}
     th:{
       back:"กลับไปหน้ารวมผลงาน",title:"Loomlight",cat:"เกม",sub:"พาโคมทองเหลืองข้ามหอนาฬิกาที่ถูกน้ำท่วมก่อนเสียงระฆังสุดท้ายจะดัง",
       rank:"แพลทินัม",updated:"อัปเดต ธ.ค. 2026",
-      editTheme:"แต่งธีม",dwTitle:"แต่งธีมหน้าผลงาน",exitPv:"กลับไปแก้ไข",modeEdit:"แก้ไข",modeVisit:"ดูแบบผู้เยี่ยมชม",
+      editTheme:"แต่งธีม",editGame:"แก้ไขเกม",dwTitle:"แต่งธีมหน้าผลงาน",exitPv:"กลับไปแก้ไข",modeEdit:"แก้ไข",modeVisit:"ดูแบบผู้เยี่ยมชม",
       secColors:"สี",secBg:"พื้นหลังและแบนเนอร์",secFont:"ฟอนต์และขนาด",
       cPage:"สีพื้นหน้า",cCard:"สีพื้นแผงเนื้อหา",cT1:"สีตัวอักษรหลัก",cT2:"สีตัวอักษรรอง",cAcc:"สีเด่นและลิงก์",cAlpha:"ความทึบแผง",
       patStr:"ความเข้มลวดลาย",gradLbl:"แสงสีเด่นด้านบน",glowOn:"เปิด",bgRepeatLbl:"การจัดภาพ",optCover:"เต็มหน้าจอ",optTile:"เรียงซ้ำ",bgScroll:"การเลื่อน",optScroll:"เลื่อนตามหน้า",optFixed:"ตรึงกับที่",bgUpload:"อัปโหลดภาพพื้นหลัง",clear:"ล้าง",
@@ -1351,6 +1358,7 @@ body.drawer-open .drawer{transform:translateX(0)}
   }
   function setVisitor(on){
     visitor = on;
+    $("#btnEditGame").hidden = on;
     $("#btnEditTheme").hidden = on;
     $("#btnExitPv").hidden = !on;
     $("#fmtGuide").hidden = on;
