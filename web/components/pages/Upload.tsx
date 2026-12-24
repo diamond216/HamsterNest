@@ -1256,7 +1256,6 @@ export default function Upload() {
                 <div className="up-disc__body">
               <div className="up-tm-head">
                 <div className="up-tm-head__l">
-                  <h2 id="up-team-heading-inner">{copy.secTeam}</h2>
                   <span className="up-tm-count">{teamTotal} / 20</span>
                   {showTeamNameInput ? (
                     <span className="up-tm-name-inline">
