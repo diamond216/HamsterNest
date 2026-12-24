@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNest } from "@/lib/nest";
 import UploadPublished from "@/components/pages/UploadPublished";
+import SelectDropdown from "@/components/SelectDropdown";
 import {
   CATEGORY_GROUPS,
   CURRENT_USER,
@@ -1258,26 +1259,23 @@ export default function Upload() {
                     </div>
                     <div className={`up-fl${errors.province ? " is-err" : ""}`}>
                       <div className="up-ed-meta">
-                        <label htmlFor="up-province">{copy.lblProvince}<span className="up-req">*</span></label>
+                        <span id="up-province-lbl">{copy.lblProvince}<span className="up-req">*</span></span>
                       </div>
-                      <input
-                        className="up-well"
+                      <SelectDropdown
                         id="up-province"
-                        type="text"
-                        maxLength={80}
-                        list="up-thai-provinces"
+                        ariaLabelledBy="up-province-lbl"
                         value={form.province}
                         placeholder={copy.phProvince}
-                        onChange={(e) => {
-                          setForm((f) => ({ ...f, province: e.target.value }));
+                        error={!!errors.province}
+                        searchable
+                        searchPlaceholder={copy.phProvince}
+                        noMatchText={copy.noMatch}
+                        groups={[{ items: PROVINCES.map((p) => ({ id: p, label: p })) }]}
+                        onChange={(val) => {
+                          setForm((f) => ({ ...f, province: val }));
                           clearError("province");
                         }}
                       />
-                      <datalist id="up-thai-provinces">
-                        {PROVINCES.map((p) => (
-                          <option key={p} value={p} />
-                        ))}
-                      </datalist>
                       {errors.province && <p className="up-ferr">{errors.province}</p>}
                     </div>
                   </div>
@@ -1307,16 +1305,13 @@ export default function Upload() {
                     <div className="up-link-list">
                       {form.links.map((lk, i) => (
                         <div key={i} className="up-link-row">
-                          <select
-                            className="up-well"
-                            aria-label={`Link type ${i + 1}`}
+                          <SelectDropdown
+                            ariaLabel={`Link type ${i + 1}`}
                             value={lk.type}
-                            onChange={(e) => handleLinkChange(i, { type: e.target.value })}
-                          >
-                            {LINK_TYPES.map((lt) => (
-                              <option key={lt.id} value={lt.id}>{lang === "th" ? lt.th : lt.en}</option>
-                            ))}
-                          </select>
+                            placeholder={LINK_TYPES[0].en}
+                            groups={[{ items: LINK_TYPES.map((lt) => ({ id: lt.id, label: lang === "th" ? lt.th : lt.en })) }]}
+                            onChange={(val) => handleLinkChange(i, { type: val })}
+                          />
                           <input
                             className="up-well"
                             type="url"
