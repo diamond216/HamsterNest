@@ -276,6 +276,49 @@ svg{display:block;flex:none}
 .note__foot{margin-top:6px;min-height:14px}
 .note__hint{font:400 11px/1 var(--f);color:var(--ink3);opacity:.8}
 
+.pub-action{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:46px;padding:0 22px;border:0;border-radius:999px;
+  background:var(--acc);color:var(--on-acc);font:600 14px/1 var(--disp);
+  cursor:pointer;align-self:flex-start;
+  transition:background-color var(--dur) var(--ease),transform 160ms var(--spring);
+}
+.pub-action:hover{background:var(--acc-hover)}
+.pub-action:active{transform:scale(.98)}
+
+/* Integrated Published confirmation view (matches published-v5 / UploadPublished) */
+.pub-view{max-width:980px;margin:0 auto}
+.pub-head{margin-bottom:22px}
+.pub-eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;font:500 12px/1 var(--mono);color:var(--acc);letter-spacing:.04em;text-transform:uppercase}
+.pub-eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.pub-head h1{margin:0;font:700 32px/1.12 var(--disp);letter-spacing:-.025em}
+.pub-head__meta{margin:6px 0 0;font:400 14px/1.4 var(--f);color:var(--ink2)}
+.pub-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:28px;align-items:start}
+.pub-card{border-radius:16px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.pub-media{position:relative;aspect-ratio:16/9;background:#000}
+.pub-media img,.pub-media video{width:100%;height:100%;object-fit:cover;display:block}
+.pub-info{padding:18px 20px 20px}
+.pub-trow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pub-trow h2{margin:0;font:700 22px/1.2 var(--disp);letter-spacing:-.02em;min-width:0}
+.pub-trow .ticket{position:static;flex:none;transform:rotate(-2deg)}
+.pub-tag{margin:8px 0 0;font:400 15px/1.45 var(--f);color:var(--ink2)}
+.pub-by{margin:10px 0 0;font:500 12px/1.3 var(--mono);color:var(--ink3)}
+
+.pub-rail{display:flex;flex-direction:column;gap:14px}
+.pub-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:12px;background:var(--acc);color:var(--on-acc);font:600 15px/1 var(--disp);text-decoration:none;transition:background-color var(--dur) var(--ease)}
+.pub-cta:hover{background:var(--acc-hover)}
+.pub-url{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:10px;background:var(--surface)}
+.pub-url code{flex:1;min-width:0;font:500 12px/1.2 var(--mono);color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pub-url button{height:34px;padding:0 12px;border:0;border-radius:7px;background:var(--card);color:var(--ink);font:600 12px/1 var(--f);cursor:pointer;white-space:nowrap}
+.pub-url button.is-ok{background:var(--acc);color:var(--on-acc)}
+.pub-links{display:flex;gap:14px;flex-wrap:wrap;padding-top:4px}
+.pub-links button{border:0;background:none;padding:6px 0;color:var(--ink2);font:500 13.5px/1 var(--f);cursor:pointer;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:4px}
+.pub-links button:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.pub-rcpt{margin-top:6px;border-top:1px solid var(--hair);padding-top:12px}
+.pub-rcpt summary{cursor:pointer;font:500 12.5px/1.2 var(--mono);color:var(--ink3);list-style:none;display:flex;align-items:center;justify-content:space-between}
+.pub-rcpt summary::-webkit-details-marker{display:none}
+.pub-rcpt pre{margin:10px 0 0;padding:12px;border-radius:10px;background:var(--surface);font:400 11.5px/1.45 var(--mono);color:var(--ink2);overflow-x:auto}
+
 /* Mockup footer pill */
 .dev{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;max-width:calc(100vw - 24px)}
 .dev summary{list-style:none;cursor:pointer;margin:0 auto;width:max-content;height:30px;padding:0 12px;display:flex;align-items:center;border-radius:999px;background:var(--surface);color:var(--ink3);font:500 11px/1 var(--mono)}
@@ -287,7 +330,7 @@ svg{display:block;flex:none}
 
 @media (max-width:899px){
   .studio{max-width:620px;padding:24px 20px 120px}
-  .grid{grid-template-columns:1fr;gap:24px}
+  .grid,.pub-grid{grid-template-columns:1fr;gap:24px}
   .d-col{padding-top:0}
 }
 @media (max-width:560px){
@@ -315,6 +358,9 @@ svg{display:block;flex:none}
   .org-trig,.org-opt{min-height:46px}
   .sub-wrap{flex-direction:column;align-items:stretch;gap:4px;padding:12px 14px}
   .sub-wrap__in{height:36px;font-size:15px}
+  .pub-action{width:100%;height:48px}
+  .pub-head h1{font-size:26px}
+  .pub-url button{height:40px}
 }
 </style>
 </head>
@@ -437,8 +483,47 @@ svg{display:block;flex:none}
           <span class="note__hint" data-i="dHint">Plain text, shown on the project page.</span>
         </div>
       </section>
+
+      <button class="pub-action" id="btnPublish" type="button" data-i="publish">Publish project</button>
     </form>
   </div>
+
+  <!-- Integrated Published confirmation screen -->
+  <section class="pub-view" id="pubView" hidden aria-live="polite">
+    <header class="pub-head">
+      <p class="pub-eyebrow"><i></i><span data-i="pubEyebrow">Published</span></p>
+      <h1 data-i="pubH1">Your project is live</h1>
+      <p class="pub-head__meta" id="pubMeta"></p>
+    </header>
+    <div class="pub-grid">
+      <article class="pub-card">
+        <div class="pub-media" id="pubMedia"></div>
+        <div class="pub-info">
+          <div class="pub-trow">
+            <h2 id="pubTitle"></h2>
+            <span class="ticket" id="pubTicket" data-genre="game">Game</span>
+          </div>
+          <p class="pub-tag" id="pubTag"></p>
+          <p class="pub-by" id="pubBy"></p>
+        </div>
+      </article>
+      <aside class="pub-rail">
+        <a class="pub-cta" id="pubCta" href="#project" data-i="viewProj">View project</a>
+        <div class="pub-url">
+          <code id="pubUrl"></code>
+          <button type="button" id="pubCopy" data-i="copy">Copy</button>
+        </div>
+        <div class="pub-links">
+          <button type="button" id="pubEdit" data-i="editProj">Edit project</button>
+          <button type="button" id="pubNew" data-i="postAnother">Post another</button>
+        </div>
+        <details class="pub-rcpt">
+          <summary><span data-i="receipt">Receipt details</span><span>▾</span></summary>
+          <pre id="pubJson"></pre>
+        </details>
+      </aside>
+    </div>
+  </section>
 </main>
 
 <details class="dev">
@@ -495,7 +580,8 @@ svg{display:block;flex:none}
       moved:n=>`Moved to frame ${n}.`,nowCover:"Set as cover.",removed:"Removed.",
       kCover:"cover",kVideo:"video",kFrames:n=>`${n} frame${n>1?"s":""}`,
       lTitle:"Title",pTitle:"Project title",lTag:"Tagline",pTag:"One short line on what it does",lOrigin:"Origin",orgPh:"Choose where it came from",addFrame:"Frame",lDesc:"Description",pDesc:"How you built it and what makes it fun.",dHint:"Plain text, shown on the project page.",opt:"optional",now:"Now",card:"Card",auto:"Auto",lSubReq:"Event / course *",lSubOpt:"Event / course",pSub:"e.g. Hamster Game Jam 2026",
-      eTitle:"Add a project title.",eTag:"Add a tagline.",eBoth:"Add a title and tagline.",eOrigin:"Pick where it came from.",eSub:"Name the event or course."},
+      eTitle:"Add a project title.",eTag:"Add a tagline.",eBoth:"Add a title and tagline.",eOrigin:"Pick where it came from.",eSub:"Name the event or course.",
+      publish:"Publish project",pubEyebrow:"Published",pubH1:"Your project is live",viewProj:"View project",copy:"Copy",copied:"Copied",editProj:"Edit project",postAnother:"Post another",receipt:"Receipt details",justNow:"Just now"},
     th:{h1:"อัปโหลดผลงาน",sCover:"ภาพปก",sVideo:"วิดีโอ",frames:n=>`ภาพ ${n}/5`,needed:"จำเป็น",gallery:"แกลเลอรี",drag:"ลากเพื่อสลับ",paste:"หรือวางภาพจากคลิปบอร์ด",
       eAll:"ลากภาพปก วิดีโอ และภาพมาวางที่นี่",eCover:"วางภาพปก 16:9",eVideo:"วางวิดีโอโชว์ผลงาน",eFrame:"วางภาพแกลเลอรี",
       pickAll:"เลือกไฟล์",pickCover:"เลือกภาพปก",pickVideo:"เลือกวิดีโอ",pickFrame:"เลือกภาพ",
@@ -508,12 +594,13 @@ svg{display:block;flex:none}
       moved:n=>`ย้ายไปภาพที่ ${n}`,nowCover:"ตั้งเป็นภาพปกแล้ว",removed:"ลบแล้ว",
       kCover:"ภาพปก",kVideo:"วิดีโอ",kFrames:n=>`ภาพ ${n} ภาพ`,
       lTitle:"ชื่อโปรเจกต์",pTitle:"ชื่อโปรเจกต์",lTag:"คำโปรย",pTag:"หนึ่งประโยคว่าผลงานทำอะไร",lOrigin:"ที่มา",orgPh:"เลือกที่มาของผลงาน",addFrame:"เพิ่มภาพ",lDesc:"รายละเอียด",pDesc:"เล่าวิธีสร้างและจุดเด่นของผลงาน",dHint:"ข้อความธรรมดา แสดงบนหน้าผลงาน",opt:"ไม่บังคับ",now:"ตอนนี้",card:"การ์ด",auto:"อัตโนมัติ",lSubReq:"กิจกรรม / คอร์ส *",lSubOpt:"กิจกรรม / คอร์ส",pSub:"เช่น Hamster Game Jam 2026",
-      eTitle:"ใส่ชื่อโปรเจกต์",eTag:"ใส่คำโปรย",eBoth:"ใส่ชื่อโปรเจกต์และคำโปรย",eOrigin:"เลือกที่มาของผลงาน",eSub:"ใส่ชื่อกิจกรรมหรือคอร์ส"}
+      eTitle:"ใส่ชื่อโปรเจกต์",eTag:"ใส่คำโปรย",eBoth:"ใส่ชื่อโปรเจกต์และคำโปรย",eOrigin:"เลือกที่มาของผลงาน",eSub:"ใส่ชื่อกิจกรรมหรือคอร์ส",
+      publish:"เผยแพร่ผลงาน",pubEyebrow:"เผยแพร่แล้ว",pubH1:"ผลงานของคุณออนไลน์แล้ว",viewProj:"ดูหน้าผลงาน",copy:"คัดลอก",copied:"คัดลอกแล้ว",editProj:"แก้ไขผลงาน",postAnother:"ลงผลงานใหม่",receipt:"รายละเอียดใบเสร็จ",justNow:"เมื่อสักครู่"}
   };
 
   let lang = "en";
   const t = k => T[lang][k];
-  const S = {cover:null, video:null, frames:[], sel:"cover", cat:"", sub:"", autoSub:false, checked:false, focusField:null};
+  const S = {cover:null, video:null, frames:[], sel:"cover", cat:"", sub:"", autoSub:false, checked:false, focusField:null, published:false, slug:"", key:""};
   let lastMsg = null;
 
   const meta = id => ORIGINS.find(i => i.id === id) || null;
@@ -885,6 +972,7 @@ svg{display:block;flex:none}
     const r = ROOMS.find(x => x[0] === root.dataset.room); $("#ticket").textContent = lang === "th" ? r[2] : r[1];
     paintRooms(); paintOrigin(); updateCounters(); renderMedia(); paintMsg();
     if (S.checked) validateDetails();
+    if (S.published) paintPublished();
     document.querySelectorAll(".ta").forEach(grow);
   }
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; paintLang(); }));
@@ -933,10 +1021,56 @@ svg{display:block;flex:none}
     else if (dErr){ document.querySelector(".is-err textarea, #org-trig.is-err, .sub-wrap.is-err input")?.focus(); }
     else say("ready");
   });
+  function paintPublished(){
+    const room = ROOMS.find(x => x[0] === root.dataset.room);
+    const roomLabel = lang === "th" ? room[2] : room[1];
+    const m = meta(S.cat);
+    const originLabel = m ? (m.auto || S.sub.trim() || (lang === "th" ? m.th : m.en)) : "";
+    const title = $("#f-title").value.trim() || "Untitled";
+    const tag = $("#f-short").value.trim();
+    const url = `https://hamsternest.app/project/#${S.slug}`;
+    $("#pubMeta").textContent = [roomLabel, originLabel].filter(Boolean).join(" · ");
+    $("#pubTitle").textContent = title;
+    const tk = $("#pubTicket"); tk.dataset.genre = root.dataset.room; tk.textContent = roomLabel;
+    $("#pubTag").textContent = tag;
+    $("#pubBy").textContent = [originLabel, t("justNow")].filter(Boolean).join(" · ");
+    $("#pubMedia").innerHTML = S.cover ? `<img src="${S.cover.url}" alt="">` : "";
+    $("#pubUrl").textContent = url;
+    $("#pubCta").href = `/project/#${S.slug}`;
+    $("#pubJson").textContent = JSON.stringify({id:S.key, room:root.dataset.room, title, origin:S.cat, subtitle:m?.auto || S.sub.trim(), frames:S.frames.length}, null, 2);
+  }
+  function setPublished(on){
+    S.published = on;
+    $(".st-head").hidden = on;
+    $(".grid").hidden = on;
+    $("#pubView").hidden = !on;
+    if (on){ paintPublished(); window.scrollTo({top:0, behavior:"auto"}); }
+  }
+  $("#btnPublish").addEventListener("click", () => {
+    S.checked = true;
+    const dErr = validateDetails();
+    renderMedia();
+    if (!S.cover){ S.sel = "cover"; renderMedia(); say("needCover", null, true); $("#stage").focus(); return; }
+    if (!S.video){ S.sel = "video"; renderMedia(); say("needVideo", null, true); $("#stage").focus(); return; }
+    if (dErr){ document.querySelector(".is-err textarea, #org-trig.is-err, .sub-wrap.is-err input")?.focus(); return; }
+    const slug = ($("#f-title").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "project") + "-demo";
+    S.slug = slug;
+    S.key = "hn-" + Math.random().toString(36).slice(2, 10);
+    setPublished(true);
+  });
+  $("#pubCopy").addEventListener("click", () => {
+    navigator.clipboard?.writeText($("#pubUrl").textContent).catch(()=>{});
+    const b = $("#pubCopy"); b.textContent = t("copied"); b.classList.add("is-ok");
+    setTimeout(() => { b.textContent = t("copy"); b.classList.remove("is-ok"); }, 1400);
+  });
+  $("#pubEdit").addEventListener("click", () => setPublished(false));
+  $("#pubNew").addEventListener("click", () => { $("#dReset").click(); setPublished(false); });
+
   $("#dReset").addEventListener("click", () => {
     [S.cover, S.video, ...S.frames].forEach(drop);
-    Object.assign(S, {cover:null, video:null, frames:[], sel:"cover", cat:"", sub:"", autoSub:false, checked:false, focusField:null});
+    Object.assign(S, {cover:null, video:null, frames:[], sel:"cover", cat:"", sub:"", autoSub:false, checked:false, focusField:null, published:false});
     orgOpen = false;
+    setPublished(false);
     document.querySelectorAll(".ta,.sub-wrap__in").forEach(el => { el.value = ""; grow(el); });
     clearErrors();
     lastMsg = null; paintOrigin(); updateCounters(); renderMedia(); paintMsg();
