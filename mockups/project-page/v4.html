@@ -186,11 +186,18 @@ h1.p-title{margin:0;font:700 calc(34px * var(--hscale))/1.14 var(--disp);letter-
 .tag--idea{background:#D0B080;color:#1F1B16}
 
 /* Layout Modes */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
-body[data-rail="left"] .layout{grid-template-columns:340px minmax(0,1fr)}
-body[data-rail="left"] .rail{order:-1}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px 32px;align-items:start}
+body[data-layout="classic"] .media-wrap{grid-column:1;grid-row:1}
+body[data-layout="classic"] .desc-panel{grid-column:1;grid-row:2}
+body[data-layout="classic"] .rail{grid-column:2;grid-row:1 / span 2}
+body[data-layout="classic"][data-rail="left"] .layout{grid-template-columns:340px minmax(0,1fr)}
+body[data-layout="classic"][data-rail="left"] .media-wrap{grid-column:2;grid-row:1}
+body[data-layout="classic"][data-rail="left"] .desc-panel{grid-column:2;grid-row:2}
+body[data-layout="classic"][data-rail="left"] .rail{grid-column:1;grid-row:1 / span 2}
 body[data-layout="theater"] .layout{grid-template-columns:minmax(0,1fr) 340px}
 body[data-layout="theater"] .media-wrap{grid-column:1 / -1}
+body[data-layout="theater"][data-rail="left"] .layout{grid-template-columns:340px minmax(0,1fr)}
+body[data-layout="theater"][data-rail="left"] .rail{order:-1}
 body[data-layout="single"] .layout{grid-template-columns:minmax(0,820px);justify-content:center}
 
 .main-col{display:contents}
@@ -425,7 +432,9 @@ body.drawer-open .drawer{transform:translateX(0)}
 }
 @media (max-width:899px){
   body.drawer-open .shell{padding-left:0}
-  .layout,body[data-rail="left"] .layout,body[data-layout="theater"] .layout{grid-template-columns:1fr;gap:22px}
+  .layout,body[data-layout="classic"][data-rail="left"] .layout,body[data-layout="theater"][data-rail="left"] .layout,body[data-layout="theater"] .layout{grid-template-columns:1fr;gap:22px}
+  body[data-layout="classic"] .media-wrap,body[data-layout="classic"] .desc-panel,body[data-layout="classic"] .rail,
+  body[data-layout="classic"][data-rail="left"] .media-wrap,body[data-layout="classic"][data-rail="left"] .desc-panel,body[data-layout="classic"][data-rail="left"] .rail{grid-column:1;grid-row:auto}
   body[data-rail="left"] .rail{order:0}
   .rail{position:static}
 }
