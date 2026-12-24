@@ -71,6 +71,8 @@ export default function Upload() {
   const [published, setPublished] = useState<{ key: string; slug: string; iso: string } | null>(null);
 
   const [autoSubtitle, setAutoSubtitle] = useState(false);
+  const [orgOpen, setOrgOpen] = useState(false);
+  const [orgIdx, setOrgIdx] = useState(0);
   const [openSchool, setOpenSchool] = useState(false);
   const [openExtras, setOpenExtras] = useState(false);
 
@@ -100,6 +102,8 @@ export default function Upload() {
   const objectUrlsRef = useRef<Set<string>>(new Set());
   const studioRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLInputElement>(null);
+  const orgFieldRef = useRef<HTMLDivElement>(null);
+  const orgTrigRef = useRef<HTMLButtonElement>(null);
   const pvOpenBtnRef = useRef<HTMLButtonElement>(null);
   const pvCloseBtnRef = useRef<HTMLButtonElement>(null);
 
@@ -236,6 +240,19 @@ export default function Upload() {
     setSubmitted(true);
     window.scrollTo({ top: 0, behavior: "auto" });
   };
+
+  const flatCategories = useMemo(() => CATEGORY_GROUPS.flatMap((g) => g.items), []);
+
+  useEffect(() => {
+    if (!orgOpen) return;
+    const onDown = (ev: PointerEvent) => {
+      if (orgFieldRef.current && !orgFieldRef.current.contains(ev.target as Node)) {
+        setOrgOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [orgOpen]);
 
   const handleCategoryChange = (nextCat: string) => {
     const prevAuto = isAutoCategory(form.category);
@@ -851,27 +868,122 @@ export default function Upload() {
 
                 <div className={`up-fl${errors.category ? " is-err" : ""}`}>
                   <div className="up-ed-meta">
-                    <label htmlFor="up-category">{copy.lblOrigin}<span className="up-req">*</span></label>
+                    <span id="up-category-lbl">{copy.lblOrigin}<span className="up-req">*</span></span>
                   </div>
-                  <select
-                    className="up-well"
-                    id="up-category"
-                    value={form.category}
-                    onChange={(e) => handleCategoryChange(e.target.value)}
+                  <div
+                    ref={orgFieldRef}
+                    className="up-org-field"
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape" && orgOpen) {
+                        e.preventDefault();
+                        setOrgOpen(false);
+                        orgTrigRef.current?.focus();
+                        return;
+                      }
+                      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                        e.preventDefault();
+                        if (!orgOpen) {
+                          setOrgIdx(Math.max(0, flatCategories.findIndex((it) => it.id === form.category)));
+                          setOrgOpen(true);
+                          return;
+                        }
+                        const d = e.key === "ArrowDown" ? 1 : -1;
+                        setOrgIdx((cur) => (cur + d + flatCategories.length) % flatCategories.length);
+                        return;
+                      }
+                      if (e.key === "Enter" && orgOpen) {
+                        e.preventDefault();
+                        const chosen = flatCategories[orgIdx];
+                        if (chosen) {
+                          handleCategoryChange(chosen.id);
+                          setOrgOpen(false);
+                          orgTrigRef.current?.focus();
+                        }
+                      }
+                    }}
                   >
-                    <option value="">{copy.phSelect}</option>
-                    {CATEGORY_GROUPS.map((grp) => (
-                      <optgroup key={grp.labelEn} label={lang === "th" ? grp.labelTh : grp.labelEn}>
-                        {grp.items.map((it) => (
-                          <option key={it.id} value={it.id}>{lang === "th" ? it.th : it.en}</option>
-                        ))}
-                      </optgroup>
-                    ))}
-                  </select>
+                    <button
+                      ref={orgTrigRef}
+                      type="button"
+                      id="up-category"
+                      className={`up-org-trig${errors.category ? " is-err" : ""}`}
+                      aria-haspopup="listbox"
+                      aria-expanded={orgOpen}
+                      aria-labelledby="up-category-lbl"
+                      onClick={() => {
+                        setOrgOpen((open) => {
+                          if (!open) setOrgIdx(Math.max(0, flatCategories.findIndex((it) => it.id === form.category)));
+                          return !open;
+                        });
+                      }}
+                    >
+                      <span className="up-org-trig__val">
+                        {catMeta ? (
+                          <>
+                            <span className="up-org-trig__dot" aria-hidden="true" />
+                            <span>{lang === "th" ? catMeta.th : catMeta.en}</span>
+                            {isAuto && catMeta.autoSubtitle && (
+                              <em className="up-org-trig__auto">{copy.autoChip}</em>
+                            )}
+                          </>
+                        ) : (
+                          <span className="up-org-trig__ph">{copy.phSelect}</span>
+                        )}
+                      </span>
+                      <svg className="up-org-trig__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </button>
+
+                    {orgOpen && (
+                      <div className="up-org-pop" role="listbox" aria-labelledby="up-category-lbl">
+                        {CATEGORY_GROUPS.map((grp, gi) => {
+                          const offset = CATEGORY_GROUPS.slice(0, gi).reduce((acc, g) => acc + g.items.length, 0);
+                          return (
+                            <div key={grp.labelEn} className={`up-org-grp${gi === 2 ? " up-org-grp--std" : ""}`}>
+                              <div className="up-org-grp__t">{lang === "th" ? grp.labelTh : grp.labelEn}</div>
+                              <div className="up-org-grp__items">
+                                {grp.items.map((it, ii) => {
+                                  const flatIndex = offset + ii;
+                                  const selected = form.category === it.id;
+                                  const isNow = it.id === "event:special-2026";
+                                  return (
+                                    <button
+                                      key={it.id}
+                                      type="button"
+                                      role="option"
+                                      aria-selected={selected}
+                                      className={`up-org-opt${flatIndex === orgIdx ? " is-act" : ""}`}
+                                      onMouseEnter={() => setOrgIdx(flatIndex)}
+                                      onClick={() => {
+                                        handleCategoryChange(it.id);
+                                        setOrgOpen(false);
+                                        orgTrigRef.current?.focus();
+                                      }}
+                                    >
+                                      <span className="up-org-opt__l">
+                                        <span>{lang === "th" ? it.th : it.en}</span>
+                                        {isNow && <span className="up-org-opt__now">{lang === "th" ? "ตอนนี้" : "Now"}</span>}
+                                      </span>
+                                      {selected && (
+                                        <svg className="up-org-opt__chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                          <path d="m5 12 5 5L20 7" />
+                                        </svg>
+                                      )}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
                   {errors.category && <p className="up-ferr">{errors.category}</p>}
                 </div>
 
-                {showSub ? (
+                {showSub && (
                   <div className={`up-fl${errors.subtitle ? " is-err" : ""}`}>
                     <div className="up-ed-meta">
                       <label htmlFor="up-subtitle">
@@ -895,12 +1007,7 @@ export default function Upload() {
                     />
                     {errors.subtitle && <p className="up-ferr">{errors.subtitle}</p>}
                   </div>
-                ) : isAuto && catMeta?.autoSubtitle ? (
-                  <div className="up-auto-pill">
-                    <span>{catMeta.autoSubtitle}</span>
-                    <small>{copy.autoChip}</small>
-                  </div>
-                ) : null}
+                )}
 
                 <div className="up-fl">
                   <div className="up-ed-meta">
