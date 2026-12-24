@@ -623,6 +623,10 @@ export default function Upload() {
                     onDragLeave={(e) => { e.preventDefault(); setDragOver(null); }}
                     onDrop={(e) => { e.preventDefault(); setDragOver(null); handleCoverFiles(e.dataTransfer.files); }}
                   >
+                    <span className="up-crop up-crop--tl" aria-hidden="true" />
+                    <span className="up-crop up-crop--tr" aria-hidden="true" />
+                    <span className="up-crop up-crop--bl" aria-hidden="true" />
+                    <span className="up-crop up-crop--br" aria-hidden="true" />
                     <span
                       key={ticketPop}
                       className={`up-ticket${ticketPop > 0 ? " is-pop" : ""}`}
@@ -827,45 +831,47 @@ export default function Upload() {
                   </div>
                 )}
 
-                <div className={`up-ed-field up-fl${errors.title ? " is-err" : ""}`}>
-                  <div className="up-ed-meta">
-                    <label htmlFor="up-title">{copy.phTitle}<span className="up-req">*</span></label>
-                    <span className="up-mono">{form.title.length}/120</span>
+                <div className="up-caption">
+                  <div className={`up-ed-field up-fl${errors.title ? " is-err" : ""}`}>
+                    <div className="up-ed-meta">
+                      <label htmlFor="up-title">{copy.phTitle}<span className="up-req">*</span></label>
+                      <span className="up-mono">{form.title.length}/120</span>
+                    </div>
+                    <input
+                      ref={titleRef}
+                      className="up-ed-title"
+                      id="up-title"
+                      type="text"
+                      maxLength={120}
+                      value={form.title}
+                      placeholder={copy.phTitle}
+                      onChange={(e) => {
+                        setForm((f) => ({ ...f, title: e.target.value }));
+                        clearError("title");
+                      }}
+                    />
+                    {errors.title && <p className="up-ferr">{errors.title}</p>}
                   </div>
-                  <input
-                    ref={titleRef}
-                    className="up-ed-title"
-                    id="up-title"
-                    type="text"
-                    maxLength={120}
-                    value={form.title}
-                    placeholder={copy.phTitle}
-                    onChange={(e) => {
-                      setForm((f) => ({ ...f, title: e.target.value }));
-                      clearError("title");
-                    }}
-                  />
-                  {errors.title && <p className="up-ferr">{errors.title}</p>}
-                </div>
 
-                <div className={`up-ed-field up-fl${errors.shortDescription ? " is-err" : ""}`}>
-                  <div className="up-ed-meta">
-                    <label htmlFor="up-short">{copy.lblTagline}<span className="up-req">*</span></label>
-                    <span className="up-mono">{form.shortDescription.length}/150</span>
+                  <div className={`up-ed-field up-fl${errors.shortDescription ? " is-err" : ""}`}>
+                    <div className="up-ed-meta">
+                      <label htmlFor="up-short">{copy.lblTagline}<span className="up-req">*</span></label>
+                      <span className="up-mono">{form.shortDescription.length}/150</span>
+                    </div>
+                    <textarea
+                      className="up-ed-tagline"
+                      id="up-short"
+                      rows={2}
+                      maxLength={150}
+                      value={form.shortDescription}
+                      placeholder={copy.phTagline}
+                      onChange={(e) => {
+                        setForm((f) => ({ ...f, shortDescription: e.target.value }));
+                        clearError("shortDescription");
+                      }}
+                    />
+                    {errors.shortDescription && <p className="up-ferr">{errors.shortDescription}</p>}
                   </div>
-                  <textarea
-                    className="up-ed-tagline"
-                    id="up-short"
-                    rows={2}
-                    maxLength={150}
-                    value={form.shortDescription}
-                    placeholder={copy.phTagline}
-                    onChange={(e) => {
-                      setForm((f) => ({ ...f, shortDescription: e.target.value }));
-                      clearError("shortDescription");
-                    }}
-                  />
-                  {errors.shortDescription && <p className="up-ferr">{errors.shortDescription}</p>}
                 </div>
 
                 <div className={`up-fl${errors.category ? " is-err" : ""}`}>
