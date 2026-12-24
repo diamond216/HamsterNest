@@ -325,26 +325,22 @@ h1.p-title{margin:0;font:700 calc(34px * var(--hscale))/1.14 var(--disp);letter-
 }
 .sec-link:hover{background:var(--raised2);transform:translateX(2px)}
 .sec-link:active{transform:scale(.98)}
-.src-meta{margin:6px 0 0;font:400 12.5px/1.4 var(--f);color:var(--t2)}
+.origin-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:44px;padding:10px 12px;border-radius:10px;background:var(--raised);
+  font:500 13.5px/1.25 var(--f);color:var(--t1);
+}
+.origin-row__l{display:flex;align-items:center;gap:8px;min-width:0}
+.origin-dot{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.origin-tag{
+  flex:none;font:600 10.5px/1 var(--f);padding:4px 7px;border-radius:6px;
+  background:var(--acc-tint);color:var(--acc);
+}
 .team-list{display:flex;flex-direction:column;gap:10px}
 .tm{display:flex;align-items:center;gap:10px}
 .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 12.5px/1 var(--disp);color:#FFF;flex:none}
 .tm b{display:block;font:600 14px/1.2 var(--f)}
 .tm small{display:block;font:400 12px/1.2 var(--f);color:var(--t2)}
-.ct-list{display:flex;flex-direction:column;gap:8px}
-.ct-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 6px 6px 12px;border-radius:10px;background:var(--raised)}
-.ct-row__t{min-width:0;overflow:hidden}
-.ct-row__t small{display:block;font:500 11px/1.1 var(--f);color:var(--t2)}
-.ct-row__t span{display:block;font:500 13px/1.3 var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cp{
-  min-height:36px;min-width:64px;padding:0 11px;border:0;border-radius:8px;
-  background:var(--card);color:var(--t1);font:600 12px/1 var(--f);cursor:pointer;flex:none;
-  box-shadow:inset 0 0 0 1px var(--line);
-  transition:background-color 140ms var(--ease),color 140ms var(--ease),transform 160ms var(--spring);
-}
-.cp:hover{background:var(--raised2)}
-.cp:active{transform:scale(.93)}
-.cp.is-ok{background:var(--acc);color:var(--on-acc);box-shadow:none;transform:scale(1.04)}
 
 /* More Projects bottom grid (restored from index.html anatomy, zero middle dots) */
 .more-sec{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
@@ -508,9 +504,8 @@ body.drawer-open .drawer{transform:translateX(0)}
   .thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:8px -4px -4px;padding:4px}
   .thumbs::-webkit-scrollbar{display:none}
   .thumb{flex:0 0 84px;height:47px;min-height:44px;border-radius:8px;scroll-snap-align:start}
-  .cp,.sec-link,.back,.dw-foot button,.dw-seg button,.dw-mode button,.dw-file,.dd-trig,.dd-opt,.dw-row input[type="color"]{min-height:44px}
+  .sec-link,.back,.dw-foot button,.dw-seg button,.dw-mode button,.dw-file,.dd-trig,.dd-opt,.dw-row input[type="color"]{min-height:44px}
   .dw-row input[type="color"],#patSeg button{min-width:44px}
-  .cp{min-width:68px;font-size:12.5px}
   .grid{grid-template-columns:1fr;gap:20px}
   .sh{align-items:center}
   .sh a{min-height:44px;padding:0 4px;margin-right:-4px}
@@ -645,30 +640,23 @@ body.drawer-open .drawer{transform:translateX(0)}
       <aside class="rail" aria-label="Project details">
         <div class="r-sec">
           <h3 data-i="rLinks">Links</h3>
-          <a class="cta" href="https://hamsterhub.co/nest/p/loomlight" target="_blank" rel="noopener noreferrer">
-            <span data-i="playNow">Play web demo</span>
+          <a class="cta" href="https://loomlight.hamsterhub.co" target="_blank" rel="noopener noreferrer">
+            <span data-i="visitSite">Visit website</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
           </a>
-          <div class="sec-links">
-            <a class="sec-link" href="#download"><span data-i="dlWin">Windows build (ZIP)</span><span>48 MB</span></a>
-            <a class="sec-link" href="#press"><span data-i="pressKit">Press kit & screenshots</span><span>↗</span></a>
-          </div>
         </div>
 
         <div class="r-sec">
-          <h3 data-i="rSource">Source</h3>
-          <a class="sec-link" href="https://github.com/hamsterhub/loomlight" target="_blank" rel="noopener noreferrer"><span>GitHub / loomlight</span><span>MIT</span></a>
-          <p class="src-meta" data-i="srcMeta">Godot 4.3, GLSL Shaders, Blender</p>
+          <h3 data-i="rOrigin">Origin</h3>
+          <div class="origin-row">
+            <span class="origin-row__l"><span class="origin-dot" aria-hidden="true"></span><span data-i="originName">Unity Game Lab (Term 2)</span></span>
+            <span class="origin-tag" data-i="originKind">Course</span>
+          </div>
         </div>
 
         <div class="r-sec">
           <h3 data-i="rTeam">Team</h3>
           <div class="team-list" id="teamList"></div>
-        </div>
-
-        <div class="r-sec">
-          <h3 data-i="rContact">Contact</h3>
-          <div class="ct-list" id="ctList"></div>
         </div>
       </aside>
 
@@ -731,12 +719,11 @@ body.drawer-open .drawer{transform:translateX(0)}
       wBody:"Body text",wBtn:"Button ink (auto)",wAcc:"Accent link",autofix:"Auto-fix ink",
       save:"Save theme",reset:"Reset to basic",cancel:"Cancel",saved:"Theme saved",resetDone:"Reset to basic canvas",
       playPreview:"Play preview",pausePreview:"Pause",vidBadge:"VIDEO 0:42",imgBadge:n=>`IMAGE 0${n}`,
-      rLinks:"Links",playNow:"Play web demo",dlWin:"Windows build (ZIP)",pressKit:"Press kit & screenshots",
-      rSource:"Source",srcMeta:"Godot 4.3, GLSL Shaders, Blender",rTeam:"Team",rContact:"Contact",
-      copy:"Copy",copied:"Copied",dAbout:"About this project",fmtSum:"Owner formatting guide",
+      rLinks:"Links",visitSite:"Visit website",
+      rOrigin:"Origin",originName:"Unity Game Lab (Term 2)",originKind:"Course",rTeam:"Team",
+      dAbout:"About this project",fmtSum:"Owner formatting guide",
       fmtText:"Supports headings, **bold**, *italic*, __underline__, ~~strike~~, ||spoiler||, inline `code`, fenced code blocks, quotes, links, and sanitized callout boxes.",
       moreTitle:"More projects",allProjects:"All projects",backToast:"Standalone preview (no previous page)",
-      ctEmail:"Email",ctDiscord:"Discord",ctLine:"LINE",ctX:"Social",
       spoilerHint:"Click to reveal spoiler",
       descHtml:`
         <p><strong>Loomlight</strong> is a quiet 2D puzzle-platformer built in two weekends. Carry a swaying brass lantern across a flooded clocktower and cast <em>temporary bridges</em> wherever your beam lands.</p>
@@ -764,12 +751,11 @@ body.drawer-open .drawer{transform:translateX(0)}
       wBody:"ข้อความหลัก",wBtn:"สีปุ่ม (อัตโนมัติ)",wAcc:"ลิงก์สีเด่น",autofix:"แก้สีให้อ่านง่าย",
       save:"บันทึกธีม",reset:"คืนค่าพื้นฐาน",cancel:"ยกเลิก",saved:"บันทึกธีมแล้ว",resetDone:"คืนค่าพื้นฐานแล้ว",
       playPreview:"เล่นตัวอย่าง",pausePreview:"หยุด",vidBadge:"วิดีโอ 0:42",imgBadge:n=>`ภาพที่ 0${n}`,
-      rLinks:"ลิงก์",playNow:"เล่นเดโมบนเว็บ",dlWin:"ดาวน์โหลด Windows (ZIP)",pressKit:"ชุดสื่อและภาพหน้าจอ",
-      rSource:"ซอร์สโค้ด",srcMeta:"Godot 4.3, GLSL Shaders, Blender",rTeam:"ทีม",rContact:"ติดต่อ",
-      copy:"คัดลอก",copied:"คัดลอกแล้ว",dAbout:"เกี่ยวกับผลงานนี้",fmtSum:"คู่มือจัดรูปแบบ (เฉพาะเจ้าของ)",
+      rLinks:"ลิงก์",visitSite:"เยี่ยมชมเว็บไซต์",
+      rOrigin:"ที่มา",originName:"Unity Game Lab (เทอม 2)",originKind:"คอร์ส",rTeam:"ทีม",
+      dAbout:"เกี่ยวกับผลงานนี้",fmtSum:"คู่มือจัดรูปแบบ (เฉพาะเจ้าของ)",
       fmtText:"รองรับหัวข้อ **ตัวหนา** *ตัวเอียง* __ขีดเส้นใต้__ ~~ขีดฆ่า~~ ||สปอยล์|| `โค้ด` กล่องโค้ด คำคม ลิงก์ และกล่องเน้นข้อความ",
       moreTitle:"ผลงานเพิ่มเติม",allProjects:"ดูผลงานทั้งหมด",backToast:"หน้าตัวอย่าง (ไม่มีหน้าก่อนหน้า)",
-      ctEmail:"อีเมล",ctDiscord:"Discord",ctLine:"LINE",ctX:"โซเชียล",
       spoilerHint:"คลิกเพื่อเปิดสปอยล์",
       descHtml:`
         <p><strong>Loomlight</strong> เป็นเกมพัซเซิล 2D ที่สร้างขึ้นในสองสุดสัปดาห์ พาโคมทองเหลืองข้ามหอนาฬิกาที่ถูกน้ำท่วม และสร้าง<em>สะพานเงา</em>ตรงจุดที่แสงตกกระทบ</p>
@@ -791,12 +777,6 @@ body.drawer-open .drawer{transform:translateX(0)}
     {name:"Pimchanok Srisai",roleEn:"Art & Shaders",roleTh:"ศิลปะและเฉดเดอร์",hue:328},
     {name:"Narin Chaiyawat",roleEn:"Code & Physics",roleTh:"โค้ดและฟิสิกส์",hue:202},
     {name:"Kittipat Rattana",roleEn:"Audio & Chimes",roleTh:"เสียงและดนตรี",hue:28}
-  ];
-  const CONTACTS = [
-    {k:"ctEmail",val:"loomlight@hamsterhub.co"},
-    {k:"ctDiscord",val:"pim_loom#4821"},
-    {k:"ctLine",val:"@loomlight.dev"},
-    {k:"ctX",val:"@loomlightgame"}
   ];
   const MORE = [
     {title:"HydroPulse Soil Node",author:"Mint & Khao",updEn:"2 days ago",updTh:"2 วันที่แล้ว",cat:"iot",catEn:"IoT",catTh:"IoT",rank:"rank-diamond.png",rankEn:"Diamond",rankTh:"ไดมอนด์",art:5},
@@ -1290,21 +1270,12 @@ body.drawer-open .drawer{transform:translateX(0)}
     $("#teamList").innerHTML = TEAM.map(m =>
       `<div class="tm"><span class="av" style="background:hsl(${m.hue} 58% 42%)">${initials(m.name)}</span><div><b>${m.name}</b><small>${lang==="th"?m.roleTh:m.roleEn}</small></div></div>`
     ).join("");
-    $("#ctList").innerHTML = CONTACTS.map(c =>
-      `<div class="ct-row"><div class="ct-row__t"><small>${t(c.k)}</small><span>${c.val}</span></div><button type="button" class="cp" data-cp="${c.val}">${t("copy")}</button></div>`
-    ).join("");
     $("#descBody").innerHTML = t("descHtml");
     $("#moreGrid").innerHTML = MORE.map(p =>
       `<a class="pc" href="#top"><span class="pc__pic"><canvas width="480" height="270" data-art="${p.art}" aria-hidden="true"></canvas>${p.img?`<img src="${p.img}" alt="" width="480" height="270" loading="lazy" decoding="async" onerror="this.remove()">`:""}</span><span class="pc__row"><span class="pc__rk"><img src="../../web/public/img/${p.rank}" width="16" height="16" alt="${lang==="th"?p.rankTh:p.rankEn}" onerror="this.style.display='none'"></span><h3 class="pc__name">${p.title}</h3><span class="tag tag--${p.cat}">${lang==="th"?p.catTh:p.catEn}</span></span><span class="pc__meta"><span>${p.author}</span><span class="pc__upd">${lang==="th"?p.updTh:p.updEn}</span></span></a>`
     ).join("");
     document.querySelectorAll("#moreGrid canvas").forEach(c => drawScene(c, +c.dataset.art, draft.acc));
   }
-  $("#ctList").addEventListener("click", e => {
-    const b = e.target.closest(".cp"); if (!b) return;
-    navigator.clipboard?.writeText(b.dataset.cp).catch(()=>{});
-    b.textContent = t("copied"); b.classList.add("is-ok"); toastKey("copied", b.dataset.cp);
-    setTimeout(() => { b.textContent = t("copy"); b.classList.remove("is-ok"); }, 1400);
-  });
   $("#descBody").addEventListener("click", e => {
     const sp = e.target.closest(".spoiler"); if (sp) sp.classList.toggle("is-open");
   });
