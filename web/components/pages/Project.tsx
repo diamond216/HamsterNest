@@ -113,6 +113,28 @@ function resolveSource(w: Work): { label: string; meta?: string } | null {
   return null;
 }
 
+function linkBrandFor(url: string, label: string): string {
+  const host = (() => {
+    try {
+      return new URL(url).hostname.toLowerCase();
+    } catch {
+      return "";
+    }
+  })();
+  const lbl = label.toLowerCase();
+  if (host.includes("itch.io") || lbl.includes("itch")) return "itch";
+  if (host.includes("steampowered.com") || host.includes("steamcommunity.com") || lbl.includes("steam")) return "steam";
+  if (host.includes("github.com") || lbl.includes("github")) return "github";
+  if (host.includes("youtube.com") || host.includes("youtu.be") || lbl.includes("youtube")) return "youtube";
+  if (host.includes("discord.gg") || host.includes("discord.com") || lbl.includes("discord")) return "discord";
+  if (host.includes("line.me") || lbl === "line") return "line";
+  if (host.includes("x.com") || host.includes("twitter.com") || lbl === "x" || lbl.includes("twitter")) return "x";
+  if (host.includes("figma.com") || lbl.includes("figma")) return "figma";
+  if (host.includes("play.google.com") || lbl.includes("google play")) return "play";
+  if (host.includes("apps.apple.com") || lbl.includes("app store")) return "appstore";
+  return "";
+}
+
 const renderFrame = (w: Work, frame: number) => {
   if (w.id === "re-slash" && frame === 0) {
     return `<img src="${asset("/hero/reslash/reslash-1920.jpg")}" alt="${esc(w.name)}" style="width:100%;height:100%;object-fit:cover;display:block">`;
@@ -212,9 +234,11 @@ function markup(w: Work, c: Ctx) {
     return acc;
   }, []);
   const linksHtml = validLinks.length
-    ? `<section class="box links-box"><h2>${esc(t("Links"))}</h2><div class="cta-stack">${validLinks.map((lk, i) =>
-        `<a class="btn ${i === 0 ? "btn--acc" : "btn--line"}" href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer">${lk.brand && lk.brand.path ? brandIcon(lk.brand) : ic("link")}<span class="btn-lbl">${esc(lk.label)}</span>${i > 0 ? `<span class="btn-meta">${esc(lk.host)}</span>` : ""}</a>`
-      ).join("")}</div></section>`
+    ? `<section class="box links-box"><h2>${esc(t("Links"))}</h2><div class="cta-stack">${validLinks.map((lk, i) => {
+        const brandKey = linkBrandFor(lk.url, lk.label);
+        const brandAttr = brandKey ? ` data-link-brand="${brandKey}"` : "";
+        return `<a class="btn ${i === 0 ? "btn--acc" : "btn--line"} pj-link-btn"${brandAttr} href="${esc(lk.url)}" target="_blank" rel="noopener noreferrer">${lk.brand && lk.brand.path ? brandIcon(lk.brand) : ic("link")}<span class="btn-lbl">${esc(lk.label)}</span>${i > 0 ? `<span class="btn-meta">${esc(lk.host)}</span>` : ""}</a>`;
+      }).join("")}</div></section>`
     : "";
 
   // 9. Source (event / course / origin)

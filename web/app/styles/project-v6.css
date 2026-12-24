@@ -420,6 +420,41 @@ html.theme-swap .pj-v6 *::after {
   background: var(--pj-raised2);
 }
 
+/* Auto-colored brand link buttons (all >=4.5:1 contrast with #FFFFFF) */
+.pj-v6 .pj-link-btn {
+  transition: filter 140ms var(--pj-ease), background-color 140ms var(--pj-ease), transform 120ms var(--pj-ease);
+}
+
+.pj-v6 .pj-link-btn:active {
+  transform: scale(.97);
+}
+
+.pj-v6 .pj-link-btn[data-link-brand] {
+  color: #FFFFFF !important;
+}
+
+.pj-v6 .pj-link-btn[data-link-brand]:hover {
+  filter: brightness(1.08);
+}
+
+.pj-v6 .pj-link-btn[data-link-brand] .btn-meta {
+  color: rgba(255, 255, 255, .82);
+}
+
+.pj-v6 .pj-link-btn[data-link-brand="itch"] { background: #D13447; }
+.pj-v6 .pj-link-btn[data-link-brand="steam"] { background: #1F5B8F; }
+.pj-v6 .pj-link-btn[data-link-brand="github"] { background: #24292F; }
+.pj-v6 .pj-link-btn[data-link-brand="youtube"] { background: #C41616; }
+.pj-v6 .pj-link-btn[data-link-brand="discord"] { background: #4752C4; }
+.pj-v6 .pj-link-btn[data-link-brand="line"] { background: #068A3E; }
+.pj-v6 .pj-link-btn[data-link-brand="x"] { background: #14171A; }
+.pj-v6 .pj-link-btn[data-link-brand="figma"] { background: #6A35D9; }
+.pj-v6 .pj-link-btn[data-link-brand="play"] { background: #157A54; }
+.pj-v6 .pj-link-btn[data-link-brand="appstore"] { background: #1463C9; }
+
+:root[data-theme="dark"] .pj-v6 .pj-link-btn[data-link-brand="github"] { background: #30363D; }
+:root[data-theme="dark"] .pj-v6 .pj-link-btn[data-link-brand="x"] { background: #2B3036; }
+
 .pj-d-file {
   position: relative;
   display: inline-flex;
@@ -637,7 +672,10 @@ html.theme-swap .pj-v6 *::after {
   .pj-owner-actions { display: none; }
   .pj-manage-wrap { display: inline-flex; }
   .pj-manage-trig { min-height: 44px; min-width: 44px; padding: 0 12px; }
-  .pj-back { min-height: 44px; }
+  .pj-back,
+  .pj-v6 .backl,
+  .pj-v6 .pj-link-btn { min-height: 44px; }
+  .pj-v6 .backl { display: inline-flex; align-items: center; }
   .pj-title { font-size: calc(26px * var(--pj-hscale)); }
   .pj-drawer {
     left: 0;
