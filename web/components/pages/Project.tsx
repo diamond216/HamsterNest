@@ -66,6 +66,13 @@ function face(name: string, c: Ctx) {
 }
 
 function previewFor(box: HTMLElement, work: Work): Preview {
+  if (work.id === "re-slash" && !work.video) {
+    return {
+      start: () => Promise.resolve(false),
+      stop: () => {},
+      progress: () => 0,
+    };
+  }
   if (work.video) {
     const v = Object.assign(document.createElement("video"), { src: work.video, muted: true, loop: true, playsInline: true, preload: "none", className: "pv" });
     box.appendChild(v);

@@ -136,7 +136,21 @@ html.theme-swap .pj-v6 *::after {
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
-  margin-bottom: 6px;
+  min-height: 36px;
+  margin-bottom: -36px;
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.pj-topbar > * {
+  pointer-events: auto;
+}
+
+.pj-v6 .back-row {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
 }
 
 .pj-back {
@@ -375,13 +389,24 @@ html.theme-swap .pj-v6 *::after {
 }
 
 /* Remove legacy 4-sided borders inside .pj-v6 */
+.pj-v6 .btn,
 .pj-v6 .btn--line,
+.pj-v6 .box,
+.pj-v6 .src-link,
+.pj-v6 .crow,
+.pj-v6 .tm,
 .pj-v6 .cp,
 .pj-v6 .pc,
 .pj-v6 .src-box,
 .pj-v6 .cbox,
 .pj-v6 .links-box,
+.pj-v6 .meta-strip,
+.pj-v6 .tag,
+.pj-v6 .desc-sec,
+.pj-v6 .more-sec,
 .pj-v6 .gal,
+.pj-v6 .gal__nav,
+.pj-v6 .gal__play,
 .pj-v6 .thumbs-v2 button {
   border: 0 !important;
 }
