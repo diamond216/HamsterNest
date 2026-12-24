@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 export type SelectOption = {
   id: string;
@@ -51,6 +51,7 @@ export default function SelectDropdown({
   const [query, setQuery] = useState("");
   const [activeIdx, setActiveIdx] = useState(0);
 
+  const instanceId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const trigRef = useRef<HTMLButtonElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -80,15 +81,27 @@ export default function SelectDropdown({
   }, [groups, value]);
 
   useEffect(() => {
+    const onOtherOpen = (ev: Event) => {
+      const ce = ev as CustomEvent<string>;
+      if (ce.detail !== instanceId) {
+        setOpen(false);
+        setQuery("");
+      }
+    };
+    window.addEventListener("hn:dropdown-open", onOtherOpen);
+    return () => window.removeEventListener("hn:dropdown-open", onOtherOpen);
+  }, [instanceId]);
+
+  useEffect(() => {
     if (!open) return;
-    const onDocDown = (ev: MouseEvent) => {
+    const onDocDown = (ev: Event) => {
       if (rootRef.current && !rootRef.current.contains(ev.target as Node)) {
         setOpen(false);
         setQuery("");
       }
     };
-    document.addEventListener("mousedown", onDocDown);
-    return () => document.removeEventListener("mousedown", onDocDown);
+    document.addEventListener("pointerdown", onDocDown, true);
+    return () => document.removeEventListener("pointerdown", onDocDown, true);
   }, [open]);
 
   useEffect(() => {
@@ -146,6 +159,7 @@ export default function SelectDropdown({
         onClick={() => {
           setOpen((prev) => {
             if (!prev) {
+              window.dispatchEvent(new CustomEvent("hn:dropdown-open", { detail: instanceId }));
               const idx = flatItems.findIndex((it) => it.id === value);
               setActiveIdx(Math.max(0, idx));
               setQuery("");

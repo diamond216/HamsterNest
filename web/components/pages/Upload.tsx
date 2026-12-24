@@ -254,14 +254,23 @@ export default function Upload() {
   const flatCategories = useMemo(() => CATEGORY_GROUPS.flatMap((g) => g.items), []);
 
   useEffect(() => {
+    const onOtherOpen = (ev: Event) => {
+      const ce = ev as CustomEvent<string>;
+      if (ce.detail !== "origin") setOrgOpen(false);
+    };
+    window.addEventListener("hn:dropdown-open", onOtherOpen);
+    return () => window.removeEventListener("hn:dropdown-open", onOtherOpen);
+  }, []);
+
+  useEffect(() => {
     if (!orgOpen) return;
-    const onDown = (ev: PointerEvent) => {
+    const onDown = (ev: Event) => {
       if (orgFieldRef.current && !orgFieldRef.current.contains(ev.target as Node)) {
         setOrgOpen(false);
       }
     };
-    document.addEventListener("pointerdown", onDown);
-    return () => document.removeEventListener("pointerdown", onDown);
+    document.addEventListener("pointerdown", onDown, true);
+    return () => document.removeEventListener("pointerdown", onDown, true);
   }, [orgOpen]);
 
   const handleCategoryChange = (nextCat: string) => {
@@ -744,8 +753,8 @@ export default function Upload() {
                               />
                             </label>
                             <p className="up-drop-spec">
-                              <span>{lang === "th" ? "JPG, PNG, WebP, GIF · สูงสุด 2 MB" : "JPG, PNG, WebP, GIF · 2 MB"}</span>
-                              <span>{lang === "th" ? "MP4, MOV, WebM · สูงสุด 30 MB" : "MP4, MOV, WebM · 30 MB"}</span>
+                              <span>{lang === "th" ? "JPG, PNG, WebP, GIF (สูงสุด 2 MB)" : "JPG, PNG, WebP, GIF (2 MB)"}</span>
+                              <span>{lang === "th" ? "MP4, MOV, WebM (สูงสุด 30 MB)" : "MP4, MOV, WebM (30 MB)"}</span>
                             </p>
                             <span className="up-drop-kbd">{lang === "th" ? "หรือวางรูปจากคลิปบอร์ด" : "or paste an image"}</span>
                           </div>
@@ -1106,7 +1115,10 @@ export default function Upload() {
                       aria-labelledby="up-category-lbl"
                       onClick={() => {
                         setOrgOpen((open) => {
-                          if (!open) setOrgIdx(Math.max(0, flatCategories.findIndex((it) => it.id === form.category)));
+                          if (!open) {
+                            window.dispatchEvent(new CustomEvent("hn:dropdown-open", { detail: "origin" }));
+                            setOrgIdx(Math.max(0, flatCategories.findIndex((it) => it.id === form.category)));
+                          }
                           return !open;
                         });
                       }}
@@ -1433,8 +1445,8 @@ export default function Upload() {
                   <span className="up-disc__r">
                     <span className="up-stat-chip">
                       {form.members.length === 0
-                        ? `${lang === "th" ? "เดี่ยว" : "Solo"} · 1/20`
-                        : `${form.teamName.trim() || copy.secTeam} · ${teamTotal}/20`}
+                        ? `${lang === "th" ? "เดี่ยว" : "Solo"} (1/20)`
+                        : `${form.teamName.trim() || copy.secTeam} (${teamTotal}/20)`}
                     </span>
                     <ChevIcon />
                   </span>

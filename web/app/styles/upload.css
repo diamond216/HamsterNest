@@ -1070,7 +1070,14 @@ html.theme-swap .up-page *::after {
 }
 
 .up-disc[open] .up-disc__body {
-  animation: up-disc-in 180ms var(--up-ease) both;
+  animation: up-disc-in 180ms var(--up-ease);
+}
+
+.up-sec:has(.up-org-pop),
+.up-disc:has(.up-org-pop),
+.up-disc__body:has(.up-org-pop) {
+  position: relative;
+  z-index: 40;
 }
 
 @keyframes up-disc-in {
