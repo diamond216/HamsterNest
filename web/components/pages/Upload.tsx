@@ -63,6 +63,8 @@ export default function Upload() {
 
   const [form, setForm] = useState<UploadForm>(() => createEmptyUploadForm());
   const [stageView, setStageView] = useState<"cover" | "video">("cover");
+  const [activeSlot, setActiveSlot] = useState<"cover" | "video" | number>("cover");
+  const [capFocus, setCapFocus] = useState<"title" | "tag" | null>(null);
   const [pvOpen, setPvOpen] = useState(false);
   const [pvSlide, setPvSlide] = useState(0);
   const [ticketPop, setTicketPop] = useState(0);
@@ -275,6 +277,61 @@ export default function Upload() {
     setAutoSubtitle(nextAutoSub);
     clearError("category");
     clearError("subtitle");
+  };
+
+  const handleAnyFiles = (files: FileList | null) => {
+    if (!files?.length) return;
+    let hasCover = !!form.cover;
+    let galCount = form.images.length;
+    for (const file of Array.from(files)) {
+      const isVid = file.type.startsWith("video/") || /\.(mp4|webm|mov|m4v|avi|mkv)$/i.test(file.name);
+      const isImg = file.type.startsWith("image/") || /\.(jpe?g|png|webp|gif)$/i.test(file.name);
+      if (isVid) {
+        const err = validateVideoFile(file, copy);
+        if (err) {
+          setErrors((prev) => ({ ...prev, video: err }));
+          continue;
+        }
+        clearError("video");
+        const url = trackUrl(URL.createObjectURL(file));
+        setForm((f) => {
+          if (f.video) {
+            revokeUrl(f.video.url);
+            revokeUrl(f.video.poster);
+          }
+          return { ...f, video: { name: file.name, size: file.size, type: file.type, url, synthetic: false } };
+        });
+        setActiveSlot("video");
+        setStageView("video");
+      } else if (isImg) {
+        const err = validateImageFile(file, copy);
+        if (err) {
+          setErrors((prev) => ({ ...prev, [!hasCover ? "cover" : "images"]: err }));
+          continue;
+        }
+        if (!hasCover) {
+          hasCover = true;
+          clearError("cover");
+          const url = trackUrl(URL.createObjectURL(file));
+          setForm((f) => {
+            if (f.cover) revokeUrl(f.cover.url);
+            return { ...f, cover: { name: file.name, size: file.size, type: file.type, url } };
+          });
+          setActiveSlot("cover");
+          setStageView("cover");
+        } else if (galCount < MAX_GALLERY) {
+          galCount += 1;
+          clearError("images");
+          const url = trackUrl(URL.createObjectURL(file));
+          setForm((f) => ({
+            ...f,
+            images: [...f.images, { name: file.name, size: file.size, type: file.type, url }],
+          }));
+        } else {
+          setErrors((prev) => ({ ...prev, images: copy.errGalMax }));
+        }
+      }
+    }
   };
 
   const handleCoverFiles = (files: FileList | null) => {
@@ -614,199 +671,300 @@ export default function Upload() {
             </div>
 
             <section className="up-stage">
-              <div className="up-media-col">
-                <div className={`up-fl${errors.cover ? " is-err" : ""}`}>
-                  <div
-                    className={`up-card-stage${!form.cover && !showVideoOnStage ? " is-empty" : ""}${dragOver === "cover" ? " is-over" : ""}`}
-                    onDragEnter={(e) => { e.preventDefault(); setDragOver("cover"); }}
-                    onDragOver={(e) => { e.preventDefault(); setDragOver("cover"); }}
-                    onDragLeave={(e) => { e.preventDefault(); setDragOver(null); }}
-                    onDrop={(e) => { e.preventDefault(); setDragOver(null); handleCoverFiles(e.dataTransfer.files); }}
-                  >
-                    <span className="up-crop up-crop--tl" aria-hidden="true" />
-                    <span className="up-crop up-crop--tr" aria-hidden="true" />
-                    <span className="up-crop up-crop--bl" aria-hidden="true" />
-                    <span className="up-crop up-crop--br" aria-hidden="true" />
-                    <span
-                      key={ticketPop}
-                      className={`up-ticket${ticketPop > 0 ? " is-pop" : ""}`}
-                      data-genre={activeRoom}
-                    >
-                      {genreLabel(activeRoom)}
-                    </span>
-                    {showVideoOnStage && form.video ? (
-                      form.video.synthetic && form.video.poster ? (
-                        <img src={form.video.poster} alt="Video clip" />
-                      ) : (
-                        <video src={form.video.url} controls muted playsInline />
-                      )
-                    ) : form.cover ? (
-                      <img src={form.cover.url} alt="Project cover" />
-                    ) : (
-                      <>
-                        <input
-                          className="up-drop-cover-in"
-                          type="file"
-                          accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif"
-                          aria-label={copy.dropCover}
-                          onChange={(e) => { handleCoverFiles(e.target.files); e.target.value = ""; }}
-                        />
-                        <div className="up-drop-prompt">
-                          <b>{copy.dropCover}</b>
-                          <span>{copy.dropCoverSub}</span>
-                        </div>
-                      </>
-                    )}
-                    {form.cover && (
-                      <div className="up-stage-bar">
-                        <label className="up-stage-pill">
-                          {copy.replaceCover}
-                          <input
-                            type="file"
-                            accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif"
-                            onChange={(e) => { handleCoverFiles(e.target.files); e.target.value = ""; }}
-                          />
-                        </label>
-                        {form.video && (
-                          <button
-                            type="button"
-                            className="up-stage-pill up-stage-pill--acc"
-                            onClick={() => setStageView((v) => (v === "video" ? "cover" : "video"))}
-                          >
-                            {showVideoOnStage ? copy.showCover : copy.watchClip}
-                          </button>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                  {errors.cover && <p className="up-ferr">{errors.cover}</p>}
-                </div>
+              <div
+                className="up-media-col"
+                onPaste={(e) => {
+                  const files = e.clipboardData?.files;
+                  if (files?.length) {
+                    e.preventDefault();
+                    handleAnyFiles(files);
+                  }
+                }}
+              >
+                {(() => {
+                  const isFrameSlot = typeof activeSlot === "number" && !!form.images[activeSlot];
+                  const isVideoSlot = activeSlot === "video" && !!form.video;
+                  const isCoverSlot = activeSlot === "cover" && !!form.cover;
+                  const stageFilled = isFrameSlot || isVideoSlot || isCoverSlot || !!form.cover || !!form.video;
+                  const currentMedia = isFrameSlot
+                    ? form.images[activeSlot as number]
+                    : isVideoSlot
+                      ? form.video
+                      : form.cover || form.video;
+                  const showingVideo = (isVideoSlot || (!isCoverSlot && !isFrameSlot && !form.cover && !!form.video));
 
-                <div className={`up-fl${errors.video ? " is-err" : ""}`}>
-                  <div
-                    className={`up-vid-row${!form.video ? " is-empty" : ""}${dragOver === "video" ? " is-over" : ""}`}
-                    onDragEnter={(e) => { e.preventDefault(); setDragOver("video"); }}
-                    onDragOver={(e) => { e.preventDefault(); setDragOver("video"); }}
-                    onDragLeave={(e) => { e.preventDefault(); setDragOver(null); }}
-                    onDrop={(e) => { e.preventDefault(); setDragOver(null); handleVideoFiles(e.dataTransfer.files); }}
-                  >
-                    {!form.video && (
-                      <input
-                        className="up-vid-row__in"
-                        type="file"
-                        accept="video/mp4,video/webm,video/quicktime,video/x-msvideo,video/x-matroska,video/x-m4v,.mp4,.webm,.mov,.m4v,.avi,.mkv"
-                        aria-label={copy.addVideo}
-                        onChange={(e) => { handleVideoFiles(e.target.files); e.target.value = ""; }}
-                      />
-                    )}
-                    <div className="up-vid-row__l">
-                      <b>
-                        {form.video ? (
-                          form.video.name
-                        ) : (
-                          <>
-                            {copy.addVideo}
-                            <span className="up-req">*</span>
-                          </>
-                        )}
-                      </b>
-                      <span>{form.video ? fmtBytes(form.video.size) : copy.videoSpec}</span>
-                    </div>
-                    {form.video && (
-                      <div className="up-vid-row__acts">
-                        <button
-                          type="button"
-                          className="up-pill-btn"
-                          style={{ height: 28 }}
-                          onClick={() => {
-                            if (form.video) {
-                              revokeUrl(form.video.url);
-                              revokeUrl(form.video.poster);
-                            }
-                            setForm((f) => ({ ...f, video: null }));
-                            setStageView("cover");
-                          }}
-                        >
-                          {copy.remove}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                  {errors.video && <p className="up-ferr">{errors.video}</p>}
-                </div>
-
-                <div className={`up-fl${errors.images ? " is-err" : ""}`}>
-                  <div className="up-gal-head">
-                    <span>{copy.galleryLbl}</span>
-                    <span>{form.images.length}/5 · 2 MB</span>
-                  </div>
-                  <div className="up-strip">
-                    {form.images.map((im, i) => (
-                      <div key={`${im.url}-${i}`} className="up-strip-item">
-                        <img src={im.url} alt={`Gallery ${i + 1}`} />
-                        <div className="up-strip-ctl">
-                          <button
-                            type="button"
-                            disabled={i === 0}
-                            aria-label={copy.moveLeft}
-                            onClick={() =>
-                              setForm((f) => {
-                                const next = [...f.images];
-                                [next[i - 1], next[i]] = [next[i], next[i - 1]];
-                                return { ...f, images: next };
-                              })
-                            }
-                          >
-                            ←
-                          </button>
-                          <button
-                            type="button"
-                            disabled={i === form.images.length - 1}
-                            aria-label={copy.moveRight}
-                            onClick={() =>
-                              setForm((f) => {
-                                const next = [...f.images];
-                                [next[i + 1], next[i]] = [next[i], next[i + 1]];
-                                return { ...f, images: next };
-                              })
-                            }
-                          >
-                            →
-                          </button>
-                          <button
-                            type="button"
-                            aria-label={copy.remove}
-                            onClick={() => {
-                              revokeUrl(im.url);
-                              setForm((f) => ({ ...f, images: f.images.filter((_, j) => j !== i) }));
-                              clearError("images");
-                            }}
-                          >
-                            ×
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                    {emptySlots > 0 && (
-                      <label
-                        className={`up-strip-add${dragOver === "gallery" ? " is-over" : ""}`}
-                        onDragEnter={(e) => { e.preventDefault(); setDragOver("gallery"); }}
-                        onDragOver={(e) => { e.preventDefault(); setDragOver("gallery"); }}
+                  return (
+                    <div className={`up-fl${errors.cover || errors.video ? " is-err" : ""}`}>
+                      <div
+                        className={`up-card-stage up-unified-stage${!stageFilled ? " is-empty" : ""}${dragOver === "cover" ? " is-over" : ""}`}
+                        onDragEnter={(e) => { e.preventDefault(); setDragOver("cover"); }}
+                        onDragOver={(e) => { e.preventDefault(); setDragOver("cover"); }}
                         onDragLeave={(e) => { e.preventDefault(); setDragOver(null); }}
-                        onDrop={(e) => { e.preventDefault(); setDragOver(null); handleGalleryFiles(e.dataTransfer.files); }}
+                        onDrop={(e) => { e.preventDefault(); setDragOver(null); handleAnyFiles(e.dataTransfer.files); }}
                       >
-                        <input
-                          type="file"
-                          multiple
-                          accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif"
-                          onChange={(e) => { handleGalleryFiles(e.target.files); e.target.value = ""; }}
-                        />
-                        <span>{copy.addFrame}</span>
-                      </label>
-                    )}
-                  </div>
-                  {errors.images && <p className="up-ferr">{errors.images}</p>}
-                </div>
+                        <span className="up-crop up-crop--tl" aria-hidden="true" />
+                        <span className="up-crop up-crop--tr" aria-hidden="true" />
+                        <span className="up-crop up-crop--bl" aria-hidden="true" />
+                        <span className="up-crop up-crop--br" aria-hidden="true" />
+                        <span
+                          key={ticketPop}
+                          className={`up-ticket${ticketPop > 0 ? " is-pop" : ""}`}
+                          data-genre={activeRoom}
+                        >
+                          {genreLabel(activeRoom)}
+                        </span>
+
+                        {showingVideo && form.video ? (
+                          form.video.synthetic && form.video.poster ? (
+                            <img src={form.video.poster} alt={form.video.name} />
+                          ) : (
+                            <video src={form.video.url} controls muted playsInline />
+                          )
+                        ) : currentMedia ? (
+                          <img src={currentMedia.url} alt={currentMedia.name || "Project media"} />
+                        ) : (
+                          <div className="up-drop-empty">
+                            <h2>{lang === "th" ? "วางภาพปก วิดีโอ และภาพแกลเลอรี" : "Drop your cover, video and frames"}</h2>
+                            <label className="up-drop-pick">
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                                <path d="M12 19V5M5 12l7-7 7 7" />
+                              </svg>
+                              <span>{lang === "th" ? "เลือกไฟล์" : "Choose files"}</span>
+                              <input
+                                type="file"
+                                multiple
+                                accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,.jpg,.jpeg,.png,.webp,.gif,.mp4,.mov,.webm"
+                                onChange={(e) => { handleAnyFiles(e.target.files); e.target.value = ""; }}
+                              />
+                            </label>
+                            <p className="up-drop-spec">
+                              <span>{lang === "th" ? "JPG, PNG, WebP, GIF · สูงสุด 2 MB" : "JPG, PNG, WebP, GIF · 2 MB"}</span>
+                              <span>{lang === "th" ? "MP4, MOV, WebM · สูงสุด 30 MB" : "MP4, MOV, WebM · 30 MB"}</span>
+                            </p>
+                            <span className="up-drop-kbd">{lang === "th" ? "หรือวางรูปจากคลิปบอร์ด" : "or paste an image"}</span>
+                          </div>
+                        )}
+
+                        {stageFilled && currentMedia && (
+                          <div className="up-stage-filebar">
+                            <span className="up-stage-filebar__info">
+                              <span className="up-stage-filebar__name">{currentMedia.name}</span>
+                              <span className="up-stage-filebar__sz">{fmtBytes(currentMedia.size)}</span>
+                            </span>
+                            <div className="up-stage-filebar__btns">
+                              {isFrameSlot ? (
+                                <>
+                                  <button
+                                    type="button"
+                                    className="is-main"
+                                    onClick={() => {
+                                      const idx = activeSlot as number;
+                                      const picked = form.images[idx];
+                                      if (!picked) return;
+                                      setForm((f) => {
+                                        const nextImgs = [...f.images];
+                                        if (f.cover) nextImgs[idx] = f.cover;
+                                        else nextImgs.splice(idx, 1);
+                                        return { ...f, cover: picked, images: nextImgs };
+                                      });
+                                      setActiveSlot("cover");
+                                      setStageView("cover");
+                                    }}
+                                  >
+                                    {lang === "th" ? "ใช้เป็นภาพปก" : "Make cover"}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      const idx = activeSlot as number;
+                                      revokeUrl(form.images[idx]?.url);
+                                      setForm((f) => ({ ...f, images: f.images.filter((_, j) => j !== idx) }));
+                                      setActiveSlot("cover");
+                                    }}
+                                  >
+                                    {copy.remove}
+                                  </button>
+                                </>
+                              ) : (
+                                <>
+                                  <label className="up-stage-filebar__lbl is-main">
+                                    <span>{lang === "th" ? "เปลี่ยน" : "Replace"}</span>
+                                    <input
+                                      type="file"
+                                      accept={showingVideo
+                                        ? "video/mp4,video/webm,video/quicktime,video/x-msvideo,video/x-matroska,video/x-m4v,.mp4,.webm,.mov,.m4v,.avi,.mkv"
+                                        : "image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif"}
+                                      onChange={(e) => {
+                                        if (showingVideo) handleVideoFiles(e.target.files);
+                                        else handleCoverFiles(e.target.files);
+                                        e.target.value = "";
+                                      }}
+                                    />
+                                  </label>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      if (showingVideo && form.video) {
+                                        revokeUrl(form.video.url);
+                                        revokeUrl(form.video.poster);
+                                        setForm((f) => ({ ...f, video: null }));
+                                        setActiveSlot("cover");
+                                        setStageView("cover");
+                                      } else if (form.cover) {
+                                        revokeUrl(form.cover.url);
+                                        setForm((f) => ({ ...f, cover: null }));
+                                        setActiveSlot(form.video ? "video" : "cover");
+                                      }
+                                    }}
+                                  >
+                                    {copy.remove}
+                                  </button>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="up-tray">
+                        <div className="up-tray-grp">
+                          <span className="up-tray-lbl">{lang === "th" ? "จำเป็น" : "Needed"}</span>
+                          <div className="up-tray-row">
+                            <button
+                              type="button"
+                              className={`up-slot${activeSlot === "cover" ? " is-sel" : ""}${errors.cover ? " is-err" : ""}`}
+                              onClick={() => {
+                                if (form.cover) {
+                                  setActiveSlot("cover");
+                                  setStageView("cover");
+                                } else {
+                                  const inp = document.createElement("input");
+                                  inp.type = "file";
+                                  inp.accept = "image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif";
+                                  inp.onchange = () => handleCoverFiles(inp.files);
+                                  inp.click();
+                                }
+                              }}
+                              onDragOver={(e) => e.preventDefault()}
+                              onDrop={(e) => {
+                                e.preventDefault();
+                                handleCoverFiles(e.dataTransfer.files);
+                              }}
+                            >
+                              {form.cover ? (
+                                <>
+                                  <img src={form.cover.url} alt="" />
+                                  <span className="up-slot__tag">{lang === "th" ? "ปก" : "Cover"}</span>
+                                </>
+                              ) : (
+                                <span>{lang === "th" ? "ปก" : "Cover"}<span className="up-req">*</span></span>
+                              )}
+                            </button>
+
+                            <button
+                              type="button"
+                              className={`up-slot${activeSlot === "video" ? " is-sel" : ""}${errors.video ? " is-err" : ""}`}
+                              onClick={() => {
+                                if (form.video) {
+                                  setActiveSlot("video");
+                                  setStageView("video");
+                                } else {
+                                  const inp = document.createElement("input");
+                                  inp.type = "file";
+                                  inp.accept = "video/mp4,video/webm,video/quicktime,video/x-msvideo,video/x-matroska,video/x-m4v,.mp4,.webm,.mov,.m4v,.avi,.mkv";
+                                  inp.onchange = () => handleVideoFiles(inp.files);
+                                  inp.click();
+                                }
+                              }}
+                              onDragOver={(e) => e.preventDefault()}
+                              onDrop={(e) => {
+                                e.preventDefault();
+                                handleVideoFiles(e.dataTransfer.files);
+                              }}
+                            >
+                              {form.video ? (
+                                <>
+                                  {form.video.poster && <img src={form.video.poster} alt="" />}
+                                  <span className="up-slot__tag">{lang === "th" ? "วิดีโอ" : "Video"}</span>
+                                </>
+                              ) : (
+                                <span>{lang === "th" ? "วิดีโอ" : "Video"}<span className="up-req">*</span></span>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="up-tray-grp up-tray-grp--frames">
+                          <span className="up-tray-lbl">
+                            <span>{lang === "th" ? "แกลเลอรี" : "Gallery"}</span>
+                            <span className="up-mono">{form.images.length}/{MAX_GALLERY}</span>
+                          </span>
+                          <div className="up-tray-row">
+                            {form.images.map((im, i) => (
+                              <button
+                                key={`${im.url}-${i}`}
+                                type="button"
+                                className={`up-slot${activeSlot === i ? " is-sel" : ""}`}
+                                aria-label={`Gallery frame ${i + 1}`}
+                                onClick={() => {
+                                  setActiveSlot(i);
+                                  setStageView("cover");
+                                }}
+                                onKeyDown={(e) => {
+                                  if (e.key === "ArrowLeft" && i > 0) {
+                                    e.preventDefault();
+                                    setForm((f) => {
+                                      const next = [...f.images];
+                                      [next[i - 1], next[i]] = [next[i], next[i - 1]];
+                                      return { ...f, images: next };
+                                    });
+                                    setActiveSlot(i - 1);
+                                  } else if (e.key === "ArrowRight" && i < form.images.length - 1) {
+                                    e.preventDefault();
+                                    setForm((f) => {
+                                      const next = [...f.images];
+                                      [next[i + 1], next[i]] = [next[i], next[i + 1]];
+                                      return { ...f, images: next };
+                                    });
+                                    setActiveSlot(i + 1);
+                                  } else if (e.key === "Delete" || e.key === "Backspace") {
+                                    e.preventDefault();
+                                    revokeUrl(im.url);
+                                    setForm((f) => ({ ...f, images: f.images.filter((_, j) => j !== i) }));
+                                    setActiveSlot("cover");
+                                  }
+                                }}
+                              >
+                                <img src={im.url} alt="" />
+                              </button>
+                            ))}
+                            {emptySlots > 0 && (
+                              <label
+                                className={`up-slot up-slot--add${dragOver === "gallery" ? " is-over" : ""}`}
+                                onDragEnter={(e) => { e.preventDefault(); setDragOver("gallery"); }}
+                                onDragOver={(e) => { e.preventDefault(); setDragOver("gallery"); }}
+                                onDragLeave={(e) => { e.preventDefault(); setDragOver(null); }}
+                                onDrop={(e) => { e.preventDefault(); setDragOver(null); handleGalleryFiles(e.dataTransfer.files); }}
+                              >
+                                <input
+                                  type="file"
+                                  multiple
+                                  accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif"
+                                  onChange={(e) => { handleGalleryFiles(e.target.files); e.target.value = ""; }}
+                                />
+                                <span>{copy.addFrame}</span>
+                              </label>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      {errors.cover && <p className="up-ferr">{errors.cover}</p>}
+                      {errors.video && <p className="up-ferr">{errors.video}</p>}
+                      {errors.images && <p className="up-ferr">{errors.images}</p>}
+                    </div>
+                  );
+                })()}
               </div>
 
               <div className="up-copy-col">
@@ -831,47 +989,69 @@ export default function Upload() {
                   </div>
                 )}
 
-                <div className="up-caption">
+                <div className={`up-caption${errors.title || errors.shortDescription ? " is-err" : ""}`}>
                   <div className={`up-ed-field up-fl${errors.title ? " is-err" : ""}`}>
-                    <div className="up-ed-meta">
-                      <label htmlFor="up-title">{copy.phTitle}<span className="up-req">*</span></label>
-                      <span className="up-mono">{form.title.length}/120</span>
-                    </div>
                     <input
                       ref={titleRef}
-                      className="up-ed-title"
+                      className="up-ed-title up-ed-title--clean"
                       id="up-title"
                       type="text"
                       maxLength={120}
+                      aria-label={copy.phTitle}
                       value={form.title}
                       placeholder={copy.phTitle}
+                      onFocus={() => setCapFocus("title")}
+                      onBlur={() => setCapFocus((cur) => (cur === "title" ? null : cur))}
                       onChange={(e) => {
                         setForm((f) => ({ ...f, title: e.target.value }));
                         clearError("title");
                       }}
                     />
-                    {errors.title && <p className="up-ferr">{errors.title}</p>}
                   </div>
 
                   <div className={`up-ed-field up-fl${errors.shortDescription ? " is-err" : ""}`}>
-                    <div className="up-ed-meta">
-                      <label htmlFor="up-short">{copy.lblTagline}<span className="up-req">*</span></label>
-                      <span className="up-mono">{form.shortDescription.length}/150</span>
-                    </div>
                     <textarea
-                      className="up-ed-tagline"
+                      className="up-ed-tagline up-ed-tagline--clean"
                       id="up-short"
                       rows={2}
                       maxLength={150}
+                      aria-label={copy.lblTagline}
                       value={form.shortDescription}
                       placeholder={copy.phTagline}
+                      onFocus={() => setCapFocus("tag")}
+                      onBlur={() => setCapFocus((cur) => (cur === "tag" ? null : cur))}
                       onChange={(e) => {
                         setForm((f) => ({ ...f, shortDescription: e.target.value }));
                         clearError("shortDescription");
                       }}
                     />
-                    {errors.shortDescription && <p className="up-ferr">{errors.shortDescription}</p>}
                   </div>
+
+                  <div className="up-cap-meta">
+                    <div className="up-cap-dots">
+                      <span className={errors.title ? "is-err" : form.title.trim() ? "is-ok" : ""}>
+                        <i aria-hidden="true" />
+                        <span>{lang === "th" ? "ชื่อ" : "Title"}</span>
+                      </span>
+                      <span className={errors.shortDescription ? "is-err" : form.shortDescription.trim() ? "is-ok" : ""}>
+                        <i aria-hidden="true" />
+                        <span>{copy.lblTagline}</span>
+                      </span>
+                    </div>
+                    {(capFocus === "title" || form.title.length >= 102) && (
+                      <span className={`up-mono up-cap-cnt${form.title.length >= 120 ? " is-max" : form.title.length >= 102 ? " is-near" : ""}`}>
+                        {form.title.length}/120
+                      </span>
+                    )}
+                    {capFocus !== "title" && (capFocus === "tag" || form.shortDescription.length >= 128) && (
+                      <span className={`up-mono up-cap-cnt${form.shortDescription.length >= 150 ? " is-max" : form.shortDescription.length >= 128 ? " is-near" : ""}`}>
+                        {form.shortDescription.length}/150
+                      </span>
+                    )}
+                  </div>
+                  {(errors.title || errors.shortDescription) && (
+                    <p className="up-ferr">{errors.title || errors.shortDescription}</p>
+                  )}
                 </div>
 
                 <div className={`up-fl${errors.category ? " is-err" : ""}`}>
