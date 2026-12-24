@@ -155,6 +155,25 @@ svg{display:block;flex:none}
   box-shadow:inset 0 0 0 1px var(--chrome-line);
 }
 .edit-btn--ghost:hover{background:var(--chrome-surf2);filter:none}
+.owner-actions{display:inline-flex;align-items:center;gap:8px}
+.manage-wrap{position:relative;display:none}
+.manage-trig{gap:6px}
+.manage-trig .chev{transition:transform 180ms var(--ease)}
+.manage-trig[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.manage-pop{
+  position:absolute;right:0;top:calc(100% + 8px);z-index:85;min-width:168px;
+  padding:6px;border-radius:12px;background:var(--chrome-card);box-shadow:var(--dd-shadow);
+  display:flex;flex-direction:column;gap:2px;animation:ddIn 160ms var(--spring) both;
+}
+.manage-pop[hidden]{display:none!important}
+.manage-item{
+  width:100%;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;
+  border:0;border-radius:8px;background:none;color:var(--chrome-ink);
+  font:500 13.5px/1.2 var(--chrome-f);text-align:left;cursor:pointer;
+  transition:background-color 130ms var(--ease),transform 110ms var(--ease);
+}
+.manage-item:hover{background:var(--chrome-surf)}
+.manage-item:active{transform:scale(.97)}
 :root[data-chrome="light"] .sun,:root:not([data-chrome="light"]) .moon{display:none}
 
 /* Floating exit-preview pill (Visitor mode) */
@@ -322,11 +341,11 @@ h1.p-title{margin:0;font:700 calc(34px * var(--hscale))/1.14 var(--disp);letter-
 /* Right Utility Rail */
 .rail{
   grid-column:2;grid-row:1 / span 2;
-  position:sticky;top:calc(var(--top) + 20px);display:flex;flex-direction:column;gap:20px;
-  padding:22px;border-radius:18px;background:var(--panel);box-shadow:var(--panel-shadow);
+  position:sticky;top:calc(var(--top) + 20px);display:flex;flex-direction:column;gap:16px;
+  padding:20px;border-radius:18px;background:var(--panel);box-shadow:var(--panel-shadow);
   animation:revealUp 340ms var(--ease) 100ms both;
 }
-.r-sec{padding-top:16px;border-top:1px solid var(--line)}
+.r-sec{padding-top:14px;border-top:1px solid var(--line)}
 .r-sec:first-child{padding-top:0;border-top:0}
 .r-sec h3{margin:0 0 10px;font:700 12.5px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;color:var(--t2)}
 .cta{
@@ -499,8 +518,8 @@ body.drawer-open .drawer{transform:translateX(0)}
 /* Toast */
 .toast{
   position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(14px);z-index:90;
-  padding:10px 16px;border-radius:999px;background:var(--t1);color:var(--page);
-  font:600 13px/1 var(--f);opacity:0;pointer-events:none;
+  max-width:calc(100vw - 32px);padding:10px 16px;border-radius:14px;background:var(--chrome-ink);color:var(--chrome-bg);
+  font:600 13px/1.35 var(--chrome-f);text-align:center;opacity:0;pointer-events:none;
   transition:opacity 180ms var(--ease),transform 220ms var(--spring);
 }
 .toast.is-on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -527,9 +546,10 @@ body.drawer-open .drawer{transform:translateX(0)}
   .tb{padding:0 12px;gap:6px}
   .mark{min-height:44px}
   .mark b{display:none}
+  .owner-actions{display:none}
+  .manage-wrap{display:block}
   .lang button,.ibtn,.edit-btn{min-height:44px;min-width:44px}
-  .edit-btn{padding:0 9px;font-size:12px;gap:5px}
-  .edit-btn svg{display:none}
+  .edit-btn{padding:0 12px;font-size:13px;gap:5px}
   .wrap{padding:18px 14px 64px}
   h1.p-title{font-size:calc(27px * var(--hscale))}
   .desc-panel,.rail{padding:18px 16px}
@@ -564,11 +584,23 @@ body.drawer-open .drawer{transform:translateX(0)}
     <b>Hamster Nest</b>
   </a>
   <div class="tb__r">
-    <button type="button" class="edit-btn edit-btn--ghost" id="btnEditGame" data-i="editGame">Edit game</button>
-    <button type="button" class="edit-btn" id="btnEditTheme" aria-expanded="false" aria-controls="drawer">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-      <span data-i="editTheme">Edit theme</span>
-    </button>
+    <div class="owner-actions" id="ownerActions">
+      <button type="button" class="edit-btn edit-btn--ghost" id="btnEditGame" data-i="editGame">Edit game</button>
+      <button type="button" class="edit-btn" id="btnEditTheme" aria-expanded="false" aria-controls="drawer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span data-i="editTheme">Edit theme</span>
+      </button>
+    </div>
+    <div class="manage-wrap" id="manageWrap">
+      <button type="button" class="edit-btn manage-trig" id="btnManage" aria-haspopup="menu" aria-expanded="false" aria-controls="managePop">
+        <span data-i="manage">Manage</span>
+        <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="manage-pop" id="managePop" role="menu" hidden>
+        <button type="button" class="manage-item" id="mEditGame" role="menuitem" data-i="editGame">Edit game</button>
+        <button type="button" class="manage-item" id="mEditTheme" role="menuitem" data-i="editTheme">Edit theme</button>
+      </div>
+    </div>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="th" aria-pressed="false">ไทย</button>
@@ -749,7 +781,7 @@ body.drawer-open .drawer{transform:translateX(0)}
     en:{
       back:"Back to projects",title:"Loomlight",cat:"Game",sub:"Guide a brass lantern across a flooded clocktower before the last bell rings.",
       rank:"Platinum",updated:"Updated Dec 2026",
-      editTheme:"Edit theme",editGame:"Edit game",dwTitle:"Edit theme",exitPv:"Back to editor",modeEdit:"Edit",modeVisit:"Visitor preview",
+      editTheme:"Edit theme",editGame:"Edit game",manage:"Manage",editGameToast:"Opens /upload/?edit=loomlight in the live app",dwTitle:"Edit theme",exitPv:"Back to editor",modeEdit:"Edit",modeVisit:"Visitor preview",
       secColors:"Colors",secBg:"Background & banner",secFont:"Font & size",
       cPage:"Page background",cCard:"Panel surface",cT1:"Text ink",cT2:"Secondary ink",cAcc:"Accent & links",cAlpha:"Panel opacity",
       patStr:"Pattern strength",gradLbl:"Accent glow",glowOn:"On",bgRepeatLbl:"Image fit",optCover:"Cover",optTile:"Tile",bgScroll:"Scroll",optScroll:"Scroll",optFixed:"Fixed",bgUpload:"Upload BG image",clear:"Clear",
@@ -781,7 +813,7 @@ body.drawer-open .drawer{transform:translateX(0)}
     th:{
       back:"กลับไปหน้ารวมผลงาน",title:"Loomlight",cat:"เกม",sub:"พาโคมทองเหลืองข้ามหอนาฬิกาที่ถูกน้ำท่วมก่อนเสียงระฆังสุดท้ายจะดัง",
       rank:"แพลทินัม",updated:"อัปเดต ธ.ค. 2026",
-      editTheme:"แต่งธีม",editGame:"แก้ไขเกม",dwTitle:"แต่งธีมหน้าผลงาน",exitPv:"กลับไปแก้ไข",modeEdit:"แก้ไข",modeVisit:"ดูแบบผู้เยี่ยมชม",
+      editTheme:"แต่งธีม",editGame:"แก้ไขเกม",manage:"จัดการ",editGameToast:"เปิดหน้า /upload/?edit=loomlight ในระบบจริง",dwTitle:"แต่งธีมหน้าผลงาน",exitPv:"กลับไปแก้ไข",modeEdit:"แก้ไข",modeVisit:"ดูแบบผู้เยี่ยมชม",
       secColors:"สี",secBg:"พื้นหลังและแบนเนอร์",secFont:"ฟอนต์และขนาด",
       cPage:"สีพื้นหน้า",cCard:"สีพื้นแผงเนื้อหา",cT1:"สีตัวอักษรหลัก",cT2:"สีตัวอักษรรอง",cAcc:"สีเด่นและลิงก์",cAlpha:"ความทึบแผง",
       patStr:"ความเข้มลวดลาย",gradLbl:"แสงสีเด่นด้านบน",glowOn:"เปิด",bgRepeatLbl:"การจัดภาพ",optCover:"เต็มหน้าจอ",optTile:"เรียงซ้ำ",bgScroll:"การเลื่อน",optScroll:"เลื่อนตามหน้า",optFixed:"ตรึงกับที่",bgUpload:"อัปโหลดภาพพื้นหลัง",clear:"ล้าง",
@@ -1356,10 +1388,19 @@ body.drawer-open .drawer{transform:translateX(0)}
     document.body.classList.toggle("drawer-open", drawerOpen);
     $("#btnEditTheme").setAttribute("aria-expanded", drawerOpen ? "true" : "false");
   }
+  function setManage(open){
+    const pop = $("#managePop"), trig = $("#btnManage");
+    if (!pop || !trig) return;
+    pop.hidden = !open;
+    trig.setAttribute("aria-expanded", open ? "true" : "false");
+  }
   function setVisitor(on){
     visitor = on;
+    $("#ownerActions").hidden = on;
+    $("#manageWrap").hidden = on;
     $("#btnEditGame").hidden = on;
     $("#btnEditTheme").hidden = on;
+    if (on) setManage(false);
     $("#btnExitPv").hidden = !on;
     $("#fmtGuide").hidden = on;
     $("#modeEdit").setAttribute("aria-pressed", on?"false":"true");
@@ -1368,7 +1409,13 @@ body.drawer-open .drawer{transform:translateX(0)}
   }
 
   /* Wire controls */
+  $("#btnEditGame").addEventListener("click", () => toastKey("editGameToast"));
   $("#btnEditTheme").addEventListener("click", () => setDrawer(!drawerOpen));
+  $("#btnManage").addEventListener("click", e => { e.stopPropagation(); setManage($("#managePop").hidden); });
+  $("#mEditGame").addEventListener("click", () => { setManage(false); toastKey("editGameToast"); });
+  $("#mEditTheme").addEventListener("click", () => { setManage(false); setDrawer(!drawerOpen); });
+  document.addEventListener("click", e => { if (!e.target.closest("#manageWrap")) setManage(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#managePop").hidden){ setManage(false); $("#btnManage").focus(); } });
   $("#dwClose").addEventListener("click", () => setDrawer(false));
   $("#modeEdit").addEventListener("click", () => setVisitor(false));
   $("#modeVisit").addEventListener("click", () => setVisitor(true));
