@@ -151,12 +151,15 @@ svg{display:block;flex:none}
 .bar button.is-main{background:#fff;color:#141414}
 
 /* Tray */
-.tray{display:flex;gap:14px;margin-top:12px;align-items:flex-start}
-.grp{display:grid;gap:8px}
-.grp--main{grid-template-columns:repeat(2,1fr);flex:2.25}
-.grp--frames{grid-template-columns:repeat(5,1fr);flex:5}
-.grp__lbl{grid-column:1/-1;display:flex;justify-content:space-between;font:500 11px/1 var(--mono);color:var(--ink3);letter-spacing:.02em}
-.slot{position:relative;aspect-ratio:16/10;min-height:44px;border:0;padding:0;border-radius:8px;background:var(--surface);color:var(--ink3);cursor:pointer;overflow:hidden;display:grid;place-items:center;font:500 11px/1.1 var(--mono);touch-action:none;transition:background-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform 200ms var(--spring)}
+.tray{display:flex;gap:14px;margin-top:12px;align-items:flex-start;flex-wrap:wrap}
+.grp{display:flex;flex-direction:column;gap:8px}
+.grp--main{flex:0 0 auto}
+.grp--frames{flex:1 1 200px;min-width:0}
+.grp__row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.grp__lbl{display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 11px/1 var(--mono);color:var(--ink3);letter-spacing:.02em}
+.slot{position:relative;width:72px;aspect-ratio:16/10;min-height:44px;border:0;padding:0;border-radius:8px;background:var(--surface);color:var(--ink3);cursor:pointer;overflow:hidden;display:grid;place-items:center;font:500 11px/1.1 var(--mono);touch-action:none;flex:none;transition:background-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform 200ms var(--spring)}
+.slot--add{width:auto;min-width:74px;padding:0 10px;aspect-ratio:auto;height:45px;gap:4px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);font:500 12px/1 var(--f)}
+.slot--add svg{opacity:.8}
 .slot:hover{background:var(--surface2);color:var(--ink)}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .slot.is-sel{box-shadow:0 0 0 2px var(--page),0 0 0 4px var(--acc)}
@@ -208,26 +211,46 @@ svg{display:block;flex:none}
 .blk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
 .blk-lbl{font:600 12px/1.2 var(--disp);color:var(--ink3);letter-spacing:.02em}
 .blk-lbl.is-err{color:var(--err)}
-.card-badge{display:inline-flex;align-items:center;gap:6px;font:500 11px/1 var(--mono);color:var(--ink2);animation:popIn 220ms var(--spring) both}
-.card-badge b{color:var(--ink);font-weight:600}
-.card-badge em{font-style:normal;padding:2px 6px;border-radius:4px;background:var(--acc-tint);color:var(--acc);font-weight:600}
-@keyframes popIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
-
-.org-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.pill{
-  display:inline-flex;align-items:center;gap:5px;height:33px;padding:0 10px;
-  border:0;border-radius:10px;background:var(--surface);color:var(--ink2);
-  font:500 12px/1 var(--f);cursor:pointer;white-space:nowrap;
-  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),transform 200ms var(--spring);
+.org-field{position:relative}
+.org-trig{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:46px;padding:10px 14px;border:0;border-radius:12px;background:var(--surface);
+  color:var(--ink);font:500 14px/1.25 var(--f);text-align:left;cursor:pointer;
+  transition:background-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
 }
-.pill:hover{background:var(--surface2);color:var(--ink)}
-.pill[aria-checked="true"]{background:var(--acc);color:var(--on-acc);font-weight:600}
-.pill.pop{animation:pillPop 240ms var(--spring)}
-@keyframes pillPop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:none}}
-.pill__dot{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none}
-.pill[aria-checked="true"] .pill__dot{background:currentColor}
-.pill__tag{font:600 10px/1 var(--mono);padding:2px 5px;border-radius:4px;background:var(--acc-tint);color:var(--acc)}
-.pill[aria-checked="true"] .pill__tag{background:rgba(0,0,0,.18);color:inherit}
+.org-trig:hover{background:var(--surface2)}
+.org-trig[aria-expanded="true"],.org-trig:focus-visible{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--acc);outline:none}
+.org-trig.is-err{box-shadow:inset 0 0 0 1.5px var(--err)}
+.org-trig__val{display:flex;align-items:center;gap:8px;min-width:0;flex:1;overflow:hidden}
+.org-trig__val span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.org-trig__ph{color:var(--ink3);font-weight:400}
+.org-trig__dot{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.org-trig__auto{font:600 10px/1 var(--mono);padding:3px 6px;border-radius:4px;background:var(--acc-tint);color:var(--acc);flex:none}
+.org-trig__chev{color:var(--ink3);transition:transform 180ms var(--ease)}
+.org-trig[aria-expanded="true"] .org-trig__chev{transform:rotate(180deg);color:var(--acc)}
+
+.org-pop{
+  position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:35;
+  padding:8px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);
+  max-height:480px;overflow-y:auto;
+  animation:popIn 180ms var(--spring) both;
+}
+.org-grp + .org-grp{margin-top:8px;padding-top:8px;border-top:1px solid var(--hair)}
+.org-grp__t{padding:2px 10px 5px;font:500 10.5px/1 var(--mono);color:var(--ink3);letter-spacing:.04em;text-transform:uppercase}
+.org-grp__items{display:flex;flex-direction:column;gap:2px}
+.org-grp--std .org-grp__items{display:grid;grid-template-columns:1fr 1fr;gap:2px 4px}
+.org-opt{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:40px;padding:8px 10px;border:0;border-radius:9px;background:none;
+  color:var(--ink);font:500 13.5px/1.2 var(--f);text-align:left;cursor:pointer;
+  transition:background-color 120ms var(--ease);
+}
+.org-opt:hover,.org-opt.is-act{background:var(--surface)}
+.org-opt[aria-selected="true"]{background:var(--acc-tint);color:var(--acc);font-weight:600}
+.org-opt__l{display:flex;align-items:center;gap:8px;min-width:0}
+.org-opt__now{font:600 10px/1 var(--mono);padding:2px 6px;border-radius:4px;background:var(--acc-tint);color:var(--acc)}
+.org-opt__chk{color:var(--acc);flex:none}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
 .sub-wrap{
   margin-top:10px;padding:9px 13px;border-radius:10px;background:var(--surface);
@@ -275,9 +298,11 @@ svg{display:block;flex:none}
   .st-head h1{font-size:21px}
   .room-chip{height:40px;padding:0 12px;font-size:12.5px}
   .tray{flex-direction:column;gap:14px}
-  .grp--main,.grp--frames{width:100%}
-  .slot{aspect-ratio:4/3}
-  .grp--main .slot{aspect-ratio:16/9}
+  .grp--main,.grp--frames{width:100%;flex:none}
+  .grp--main .grp__row{display:grid;grid-template-columns:1fr 1fr}
+  .grp--main .slot{width:100%;aspect-ratio:16/9}
+  .grp--frames .slot{width:76px;aspect-ratio:4/3}
+  .grp--frames .slot--add{width:auto;min-width:94px;height:57px;aspect-ratio:auto}
   .empty{padding:46px 16px 16px;gap:8px}
   .empty h2{font-size:17px}
   .empty .spec{font-size:11px}
@@ -287,7 +312,7 @@ svg{display:block;flex:none}
   .ticket{top:12px}
   .caption{padding-left:14px}
   .ta--title{font-size:26px}
-  .pill{height:44px;padding:0 14px;font-size:13px}
+  .org-trig,.org-opt{min-height:46px}
   .sub-wrap{flex-direction:column;align-items:stretch;gap:4px;padding:12px 14px}
   .sub-wrap__in{height:36px;font-size:15px}
 }
@@ -345,11 +370,14 @@ svg{display:block;flex:none}
       <div class="tray" id="tray">
         <div class="grp grp--main">
           <span class="grp__lbl"><span data-i="needed">Needed</span></span>
-          <button class="slot" type="button" data-slot="cover"></button>
-          <button class="slot" type="button" data-slot="video"></button>
+          <div class="grp__row">
+            <button class="slot" type="button" data-slot="cover"></button>
+            <button class="slot" type="button" data-slot="video"></button>
+          </div>
         </div>
-        <div class="grp grp--frames" id="frames">
-          <span class="grp__lbl"><span data-i="gallery">Gallery</span><span data-i="drag">drag to reorder</span></span>
+        <div class="grp grp--frames">
+          <span class="grp__lbl"><span data-i="gallery">Gallery</span><span id="gCount">0/5</span></span>
+          <div class="grp__row" id="frames"></div>
         </div>
       </div>
 
@@ -383,9 +411,14 @@ svg{display:block;flex:none}
       <section aria-labelledby="org-l">
         <div class="blk-head">
           <span class="blk-lbl" id="org-l" data-i="lOrigin">Origin</span>
-          <span class="card-badge" id="card-badge" hidden></span>
         </div>
-        <div class="org-strip" id="org-strip" role="radiogroup" aria-labelledby="org-l"></div>
+        <div class="org-field" id="org-field">
+          <button class="org-trig" id="org-trig" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="org-pop">
+            <span class="org-trig__val" id="org-val"></span>
+            <svg class="org-trig__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="org-pop" id="org-pop" role="listbox" aria-labelledby="org-l" hidden></div>
+        </div>
         <div class="sub-wrap" id="sub-wrap" hidden>
           <label class="sub-wrap__lbl" for="f-sub" id="sub-lbl"></label>
           <input class="sub-wrap__in" id="f-sub" maxlength="80" data-ph="pSub" placeholder="e.g. Hamster Game Jam 2026">
@@ -432,17 +465,22 @@ svg{display:block;flex:none}
     ["idea","Idea","ไอเดีย","#C9A060"],
     ["other","Other","อื่นๆ","#8A8279"]
   ];
-  const ORIGINS = [
-    {id:"event:special-2026",en:"X'mas Party",th:"X'mas Party",auto:"X'mas Party",now:true},
-    {id:"course:unity-jam",en:"Unity Game Lab (Term 2)",th:"Unity Game Lab (เทอม 2)",auto:"Unity Game Lab (Term 2)"},
-    {id:"course:python-101",en:"Hamster Python 101",th:"Hamster Python 101",auto:"Hamster Python 101"},
-    {id:"competition",en:"Competition",th:"การแข่งขัน"},
-    {id:"game_jam",en:"Game Jam",th:"Game Jam"},
-    {id:"ai_camp",en:"AI Camp",th:"AI Camp"},
-    {id:"tech_product",en:"Tech Product",th:"ผลิตภัณฑ์เทคโนโลยี"},
-    {id:"hall_of_fame",en:"Hall of Fame",th:"Hall of Fame"},
-    {id:"other",en:"Other",th:"อื่น ๆ"}
+  const ORIGIN_GROUPS = [
+    {en:"Event",th:"กิจกรรม",items:[{id:"event:special-2026",en:"X'mas Party",th:"X'mas Party",auto:"X'mas Party",now:true}]},
+    {en:"Courses",th:"คอร์ส",items:[
+      {id:"course:unity-jam",en:"Unity Game Lab (Term 2)",th:"Unity Game Lab (เทอม 2)",auto:"Unity Game Lab (Term 2)"},
+      {id:"course:python-101",en:"Hamster Python 101",th:"Hamster Python 101",auto:"Hamster Python 101"}
+    ]},
+    {en:"Standard",th:"ทั่วไป",items:[
+      {id:"competition",en:"Competition",th:"การแข่งขัน"},
+      {id:"game_jam",en:"Game Jam",th:"Game Jam"},
+      {id:"ai_camp",en:"AI Camp",th:"AI Camp"},
+      {id:"tech_product",en:"Tech Product",th:"ผลิตภัณฑ์เทคโนโลยี"},
+      {id:"hall_of_fame",en:"Hall of Fame",th:"Hall of Fame"},
+      {id:"other",en:"Other",th:"อื่น ๆ"}
+    ]}
   ];
+  const ORIGINS = ORIGIN_GROUPS.flatMap(g => g.items);
 
   const T = {
     en:{h1:"Drop your project",sCover:"Cover",sVideo:"Video",frames:n=>`Frames ${n}/5`,needed:"Needed",gallery:"Gallery",drag:"drag to reorder",paste:"or paste an image",
@@ -456,7 +494,7 @@ svg{display:block;flex:none}
       needCover:"Add a cover to publish.",needVideo:"Add a video to publish.",ready:"All required fields are ready.",
       moved:n=>`Moved to frame ${n}.`,nowCover:"Set as cover.",removed:"Removed.",
       kCover:"cover",kVideo:"video",kFrames:n=>`${n} frame${n>1?"s":""}`,
-      lTitle:"Title",pTitle:"Project title",lTag:"Tagline",pTag:"One short line on what it does",lOrigin:"Origin",lDesc:"Description",pDesc:"How you built it and what makes it fun.",dHint:"Plain text, shown on the project page.",opt:"optional",now:"Now",card:"Card",auto:"Auto",lSubReq:"Event / course *",lSubOpt:"Event / course",pSub:"e.g. Hamster Game Jam 2026",
+      lTitle:"Title",pTitle:"Project title",lTag:"Tagline",pTag:"One short line on what it does",lOrigin:"Origin",orgPh:"Choose where it came from",addFrame:"Frame",lDesc:"Description",pDesc:"How you built it and what makes it fun.",dHint:"Plain text, shown on the project page.",opt:"optional",now:"Now",card:"Card",auto:"Auto",lSubReq:"Event / course *",lSubOpt:"Event / course",pSub:"e.g. Hamster Game Jam 2026",
       eTitle:"Add a project title.",eTag:"Add a tagline.",eBoth:"Add a title and tagline.",eOrigin:"Pick where it came from.",eSub:"Name the event or course."},
     th:{h1:"อัปโหลดผลงาน",sCover:"ภาพปก",sVideo:"วิดีโอ",frames:n=>`ภาพ ${n}/5`,needed:"จำเป็น",gallery:"แกลเลอรี",drag:"ลากเพื่อสลับ",paste:"หรือวางภาพจากคลิปบอร์ด",
       eAll:"ลากภาพปก วิดีโอ และภาพมาวางที่นี่",eCover:"วางภาพปก 16:9",eVideo:"วางวิดีโอโชว์ผลงาน",eFrame:"วางภาพแกลเลอรี",
@@ -469,7 +507,7 @@ svg{display:block;flex:none}
       needCover:"เพิ่มภาพปกก่อนเผยแพร่",needVideo:"เพิ่มวิดีโอก่อนเผยแพร่",ready:"กรอกข้อมูลจำเป็นครบแล้ว",
       moved:n=>`ย้ายไปภาพที่ ${n}`,nowCover:"ตั้งเป็นภาพปกแล้ว",removed:"ลบแล้ว",
       kCover:"ภาพปก",kVideo:"วิดีโอ",kFrames:n=>`ภาพ ${n} ภาพ`,
-      lTitle:"ชื่อโปรเจกต์",pTitle:"ชื่อโปรเจกต์",lTag:"คำโปรย",pTag:"หนึ่งประโยคว่าผลงานทำอะไร",lOrigin:"ที่มา",lDesc:"รายละเอียด",pDesc:"เล่าวิธีสร้างและจุดเด่นของผลงาน",dHint:"ข้อความธรรมดา แสดงบนหน้าผลงาน",opt:"ไม่บังคับ",now:"ตอนนี้",card:"การ์ด",auto:"อัตโนมัติ",lSubReq:"กิจกรรม / คอร์ส *",lSubOpt:"กิจกรรม / คอร์ส",pSub:"เช่น Hamster Game Jam 2026",
+      lTitle:"ชื่อโปรเจกต์",pTitle:"ชื่อโปรเจกต์",lTag:"คำโปรย",pTag:"หนึ่งประโยคว่าผลงานทำอะไร",lOrigin:"ที่มา",orgPh:"เลือกที่มาของผลงาน",addFrame:"เพิ่มภาพ",lDesc:"รายละเอียด",pDesc:"เล่าวิธีสร้างและจุดเด่นของผลงาน",dHint:"ข้อความธรรมดา แสดงบนหน้าผลงาน",opt:"ไม่บังคับ",now:"ตอนนี้",card:"การ์ด",auto:"อัตโนมัติ",lSubReq:"กิจกรรม / คอร์ส *",lSubOpt:"กิจกรรม / คอร์ส",pSub:"เช่น Hamster Game Jam 2026",
       eTitle:"ใส่ชื่อโปรเจกต์",eTag:"ใส่คำโปรย",eBoth:"ใส่ชื่อโปรเจกต์และคำโปรย",eOrigin:"เลือกที่มาของผลงาน",eSub:"ใส่ชื่อกิจกรรมหรือคอร์ส"}
   };
 
@@ -573,15 +611,22 @@ svg{display:block;flex:none}
     paintSlot(document.querySelector('[data-slot="cover"]'), S.cover, t("cover"), true, S.sel === "cover", S.checked && !S.cover);
     paintSlot(document.querySelector('[data-slot="video"]'), S.video ? {url: S.video.poster || null, name:S.video.name, vid:true} : null, t("video"), true, S.sel === "video", S.checked && !S.video);
     const fr = $("#frames");
-    fr.querySelectorAll(".slot").forEach(n => n.remove());
-    for (let i=0;i<MAX_FR;i++){
+    fr.innerHTML = "";
+    S.frames.forEach((f, i) => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "slot is-frame"; b.dataset.slot = String(i);
-      const f = S.frames[i];
-      if (!f && i > S.frames.length){ b.disabled = true; b.style.opacity = ".5"; b.style.cursor = "default"; }
       paintSlot(b, f, "+", false, S.sel === i, false, String(i+1).padStart(2,"0"));
       fr.appendChild(b);
+    });
+    if (S.frames.length < MAX_FR){
+      const add = document.createElement("button");
+      add.type = "button"; add.className = "slot slot--add"; add.dataset.slot = String(S.frames.length);
+      add.dataset.filled = "false";
+      add.setAttribute("aria-label", lang === "th" ? "เพิ่มภาพแกลเลอรี" : "Add gallery frame");
+      add.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>${t("addFrame")}</span>`;
+      fr.appendChild(add);
     }
+    $("#gCount").textContent = `${S.frames.length}/${MAX_FR}`;
 
     const st = $("#status");
     const set = (k, done, err) => { const li = st.querySelector(`[data-k="${k}"]`); li.classList.toggle("is-done", done); li.classList.toggle("is-err", !done && err); };
@@ -737,22 +782,43 @@ svg{display:block;flex:none}
     const near = n >= max * .85;
     el.className = "cnt" + ((focused || near) ? " is-on" : "") + (n >= max ? " is-max" : near ? " is-near" : "");
   }
+  let orgOpen = false, orgIdx = -1;
   function paintOrigin(){
-    $("#org-strip").innerHTML = ORIGINS.map(i => `<button type="button" class="pill" role="radio" data-id="${i.id}" aria-checked="${S.cat===i.id}" tabindex="${S.cat===i.id || (!S.cat && i.id==="event:special-2026") ? 0 : -1}">${i.now ? `<span class="pill__dot" aria-hidden="true"></span>` : ""}${lang==="th"?i.th:i.en}${i.now ? `<span class="pill__tag">${t("now")}</span>` : ""}</button>`).join("");
     const m = meta(S.cat);
-    const auto = m && m.auto;
-    const badge = $("#card-badge"); badge.hidden = !auto;
-    if (auto) badge.innerHTML = `${t("card")}: <b>${m.auto}</b> <em>${t("auto")}</em>`;
-    $("#sub-wrap").hidden = !(!!S.cat && !auto);
+    const val = $("#org-val");
+    if (m){
+      val.innerHTML = `<span class="org-trig__dot" aria-hidden="true"></span><span>${esc(lang==="th"?m.th:m.en)}</span>${m.auto ? `<em class="org-trig__auto" style="font-style:normal">${t("auto")}</em>` : ""}`;
+    } else {
+      val.innerHTML = `<span class="org-trig__ph">${t("orgPh")}</span>`;
+    }
+    $("#org-trig").setAttribute("aria-expanded", orgOpen ? "true" : "false");
+    const pop = $("#org-pop");
+    pop.hidden = !orgOpen;
+    let flat = 0;
+    pop.innerHTML = ORIGIN_GROUPS.map((g, gi) =>
+      `<div class="org-grp${gi===2?" org-grp--std":""}"><div class="org-grp__t">${lang==="th"?g.th:g.en}</div><div class="org-grp__items">` +
+      g.items.map(i => {
+        const idx = flat++;
+        const sel = S.cat === i.id;
+        return `<button type="button" class="org-opt${idx===orgIdx?" is-act":""}" role="option" data-id="${i.id}" data-idx="${idx}" aria-selected="${sel}"><span class="org-opt__l"><span>${esc(lang==="th"?i.th:i.en)}</span>${i.now?`<span class="org-opt__now">${t("now")}</span>`:""}</span>${sel?`<svg class="org-opt__chk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>`:""}</button>`;
+      }).join("") + `</div></div>`
+    ).join("");
+    $("#sub-wrap").hidden = !(!!S.cat && !(m && m.auto));
     $("#sub-lbl").textContent = S.cat === "other" ? t("lSubReq") : t("lSubOpt");
+  }
+  function setOrgOpen(open){
+    orgOpen = open;
+    if (open){ orgIdx = Math.max(0, ORIGINS.findIndex(i => i.id === S.cat)); }
+    paintOrigin();
   }
   function pickOrigin(id){
     const prev = meta(S.cat), next = meta(id);
     if (next && next.auto){ S.sub = next.auto; S.autoSub = true; }
     else if (S.autoSub || (prev && prev.auto && S.sub === prev.auto)){ S.sub = ""; S.autoSub = false; }
     S.cat = id; $("#f-sub").value = S.autoSub ? "" : S.sub;
+    orgOpen = false;
     paintOrigin(); updateCounters();
-    const el = document.querySelector(`.pill[data-id="${id}"]`); el?.classList.add("pop"); el?.focus();
+    $("#org-trig").focus();
     if (S.checked) validateDetails();
   }
   function validateDetails(){
@@ -764,6 +830,7 @@ svg{display:block;flex:none}
     const ce = $("#cap-err"); ce.hidden = !capErr; ce.textContent = capErr;
     const orgErr = !S.cat ? t("eOrigin") : (S.cat === "other" && !$("#f-sub").value.trim() ? t("eSub") : "");
     $("#org-l").classList.toggle("is-err", !!orgErr);
+    $("#org-trig").classList.toggle("is-err", !S.cat);
     $("#sub-wrap").classList.toggle("is-err", S.cat === "other" && !$("#f-sub").value.trim());
     const oe = $("#org-err"); oe.hidden = !orgErr; oe.textContent = orgErr;
     return capErr || orgErr;
@@ -784,14 +851,21 @@ svg{display:block;flex:none}
   $("#f-short").addEventListener("keydown", e => { if (e.key === "Enter") e.preventDefault(); });
   window.addEventListener("resize", () => document.querySelectorAll(".ta").forEach(grow));
 
-  $("#org-strip").addEventListener("click", e => { const p = e.target.closest(".pill"); if (p) pickOrigin(p.dataset.id); });
-  $("#org-strip").addEventListener("keydown", e => {
-    if (!["ArrowRight","ArrowDown","ArrowLeft","ArrowUp"].includes(e.key)) return;
-    const all = [...document.querySelectorAll(".pill")];
-    const i = all.indexOf(e.target.closest(".pill")); if (i < 0) return;
-    e.preventDefault(); const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
-    pickOrigin(all[(i + d + all.length) % all.length].dataset.id);
+  $("#org-trig").addEventListener("click", () => setOrgOpen(!orgOpen));
+  $("#org-pop").addEventListener("click", e => { const o = e.target.closest(".org-opt"); if (o) pickOrigin(o.dataset.id); });
+  $("#org-field").addEventListener("keydown", e => {
+    if (e.key === "Escape" && orgOpen){ e.preventDefault(); setOrgOpen(false); $("#org-trig").focus(); return; }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp"){
+      e.preventDefault();
+      if (!orgOpen){ setOrgOpen(true); return; }
+      const d = e.key === "ArrowDown" ? 1 : -1;
+      orgIdx = (orgIdx + d + ORIGINS.length) % ORIGINS.length;
+      paintOrigin();
+      document.querySelector(`.org-opt[data-idx="${orgIdx}"]`)?.scrollIntoView({block:"nearest"});
+    }
+    if (e.key === "Enter" && orgOpen){ e.preventDefault(); if (ORIGINS[orgIdx]) pickOrigin(ORIGINS[orgIdx].id); }
   });
+  document.addEventListener("pointerdown", e => { if (orgOpen && !$("#org-field").contains(e.target)) setOrgOpen(false); });
 
   /* Rooms, lang, theme */
   function paintRooms(){
@@ -856,12 +930,13 @@ svg{display:block;flex:none}
     renderMedia();
     if (!S.cover){ S.sel = "cover"; renderMedia(); say("needCover", null, true); $("#stage").focus(); }
     else if (!S.video){ S.sel = "video"; renderMedia(); say("needVideo", null, true); $("#stage").focus(); }
-    else if (dErr){ document.querySelector(".is-err textarea, .is-err .pill")?.focus(); }
+    else if (dErr){ document.querySelector(".is-err textarea, #org-trig.is-err, .sub-wrap.is-err input")?.focus(); }
     else say("ready");
   });
   $("#dReset").addEventListener("click", () => {
     [S.cover, S.video, ...S.frames].forEach(drop);
     Object.assign(S, {cover:null, video:null, frames:[], sel:"cover", cat:"", sub:"", autoSub:false, checked:false, focusField:null});
+    orgOpen = false;
     document.querySelectorAll(".ta,.sub-wrap__in").forEach(el => { el.value = ""; grow(el); });
     clearErrors();
     lastMsg = null; paintOrigin(); updateCounters(); renderMedia(); paintMsg();
