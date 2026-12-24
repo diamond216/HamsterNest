@@ -156,6 +156,7 @@ svg{display:block;flex:none}
 }
 .edit-btn--ghost:hover{background:var(--chrome-surf2);filter:none}
 .owner-actions{display:inline-flex;align-items:center;gap:8px}
+.owner-actions .edit-btn{min-width:104px;justify-content:center}
 .manage-wrap{position:relative;display:none}
 .manage-trig{gap:6px}
 .manage-trig .chev{transition:transform 180ms var(--ease)}
@@ -587,7 +588,10 @@ body.drawer-open .drawer{transform:translateX(0)}
   </a>
   <div class="tb__r">
     <div class="owner-actions" id="ownerActions">
-      <button type="button" class="edit-btn edit-btn--ghost" id="btnEditGame" data-i="editGame">Edit game</button>
+      <button type="button" class="edit-btn edit-btn--ghost" id="btnEditGame">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+        <span data-i="editGame">Edit game</span>
+      </button>
       <button type="button" class="edit-btn" id="btnEditTheme" aria-expanded="false" aria-controls="drawer">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         <span data-i="editTheme">Edit theme</span>
