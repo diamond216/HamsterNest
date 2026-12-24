@@ -36,14 +36,7 @@ type ToastKey =
   | { kind: "link" }
   | { kind: "discord"; title: string }
   | { kind: "invite"; name: string }
-  | { kind: "qr" }
   | null;
-
-const ChevronIcon = () => (
-  <svg className="up-det__chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-    <path d="m6 9 6 6 6-6" />
-  </svg>
-);
 
 const ArrowUpRightIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -83,15 +76,6 @@ const XIcon = () => (
   </svg>
 );
 
-const QrIcon = () => (
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-    <rect x="3" y="3" width="7" height="7" />
-    <rect x="14" y="3" width="7" height="7" />
-    <rect x="3" y="14" width="7" height="7" />
-    <path d="M14 14h3v3h-3zM20 14v7h-6" />
-  </svg>
-);
-
 function writeClipboard(text: string) {
   try {
     if (navigator.clipboard?.writeText) {
@@ -116,48 +100,9 @@ function writeClipboard(text: string) {
   }
 }
 
-// Deterministic crisp QR matrix preview, ported from mockups/published-v5.html
-function drawQr(canvas: HTMLCanvasElement, text: string) {
-  const N = 21;
-  const cell = 7;
-  const pad = 2;
-  canvas.width = (N + pad * 2) * cell;
-  canvas.height = (N + pad * 2) * cell;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#1F1B16";
-
-  const finder = (ox: number, oy: number) => {
-    for (let y = 0; y < 7; y++) {
-      for (let x = 0; x < 7; x++) {
-        const on = x === 0 || x === 6 || y === 0 || y === 6 || (x >= 2 && x <= 4 && y >= 2 && y <= 4);
-        if (on) ctx.fillRect((ox + x + pad) * cell, (oy + y + pad) * cell, cell, cell);
-      }
-    }
-  };
-  finder(0, 0);
-  finder(N - 7, 0);
-  finder(0, N - 7);
-
-  let seed = 2166136261;
-  for (let i = 0; i < text.length; i++) seed = Math.imul(seed ^ text.charCodeAt(i), 16777619);
-  for (let y = 0; y < N; y++) {
-    for (let x = 0; x < N; x++) {
-      const inFinder = (x < 8 && y < 8) || (x >= N - 8 && y < 8) || (x < 8 && y >= N - 8);
-      if (inFinder) continue;
-      seed = Math.imul(seed ^ (x * 31 + y * 17), 16777619);
-      if (((seed >>> 0) % 10) < 5) ctx.fillRect((x + pad) * cell, (y + pad) * cell, cell, cell);
-    }
-  }
-}
-
 export default function UploadPublished({
   form,
   slug,
-  submissionKey,
-  publishedAt,
   onEdit,
   onPostAnother,
 }: PublishedProps) {
@@ -165,19 +110,15 @@ export default function UploadPublished({
   const copy = UPLOAD_I18N[lang];
 
   const [clipPlaying, setClipPlaying] = useState(false);
-  const [qrOpen, setQrOpen] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedInviteId, setCopiedInviteId] = useState("");
-  const [copiedId, setCopiedId] = useState(false);
   const [toastState, setToastState] = useState<ToastKey>(null);
   const [toastOn, setToastOn] = useState(false);
 
-  const qrCanvasRef = useRef<HTMLCanvasElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const toastTimerRef = useRef<number>(0);
   const linkTimerRef = useRef<number>(0);
   const inviteTimerRef = useRef<number>(0);
-  const idTimerRef = useRef<number>(0);
 
   const title = form.title.trim();
   const tagline = form.shortDescription.trim();
@@ -233,19 +174,6 @@ export default function UploadPublished({
   ];
   const confirmedCount = teamAll.filter((m) => !m.pending).length;
 
-  const payload = {
-    slug,
-    submissionKey,
-    publishedAt,
-    title,
-    genre: activeRoom,
-    origin,
-    school,
-    url: canonicalUrl,
-    teamCount: teamAll.length,
-  };
-  const payloadText = JSON.stringify(payload, null, 2);
-
   const showToast = useCallback((next: Exclude<ToastKey, null>) => {
     setToastState(next);
     setToastOn(true);
@@ -258,14 +186,8 @@ export default function UploadPublished({
       ? copy.toastLink
       : toastState.kind === "discord"
         ? copy.toastDiscord(toastState.title)
-        : toastState.kind === "invite"
-          ? copy.toastInvite(toastState.name)
-          : copy.toastQr
+        : copy.toastInvite(toastState.name)
     : "";
-
-  useEffect(() => {
-    if (qrOpen && qrCanvasRef.current) drawQr(qrCanvasRef.current, canonicalUrl);
-  }, [qrOpen, canonicalUrl]);
 
   useEffect(() => {
     if (clipPlaying) videoRef.current?.play().catch(() => {});
@@ -276,7 +198,6 @@ export default function UploadPublished({
       window.clearTimeout(toastTimerRef.current);
       window.clearTimeout(linkTimerRef.current);
       window.clearTimeout(inviteTimerRef.current);
-      window.clearTimeout(idTimerRef.current);
     },
     [],
   );
@@ -302,24 +223,6 @@ export default function UploadPublished({
     inviteTimerRef.current = window.setTimeout(() => {
       setCopiedInviteId((cur) => (cur === member.id ? "" : cur));
     }, 1500);
-  };
-
-  const handleCopyId = () => {
-    writeClipboard(submissionKey);
-    setCopiedId(true);
-    window.clearTimeout(idTimerRef.current);
-    idTimerRef.current = window.setTimeout(() => setCopiedId(false), 1500);
-  };
-
-  const handleSaveQr = () => {
-    const qr = qrCanvasRef.current;
-    if (qr) {
-      const a = document.createElement("a");
-      a.download = `${slug}-qr.png`;
-      a.href = qr.toDataURL("image/png");
-      a.click();
-    }
-    showToast({ kind: "qr" });
   };
 
   const encUrl = encodeURIComponent(canonicalUrl);
@@ -409,23 +312,6 @@ export default function UploadPublished({
               <XIcon />
               <span>{copy.xShare}</span>
             </a>
-            <button
-              type="button"
-              className="up-share-btn"
-              aria-expanded={qrOpen}
-              aria-controls="up-qr-panel"
-              onClick={() => setQrOpen((open) => !open)}
-            >
-              <QrIcon />
-              <span>{copy.qr}</span>
-            </button>
-          </div>
-
-          <div className="up-qr-panel" id="up-qr-panel" hidden={!qrOpen}>
-            <canvas ref={qrCanvasRef} role="img" aria-label={copy.qrAria} />
-            <button type="button" className="up-qr-save" onClick={handleSaveQr}>
-              {copy.saveQr}
-            </button>
           </div>
 
           <p className="up-trust">{copy.trust}</p>
@@ -483,39 +369,6 @@ export default function UploadPublished({
             {copy.postAnother}
           </button>
         </div>
-
-        <details className="up-det">
-          <summary>
-            <span>{copy.receiptDetails}</span>
-            <ChevronIcon />
-          </summary>
-          <div className="up-det-body">
-            <div className="up-rec-row">
-              <span>
-                <b>{copy.refId}:</b> <code>{submissionKey}</code>
-              </span>
-              <button
-                type="button"
-                className={`up-inv-btn${copiedId ? " is-ok" : ""}`}
-                onClick={handleCopyId}
-              >
-                {copiedId ? copy.copied : copy.copyId}
-              </button>
-            </div>
-            <div className="up-rec-row">
-              <span>
-                <b>{copy.publishedAt}:</b> <code>{publishedAt}</code>
-              </span>
-            </div>
-            <details className="up-det up-det--json">
-              <summary>
-                <span>{copy.jsonToggle}</span>
-                <ChevronIcon />
-              </summary>
-              <pre className="up-payload-pre">{payloadText}</pre>
-            </details>
-          </div>
-        </details>
       </section>
 
       <div className={`up-toast${toastOn ? " is-on" : ""}`} role="status" aria-live="polite">
