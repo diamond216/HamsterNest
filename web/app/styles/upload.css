@@ -1460,6 +1460,41 @@ html.theme-swap .up-page *::after {
   transform: scale(.97);
 }
 
+.up-terms-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  margin: 0 -10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: 500 13px/1.3 var(--f);
+  color: var(--t3);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--up-hair-strong);
+  text-underline-offset: 4px;
+  transition: background-color var(--up-dur) var(--up-ease), color var(--up-dur) var(--up-ease), transform 120ms var(--up-ease);
+}
+
+.up-terms-btn:hover {
+  background: var(--up-acc-tint);
+  color: var(--up-acc);
+  text-decoration-color: var(--up-acc);
+}
+
+.up-terms-btn:active {
+  transform: scale(.97);
+}
+
+@media (max-width: 599px) {
+  .up-terms-btn {
+    min-height: 44px;
+  }
+}
+
 .up-terms-link summary {
   display: inline-flex;
   align-items: center;

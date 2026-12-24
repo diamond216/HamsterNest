@@ -202,7 +202,7 @@ export const UPLOAD_I18N = {
     visPrivLabel: "Staff only",
     visPrivChips: ["Email", "Phone", "Account ID"],
     acceptedLabel: "This is our work. All info is true.",
-    termsToggle: "Read full PDPA terms (9 clauses)",
+    termsToggle: "Terms and Services",
     termsClauses: [
       "Original work created by you or your listed team.",
       "Title, tagline, media, school, province, and credits are public.",
@@ -351,7 +351,7 @@ export const UPLOAD_I18N = {
     visPrivLabel: "ทีมงานเท่านั้น",
     visPrivChips: ["อีเมล", "เบอร์โทร", "รหัสบัญชี"],
     acceptedLabel: "ผลงานนี้เป็นของทีมเรา และข้อมูลจริงทั้งหมด",
-    termsToggle: "อ่านข้อตกลง PDPA ฉบับเต็ม (9 ข้อ)",
+    termsToggle: "ข้อตกลงและเงื่อนไขการใช้บริการ",
     termsClauses: [
       "ผลงานสร้างโดยคุณหรือทีมที่ระบุและมีสิทธิ์ใช้งานสื่อ",
       "ชื่อ คำอธิบาย สื่อ โรงเรียน จังหวัด และทีมแสดงแบบสาธารณะ",

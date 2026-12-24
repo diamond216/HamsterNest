@@ -65,6 +65,7 @@ export default function Upload() {
   const [stageView, setStageView] = useState<"cover" | "video">("cover");
   const [activeSlot, setActiveSlot] = useState<"cover" | "video" | number>("cover");
   const [capFocus, setCapFocus] = useState<"title" | "tag" | null>(null);
+  const [termsOpen, setTermsOpen] = useState(false);
   const [pvOpen, setPvOpen] = useState(false);
   const [pvSlide, setPvSlide] = useState(0);
   const [ticketPop, setTicketPop] = useState(0);
@@ -136,17 +137,21 @@ export default function Upload() {
   }, [revokeAllUrls]);
 
   useEffect(() => {
-    if (!pvOpen) return;
-    pvCloseBtnRef.current?.focus();
+    if (!pvOpen && !termsOpen) return;
+    if (pvOpen) pvCloseBtnRef.current?.focus();
     const onKey = (ev: KeyboardEvent) => {
       if (ev.key === "Escape") {
-        setPvOpen(false);
-        pvOpenBtnRef.current?.focus();
+        if (termsOpen) {
+          setTermsOpen(false);
+        } else if (pvOpen) {
+          setPvOpen(false);
+          pvOpenBtnRef.current?.focus();
+        }
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [pvOpen]);
+  }, [pvOpen, termsOpen]);
 
   const closePreview = () => {
     setPvOpen(false);
@@ -1822,14 +1827,13 @@ export default function Upload() {
                 </button>
               </div>
 
-              <details className="up-terms-link">
-                <summary>{copy.termsToggle}</summary>
-                <ol className="up-terms-ol">
-                  {copy.termsClauses.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ol>
-              </details>
+              <button
+                type="button"
+                className="up-terms-btn"
+                onClick={() => setTermsOpen(true)}
+              >
+                {copy.termsToggle}
+              </button>
             </section>
           </>
         )}
@@ -1840,6 +1844,37 @@ export default function Upload() {
           <button type="button" className="up-pub-btn" onClick={handlePublish}>
             {copy.publish}
           </button>
+        </div>
+      )}
+
+      {termsOpen && (
+        <div
+          className="up-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="up-terms-modal-h"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setTermsOpen(false);
+          }}
+        >
+          <div className="up-modal__box">
+            <div className="up-modal__top">
+              <b id="up-terms-modal-h">{copy.termsToggle}</b>
+              <button
+                type="button"
+                className="up-ibtn"
+                aria-label={copy.closePreview}
+                onClick={() => setTermsOpen(false)}
+              >
+                <CloseIcon />
+              </button>
+            </div>
+            <ol className="up-terms-ol">
+              {copy.termsClauses.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ol>
+          </div>
         </div>
       )}
 
