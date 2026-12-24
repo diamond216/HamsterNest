@@ -73,7 +73,22 @@ export default function Upload() {
   const [autoSubtitle, setAutoSubtitle] = useState(false);
   const [openSchool, setOpenSchool] = useState(false);
   const [openExtras, setOpenExtras] = useState(false);
-  const [openTeam, setOpenTeam] = useState(false);
+
+  const [teamLayoutMode, setTeamLayoutMode] = useState<"rows" | "grid">("rows");
+  const [teamLayoutManual, setTeamLayoutManual] = useState(false);
+  const [editingTeamName, setEditingTeamName] = useState(false);
+  const [teamSearchOpen, setTeamSearchOpen] = useState(false);
+  const [customRoleFor, setCustomRoleFor] = useState("");
+  const [openGridCard, setOpenGridCard] = useState("");
+  const [contribOpen, setContribOpen] = useState(false);
+  const [copiedInviteId, setCopiedInviteId] = useState("");
+  const [tmToastKey, setTmToastKey] = useState<{ kind: "invite"; name: string } | null>(null);
+  const [tmToastOn, setTmToastOn] = useState(false);
+  const tmToastTimerRef = useRef<number>(0);
+  const tmInviteTimerRef = useRef<number>(0);
+  const teamNameInputRef = useRef<HTMLInputElement>(null);
+  const memberSearchInputRef = useRef<HTMLInputElement>(null);
+  const contribTaRef = useRef<HTMLTextAreaElement>(null);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [toolInput, setToolInput] = useState("");
@@ -108,6 +123,8 @@ export default function Upload() {
   useEffect(() => {
     return () => {
       revokeAllUrls();
+      window.clearTimeout(tmToastTimerRef.current);
+      window.clearTimeout(tmInviteTimerRef.current);
     };
   }, [revokeAllUrls]);
 
@@ -164,7 +181,15 @@ export default function Upload() {
     setAutoSubtitle(false);
     setOpenSchool(false);
     setOpenExtras(false);
-    setOpenTeam(false);
+    setTeamLayoutMode("rows");
+    setTeamLayoutManual(false);
+    setEditingTeamName(false);
+    setTeamSearchOpen(false);
+    setCustomRoleFor("");
+    setOpenGridCard("");
+    setContribOpen(false);
+    setCopiedInviteId("");
+    setTmToastOn(false);
     setErrors({});
     setToolInput("");
     setMemberQuery("");
@@ -402,50 +427,117 @@ export default function Upload() {
     ...form.members.map((m) => ({ id: m.memberId, name: m.name, hue: m.hue, roles: m.roles, pending: m.pending })),
   ];
 
+  const roleDisplay = (r: string) => {
+    const p = PRESET_ROLES.find((x) => x.en === r || x.th === r);
+    return p ? (lang === "th" ? p.th : p.en) : r;
+  };
+
+  const handleTeamCopyInvite = (memberId: string, nick: string) => {
+    const url = `https://hamsterhub.co/nest/upload/?invite=${encodeURIComponent(memberId)}`;
+    try {
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).catch(() => {});
+    } catch {
+      // ignore clipboard errors
+    }
+    setCopiedInviteId(memberId);
+    setTmToastKey({ kind: "invite", name: nick });
+    setTmToastOn(true);
+    window.clearTimeout(tmInviteTimerRef.current);
+    tmInviteTimerRef.current = window.setTimeout(() => {
+      setCopiedInviteId((cur) => (cur === memberId ? "" : cur));
+    }, 1500);
+    window.clearTimeout(tmToastTimerRef.current);
+    tmToastTimerRef.current = window.setTimeout(() => setTmToastOn(false), 1800);
+  };
+
   const renderRoles = (target: "me" | number, selected: string[]) => {
     const key = target === "me" ? "me" : `m:${target}`;
     const custom = selected.filter((r) => !PRESET_ROLES.some((p) => p.en === r || p.th === r));
+    const showCustom = customRoleFor === key;
     return (
-      <div style={{ display: "grid", gap: 8 }}>
-        <div className="up-rchips">
-          {PRESET_ROLES.map((p) => {
-            const lbl = lang === "th" ? p.th : p.en;
-            const on = selected.includes(p.en) || selected.includes(p.th);
-            return (
-              <button key={p.id} type="button" className="up-rchip" aria-pressed={on} onClick={() => toggleRole(target, lbl)}>
-                {lbl}
-              </button>
-            );
-          })}
-          {custom.map((r) => (
-            <button key={r} type="button" className="up-rchip" aria-pressed={true} onClick={() => toggleRole(target, r)}>
-              {r} ×
+      <div className="up-rchips">
+        {PRESET_ROLES.map((p) => {
+          const lbl = lang === "th" ? p.th : p.en;
+          const on = selected.includes(p.en) || selected.includes(p.th);
+          return (
+            <button key={p.id} type="button" className="up-rchip" aria-pressed={on} onClick={() => toggleRole(target, p.en)}>
+              {lbl}
             </button>
-          ))}
-        </div>
-        <div className="up-rcust">
-          <input
-            className="up-well"
-            type="text"
-            maxLength={80}
-            value={customRoleDrafts[key] || ""}
-            placeholder={copy.phCustomRole}
-            style={{ height: 32, fontSize: 13 }}
-            onChange={(e) => setCustomRoleDrafts((prev) => ({ ...prev, [key]: e.target.value }))}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                addCustomRole(target, key);
-              }
-            }}
-          />
-          <button type="button" className="up-pill-btn" style={{ height: 32 }} onClick={() => addCustomRole(target, key)}>
-            {copy.add}
+          );
+        })}
+        {custom.map((r) => (
+          <button key={r} type="button" className="up-rchip" aria-pressed={true} onClick={() => toggleRole(target, r)}>
+            {r} ×
           </button>
-        </div>
+        ))}
+        {showCustom ? (
+          <span className="up-tm-custom-role">
+            <input
+              type="text"
+              maxLength={80}
+              autoFocus
+              value={customRoleDrafts[key] || ""}
+              placeholder={copy.phCustomRole}
+              onChange={(e) => setCustomRoleDrafts((prev) => ({ ...prev, [key]: e.target.value }))}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  addCustomRole(target, key);
+                  setCustomRoleFor("");
+                } else if (e.key === "Escape") {
+                  setCustomRoleFor("");
+                }
+              }}
+            />
+            <button
+              type="button"
+              onClick={() => {
+                addCustomRole(target, key);
+                setCustomRoleFor("");
+              }}
+            >
+              {copy.add}
+            </button>
+          </span>
+        ) : (
+          selected.length < MAX_ROLES && (
+            <button type="button" className="up-rchip up-rchip--ghost" onClick={() => setCustomRoleFor(key)}>
+              {copy.tmAddRole}
+            </button>
+          )
+        )}
       </div>
     );
   };
+
+  const teamTotal = 1 + form.members.length;
+  const effectiveTeamLayout = teamLayoutManual ? teamLayoutMode : (teamTotal >= 5 ? "grid" : "rows");
+  const showTeamNameInput = editingTeamName || form.teamName.trim().length > 0;
+  const teamRoster = [
+    {
+      id: "me",
+      target: "me" as const,
+      memberIdx: -1,
+      name: myName,
+      nick: "Sakana",
+      hue: CURRENT_USER.hue,
+      roles: form.myRoles,
+      pending: false,
+      isMe: true,
+    },
+    ...form.members.map((m, i) => ({
+      id: m.memberId,
+      target: i as number,
+      memberIdx: i,
+      name: m.name,
+      nick: m.nickname || m.name,
+      hue: m.hue,
+      roles: m.roles,
+      pending: m.pending,
+      isMe: false,
+    })),
+  ];
+  const tmToastMsg = tmToastKey ? copy.toastInvite(tmToastKey.name) : "";
 
   return (
     <div className="up-page" data-room={activeRoom}>
@@ -1035,178 +1127,368 @@ export default function Upload() {
               </details>
             </section>
 
-            <section className="up-sec">
-              <details
-                className="up-disc"
-                open={openTeam}
-                onToggle={(e) => setOpenTeam(e.currentTarget.open)}
-              >
-                <summary>
-                  <span>{copy.secTeam}</span>
-                  <span className="up-disc__r">
-                    <span className="up-stat-chip">{form.members.length + 1}/20</span>
-                    <ChevIcon />
-                  </span>
-                </summary>
-                <div className="up-disc__body">
-                  <div className="up-row2">
-                    <div className="up-fl">
-                      <div className="up-ed-meta">
-                        <label htmlFor="up-team-name">{copy.lblTeamName}</label>
-                        <span className="up-mono">{form.teamName.length}/80</span>
-                      </div>
+            <section className="up-sec up-tm-sec" aria-labelledby="up-team-heading">
+              <div className="up-tm-head">
+                <div className="up-tm-head__l">
+                  <h2 id="up-team-heading">{copy.secTeam}</h2>
+                  <span className="up-tm-count">{teamTotal} / 20</span>
+                  {showTeamNameInput ? (
+                    <span className="up-tm-name-inline">
                       <input
-                        className="up-well"
+                        ref={teamNameInputRef}
+                        className="up-tm-name-in"
                         id="up-team-name"
                         type="text"
                         maxLength={80}
                         value={form.teamName}
-                        placeholder={copy.phTeamName}
+                        placeholder={copy.tmPhTeamName}
                         onChange={(e) => setForm((f) => ({ ...f, teamName: e.target.value }))}
-                      />
-                    </div>
-                    <div className="up-fl">
-                      <div className="up-ed-meta">
-                        <label htmlFor="up-contrib">{copy.lblContrib}</label>
-                        <span className="up-mono">{form.myContribution.length}/500</span>
-                      </div>
-                      <input
-                        className="up-well"
-                        id="up-contrib"
-                        type="text"
-                        maxLength={500}
-                        value={form.myContribution}
-                        placeholder={copy.phContrib}
-                        onChange={(e) => setForm((f) => ({ ...f, myContribution: e.target.value }))}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="up-team-row">
-                    <div className="up-team-top">
-                      <div className="up-team-who">
-                        <span className="up-face" style={{ background: `hsl(${CURRENT_USER.hue} 45% 34%)` }} aria-hidden="true">S</span>
-                        <b>{myName}</b>
-                        {form.leader === "me" && <span className="up-badge up-badge--lead">{copy.leaderBadge}</span>}
-                      </div>
-                      <label className="up-lradio">
-                        <input
-                          type="radio"
-                          name="up-leader"
-                          value="me"
-                          checked={form.leader === "me"}
-                          onChange={() => setForm((f) => ({ ...f, leader: "me" }))}
-                        />
-                        <span>{copy.setLeader}</span>
-                      </label>
-                    </div>
-                    {renderRoles("me", form.myRoles)}
-                  </div>
-
-                  {form.members.map((m, i) => (
-                    <div key={m.memberId} className="up-team-row">
-                      <div className="up-team-top">
-                        <div className="up-team-who">
-                          <span className="up-face" style={{ background: `hsl(${m.hue} 45% 34%)` }} aria-hidden="true">{m.name[0]}</span>
-                          <b>{m.name}</b>
-                          <span className="up-badge up-badge--pend">{copy.pendingBadge}</span>
-                          {form.leader === m.memberId && <span className="up-badge up-badge--lead">{copy.leaderBadge}</span>}
-                        </div>
-                        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                          <label className="up-lradio">
-                            <input
-                              type="radio"
-                              name="up-leader"
-                              value={m.memberId}
-                              checked={form.leader === m.memberId}
-                              onChange={() => setForm((f) => ({ ...f, leader: m.memberId }))}
-                            />
-                            <span>{copy.setLeader}</span>
-                          </label>
-                          <button
-                            type="button"
-                            className="up-pill-btn"
-                            style={{ height: 28 }}
-                            aria-label={copy.remove}
-                            onClick={() =>
-                              setForm((f) => ({
-                                ...f,
-                                members: f.members.filter((_, j) => j !== i),
-                                leader: f.leader === m.memberId ? "me" : f.leader,
-                              }))
-                            }
-                          >
-                            ×
-                          </button>
-                        </div>
-                      </div>
-                      {renderRoles(i, m.roles)}
-                    </div>
-                  ))}
-
-                  <div className="up-fl">
-                    <div className="up-ed-meta">
-                      <label htmlFor="up-member-search">{copy.lblInvite}</label>
-                      <span className="up-mono">{form.members.length}/19</span>
-                    </div>
-                    <div className="up-m-search">
-                      <input
-                        className="up-well"
-                        id="up-member-search"
-                        type="text"
-                        maxLength={100}
-                        autoComplete="off"
-                        value={memberQuery}
-                        disabled={form.members.length >= MAX_TEAMMATES}
-                        placeholder={copy.phInvite}
-                        onFocus={() => setMemberOpen(true)}
-                        onChange={(e) => {
-                          setMemberQuery(e.target.value);
-                          setMemberOpen(true);
+                        onBlur={() => {
+                          if (!form.teamName.trim()) setEditingTeamName(false);
                         }}
                       />
-                      {memberOpen && memberQuery.trim() && (
-                        <div className="up-s-pop">
-                          {memberHits.length ? (
-                            memberHits.map((u) => {
-                              const added = form.members.some((m) => m.memberId === u.memberId);
-                              return (
-                                <button
-                                  key={u.memberId}
-                                  type="button"
-                                  className="up-s-opt"
-                                  disabled={added}
-                                  onClick={() => {
-                                    if (form.members.length >= MAX_TEAMMATES) return;
-                                    setForm((f) => ({
-                                      ...f,
-                                      members: [...f.members, { memberId: u.memberId, name: u.name, nickname: u.nickname, username: u.username, hue: u.hue, roles: [], pending: true }],
-                                    }));
-                                    setMemberQuery("");
-                                    setMemberOpen(false);
-                                  }}
-                                >
-                                  <span className="up-face" style={{ width: 26, height: 26, fontSize: 11, background: `hsl(${u.hue} 45% 34%)` }} aria-hidden="true">
-                                    {u.name[0]}
-                                  </span>
-                                  <span style={{ minWidth: 0, flex: 1 }}>
-                                    <b>{u.name} ({u.nickname})</b>
-                                    <small>@{u.username}</small>
-                                  </span>
-                                  {added && <span className="up-badge up-badge--pend">{copy.added}</span>}
-                                </button>
-                              );
-                            })
-                          ) : (
-                            <div style={{ padding: 8, fontSize: 12, color: "var(--t3)" }}>{copy.noMatch}</div>
-                          )}
-                        </div>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      className="up-tm-name-trigger"
+                      onClick={() => {
+                        setEditingTeamName(true);
+                        window.setTimeout(() => teamNameInputRef.current?.focus(), 0);
+                      }}
+                    >
+                      {copy.tmNameTeam}
+                    </button>
+                  )}
+                </div>
+                <div className="up-tm-head__r">
+                  <div className="up-tm-layout-grp" role="group" aria-label={copy.tmLayoutLabel}>
+                    <button
+                      type="button"
+                      aria-pressed={effectiveTeamLayout === "rows"}
+                      onClick={() => {
+                        setTeamLayoutManual(true);
+                        setTeamLayoutMode("rows");
+                      }}
+                    >
+                      {copy.tmLayoutRows}
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={effectiveTeamLayout === "grid"}
+                      onClick={() => {
+                        setTeamLayoutManual(true);
+                        setTeamLayoutMode("grid");
+                      }}
+                    >
+                      {copy.tmLayoutGrid}
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    className="up-tm-add-btn"
+                    aria-expanded={teamSearchOpen}
+                    aria-controls="up-tm-invite-bar"
+                    disabled={form.members.length >= MAX_TEAMMATES && !teamSearchOpen}
+                    onClick={() => {
+                      const next = !teamSearchOpen;
+                      setTeamSearchOpen(next);
+                      setMemberQuery("");
+                      setMemberOpen(next);
+                      if (next) window.setTimeout(() => memberSearchInputRef.current?.focus(), 0);
+                    }}
+                  >
+                    {teamSearchOpen ? copy.tmDone : copy.tmAddMember}
+                  </button>
+                </div>
+              </div>
+
+              {teamSearchOpen && (
+                <div className="up-tm-invite-bar" id="up-tm-invite-bar">
+                  <div className="up-tm-invite-meta">
+                    <label htmlFor="up-member-search">{copy.lblInvite}</label>
+                    <span className="up-tm-invite-cap">{copy.tmMaxCap(form.members.length)}</span>
+                  </div>
+                  <div className="up-tm-invite-wrap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="m20 20-3.5-3.5" />
+                    </svg>
+                    <input
+                      ref={memberSearchInputRef}
+                      className="up-tm-invite-in"
+                      id="up-member-search"
+                      type="text"
+                      maxLength={100}
+                      autoComplete="off"
+                      value={memberQuery}
+                      disabled={form.members.length >= MAX_TEAMMATES}
+                      placeholder={copy.tmPhSearch}
+                      onFocus={() => setMemberOpen(true)}
+                      onChange={(e) => {
+                        setMemberQuery(e.target.value);
+                        setMemberOpen(true);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") {
+                          setTeamSearchOpen(false);
+                          setMemberQuery("");
+                          setMemberOpen(false);
+                        }
+                      }}
+                    />
+                  </div>
+                  {memberOpen && (
+                    <div className="up-s-pop">
+                      {(memberQuery.trim()
+                        ? memberHits
+                        : MOCK_DIRECTORY.filter((u) => !form.members.some((m) => m.memberId === u.memberId)).slice(0, 7)
+                      ).map((u) => {
+                        const added = form.members.some((m) => m.memberId === u.memberId);
+                        return (
+                          <button
+                            key={u.memberId}
+                            type="button"
+                            className="up-s-opt"
+                            disabled={added}
+                            onClick={() => {
+                              if (form.members.length >= MAX_TEAMMATES) return;
+                              setForm((f) => {
+                                const nextMembers = [
+                                  ...f.members,
+                                  { memberId: u.memberId, name: u.name, nickname: u.nickname, username: u.username, hue: u.hue, roles: [], pending: true },
+                                ];
+                                if (nextMembers.length >= MAX_TEAMMATES) setTeamSearchOpen(false);
+                                return { ...f, members: nextMembers };
+                              });
+                              setMemberQuery("");
+                              memberSearchInputRef.current?.focus();
+                            }}
+                          >
+                            <span className="up-face" style={{ width: 28, height: 28, fontSize: 12, background: `hsl(${u.hue} 45% 34%)` }} aria-hidden="true">
+                              {u.name[0]}
+                            </span>
+                            <span style={{ minWidth: 0, flex: 1 }}>
+                              <b>{u.name} ({u.nickname})</b>
+                              <small>@{u.username} · {u.discord}</small>
+                            </span>
+                            {added && <span className="up-badge up-badge--ok">{copy.added}</span>}
+                          </button>
+                        );
+                      })}
+                      {memberQuery.trim() && memberHits.length === 0 && (
+                        <div style={{ padding: 10, fontSize: 13, color: "var(--t3)" }}>{copy.noMatch}</div>
                       )}
                     </div>
-                  </div>
+                  )}
                 </div>
-              </details>
+              )}
+
+              {effectiveTeamLayout === "rows" ? (
+                <div className="up-tm-roster">
+                  {teamRoster.map((m) => {
+                    const isLead = form.leader === m.id;
+                    return (
+                      <div key={m.id} className="up-tm-rrow">
+                        <div className="up-tm-rtop">
+                          <div className="up-tm-rwho">
+                            <span className="up-face up-face--lg" style={{ background: `hsl(${m.hue} 45% 34%)` }} aria-hidden="true">
+                              {m.name[0]}
+                            </span>
+                            <div className="up-tm-rname">
+                              <b>{m.name}</b>
+                              {isLead && <span className="up-badge up-badge--lead">{copy.leaderBadge}</span>}
+                              {!m.isMe && (
+                                <span className={`up-badge ${m.pending ? "up-badge--pend" : "up-badge--ok"}`}>
+                                  {m.pending ? copy.tmWaiting : copy.tmConfirmed}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                          <div className="up-tm-racts">
+                            {!isLead && (
+                              <button
+                                type="button"
+                                className="up-tm-qbtn"
+                                onClick={() => setForm((f) => ({ ...f, leader: m.id }))}
+                              >
+                                {copy.tmSetLeader}
+                              </button>
+                            )}
+                            {!m.isMe && m.pending && (
+                              <button
+                                type="button"
+                                className={`up-tm-qbtn up-tm-qbtn--tonal${copiedInviteId === m.id ? " up-tm-qbtn--ok" : ""}`}
+                                onClick={() => handleTeamCopyInvite(m.id, m.nick)}
+                              >
+                                {copiedInviteId === m.id ? copy.copied : copy.copyInvite}
+                              </button>
+                            )}
+                            {!m.isMe && (
+                              <button
+                                type="button"
+                                className="up-tm-qbtn up-tm-qbtn--rm"
+                                aria-label={copy.tmRemoveAria(m.name)}
+                                onClick={() =>
+                                  setForm((f) => ({
+                                    ...f,
+                                    members: f.members.filter((_, j) => j !== m.memberIdx),
+                                    leader: f.leader === m.id ? "me" : f.leader,
+                                  }))
+                                }
+                              >
+                                ×
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                        <div className="up-tm-rroles">{renderRoles(m.target, m.roles)}</div>
+                        {m.isMe && (
+                          <div className="up-tm-contrib-wrap">
+                            <details
+                              className="up-tm-contrib-det"
+                              open={contribOpen}
+                              onToggle={(e) => {
+                                setContribOpen(e.currentTarget.open);
+                                if (e.currentTarget.open && contribTaRef.current) {
+                                  contribTaRef.current.style.height = "auto";
+                                  contribTaRef.current.style.height = `${contribTaRef.current.scrollHeight}px`;
+                                }
+                              }}
+                            >
+                              <summary>{form.myContribution.trim() ? copy.tmEditContrib : copy.tmAddContrib}</summary>
+                              <textarea
+                                ref={contribTaRef}
+                                className="up-tm-contrib-ta"
+                                id="up-contrib"
+                                rows={1}
+                                maxLength={500}
+                                value={form.myContribution}
+                                placeholder={copy.tmPhContrib}
+                                onChange={(e) => {
+                                  setForm((f) => ({ ...f, myContribution: e.target.value }));
+                                  e.currentTarget.style.height = "auto";
+                                  e.currentTarget.style.height = `${e.currentTarget.scrollHeight}px`;
+                                }}
+                              />
+                              <span className="up-tm-contrib-cnt">{form.myContribution.length}/500</span>
+                            </details>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="up-tm-agrid">
+                  {teamRoster.map((m) => {
+                    const isLead = form.leader === m.id;
+                    const isOpen = openGridCard === m.id;
+                    const roleSummary = m.roles.length ? m.roles.map(roleDisplay).join(", ") : copy.tmNoRoles;
+                    return (
+                      <article key={m.id} className={`up-tm-acard${isOpen ? " is-open" : ""}`}>
+                        <div className="up-tm-acard__top">
+                          <span className="up-face up-face--lg" style={{ background: `hsl(${m.hue} 45% 34%)` }} aria-hidden="true">
+                            {m.name[0]}
+                          </span>
+                          <div className="up-tm-acard__meta">
+                            <div className="up-tm-acard__name">{m.name}</div>
+                            <div className="up-tm-acard__sub">
+                              {isLead && <span className="up-badge up-badge--lead">{copy.leaderBadge}</span>}
+                              {!m.isMe && (
+                                <span className={`up-badge ${m.pending ? "up-badge--pend" : "up-badge--ok"}`}>
+                                  {m.pending ? copy.tmWaiting : copy.tmConfirmed}
+                                </span>
+                              )}
+                              <span className="up-tm-acard__roles">{roleSummary}</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="up-tm-acard__bar">
+                          <button
+                            type="button"
+                            className="up-tm-qbtn"
+                            aria-expanded={isOpen}
+                            onClick={() => setOpenGridCard(isOpen ? "" : m.id)}
+                          >
+                            {isOpen ? copy.tmDone : copy.tmEdit}
+                          </button>
+                          <div style={{ display: "flex", gap: 4 }}>
+                            {!m.isMe && m.pending && (
+                              <button
+                                type="button"
+                                className={`up-tm-qbtn up-tm-qbtn--tonal${copiedInviteId === m.id ? " up-tm-qbtn--ok" : ""}`}
+                                onClick={() => handleTeamCopyInvite(m.id, m.nick)}
+                              >
+                                {copiedInviteId === m.id ? copy.copied : copy.copyInvite}
+                              </button>
+                            )}
+                            {!m.isMe && (
+                              <button
+                                type="button"
+                                className="up-tm-qbtn up-tm-qbtn--rm"
+                                aria-label={copy.tmRemoveAria(m.name)}
+                                onClick={() =>
+                                  setForm((f) => ({
+                                    ...f,
+                                    members: f.members.filter((_, j) => j !== m.memberIdx),
+                                    leader: f.leader === m.id ? "me" : f.leader,
+                                  }))
+                                }
+                              >
+                                ×
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                        {isOpen && (
+                          <div className="up-tm-acard__edit">
+                            {renderRoles(m.target, m.roles)}
+                            {!isLead && (
+                              <div>
+                                <button
+                                  type="button"
+                                  className="up-tm-qbtn up-tm-qbtn--tonal"
+                                  onClick={() => setForm((f) => ({ ...f, leader: m.id }))}
+                                >
+                                  {copy.tmSetLeader}
+                                </button>
+                              </div>
+                            )}
+                            {m.isMe && (
+                              <div>
+                                <textarea
+                                  className="up-tm-contrib-ta"
+                                  id="up-contrib"
+                                  rows={1}
+                                  maxLength={500}
+                                  value={form.myContribution}
+                                  placeholder={copy.tmPhContrib}
+                                  onChange={(e) => {
+                                    setForm((f) => ({ ...f, myContribution: e.target.value }));
+                                    e.currentTarget.style.height = "auto";
+                                    e.currentTarget.style.height = `${e.currentTarget.scrollHeight}px`;
+                                  }}
+                                />
+                                <span className="up-tm-contrib-cnt">{form.myContribution.length}/500</span>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+
+              {form.members.length === 0 && <p className="up-tm-solo-note">{copy.tmSoloNote}</p>}
             </section>
+
+            {tmToastMsg && (
+              <div className={`up-toast${tmToastOn ? " is-on" : ""}`} role="status" aria-live="polite">
+                {tmToastMsg}
+              </div>
+            )}
 
             <section className="up-sec up-signoff">
               <div className="up-vis-strip">

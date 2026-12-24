@@ -32,6 +32,13 @@ type TeamRow = {
   leader: boolean;
 };
 
+type ToastKey =
+  | { kind: "link" }
+  | { kind: "discord"; title: string }
+  | { kind: "invite"; name: string }
+  | { kind: "qr" }
+  | null;
+
 const ChevronIcon = () => (
   <svg className="up-det__chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
     <path d="m6 9 6 6 6-6" />
@@ -162,7 +169,7 @@ export default function UploadPublished({
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedInviteId, setCopiedInviteId] = useState("");
   const [copiedId, setCopiedId] = useState(false);
-  const [toastMsg, setToastMsg] = useState("");
+  const [toastState, setToastState] = useState<ToastKey>(null);
   const [toastOn, setToastOn] = useState(false);
 
   const qrCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -239,12 +246,22 @@ export default function UploadPublished({
   };
   const payloadText = JSON.stringify(payload, null, 2);
 
-  const showToast = useCallback((msg: string) => {
-    setToastMsg(msg);
+  const showToast = useCallback((next: Exclude<ToastKey, null>) => {
+    setToastState(next);
     setToastOn(true);
     window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => setToastOn(false), 1800);
   }, []);
+
+  const toastMsg = toastState
+    ? toastState.kind === "link"
+      ? copy.toastLink
+      : toastState.kind === "discord"
+        ? copy.toastDiscord(toastState.title)
+        : toastState.kind === "invite"
+          ? copy.toastInvite(toastState.name)
+          : copy.toastQr
+    : "";
 
   useEffect(() => {
     if (qrOpen && qrCanvasRef.current) drawQr(qrCanvasRef.current, canonicalUrl);
@@ -267,20 +284,20 @@ export default function UploadPublished({
   const handleCopyLink = () => {
     writeClipboard(canonicalUrl);
     setCopiedLink(true);
-    showToast(copy.toastLink);
+    showToast({ kind: "link" });
     window.clearTimeout(linkTimerRef.current);
     linkTimerRef.current = window.setTimeout(() => setCopiedLink(false), 1500);
   };
 
   const handleDiscord = () => {
     writeClipboard(`${title} — ${tagline}\n${canonicalUrl}`);
-    showToast(copy.toastDiscord(title));
+    showToast({ kind: "discord", title });
   };
 
   const handleCopyInvite = (member: TeamRow) => {
     writeClipboard(`${canonicalUrl}?invite=${encodeURIComponent(member.id)}`);
     setCopiedInviteId(member.id);
-    showToast(copy.toastInvite(member.nick));
+    showToast({ kind: "invite", name: member.nick });
     window.clearTimeout(inviteTimerRef.current);
     inviteTimerRef.current = window.setTimeout(() => {
       setCopiedInviteId((cur) => (cur === member.id ? "" : cur));
@@ -302,7 +319,7 @@ export default function UploadPublished({
       a.href = qr.toDataURL("image/png");
       a.click();
     }
-    showToast(copy.toastQr);
+    showToast({ kind: "qr" });
   };
 
   const encUrl = encodeURIComponent(canonicalUrl);

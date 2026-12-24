@@ -1900,3 +1900,561 @@ html.theme-swap .up-page *::after {
     min-height: 52px;
   }
 }
+
+/* =========================================================
+   Team Section (ported from mockups/team-layout-v1.html)
+   Box-free tonal surfaces + bottom hairlines only
+   ========================================================= */
+.up-tm-sec {
+  min-width: 0;
+}
+
+.up-tm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 14px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--up-hair);
+}
+
+.up-tm-head__l {
+  display: flex;
+  align-items: baseline;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.up-tm-head h2 {
+  margin: 0;
+  font: 600 22px/1.2 var(--disp);
+  letter-spacing: -.015em;
+  color: var(--t1);
+}
+
+.up-tm-head__r {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.up-tm-count {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--up-surface);
+  color: var(--t2);
+  font: 500 12px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.up-tm-name-trigger {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: var(--t3);
+  cursor: pointer;
+  font: 500 14px/1.2 var(--f);
+  text-decoration: underline;
+  text-decoration-color: var(--up-hair);
+  text-underline-offset: 4px;
+}
+
+.up-tm-name-trigger:hover {
+  color: var(--t1);
+  text-decoration-color: var(--t1);
+}
+
+.up-tm-name-inline {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.up-tm-name-in {
+  border: 0;
+  border-bottom: 1.5px solid var(--up-hair);
+  border-radius: 0;
+  background: transparent;
+  padding: 2px 2px 3px;
+  font: 600 17px/1.2 var(--disp);
+  color: var(--t1);
+  width: min(220px, 56vw);
+}
+
+.up-tm-name-in:focus {
+  outline: none;
+  border-bottom-color: var(--up-acc);
+}
+
+.up-tm-name-in::placeholder {
+  color: var(--t3);
+  font-weight: 400;
+}
+
+.up-tm-layout-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--up-surface);
+}
+
+.up-tm-layout-grp button {
+  border: 0;
+  background: transparent;
+  color: var(--t2);
+  font: 500 12px/1 var(--f);
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.up-tm-layout-grp button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--t1);
+}
+
+.up-tm-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--up-acc);
+  color: var(--up-on-acc);
+  font: 600 13px/1 var(--disp);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--up-dur) var(--up-ease);
+}
+
+.up-tm-add-btn:hover:not(:disabled) {
+  background: var(--up-acc-hover);
+}
+
+.up-tm-add-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.up-tm-add-btn[aria-expanded="true"] {
+  background: var(--up-surface);
+  color: var(--t1);
+}
+
+.up-tm-add-btn[aria-expanded="true"]:hover:not(:disabled) {
+  background: var(--up-surface2);
+}
+
+/* Search bar (counter cleanly above input so placeholder never clips) */
+.up-tm-invite-bar {
+  position: relative;
+  margin-top: 14px;
+  animation: up-tm-bar-in 180ms var(--up-spring) both;
+}
+
+@keyframes up-tm-bar-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.up-tm-invite-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font: 500 12px/1.2 var(--f);
+  color: var(--t3);
+}
+
+.up-tm-invite-cap {
+  font: 500 11px/1 var(--mono);
+  color: var(--t3);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.up-tm-invite-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--up-surface);
+  transition: background-color var(--up-dur) var(--up-ease), box-shadow var(--up-dur) var(--up-ease);
+}
+
+.up-tm-invite-wrap:focus-within {
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--up-acc);
+}
+
+.up-tm-invite-wrap svg {
+  color: var(--t3);
+  flex: none;
+}
+
+.up-tm-invite-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 14px;
+  color: var(--t1);
+}
+
+.up-tm-invite-in::placeholder {
+  color: var(--t3);
+}
+
+.up-face--lg {
+  width: 36px;
+  height: 36px;
+  font-size: 14px;
+}
+
+.up-badge--ok {
+  background: var(--up-ok-bg);
+  color: var(--up-ok);
+}
+
+.up-rchip--ghost {
+  background: transparent;
+  color: var(--t3);
+  padding: 0 8px;
+}
+
+.up-rchip--ghost:hover {
+  background: var(--up-surface);
+  color: var(--t1);
+}
+
+.up-tm-custom-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.up-tm-custom-role input {
+  height: 28px;
+  width: 132px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--up-surface);
+  font-size: 12px;
+  color: var(--t1);
+}
+
+.up-tm-custom-role input:focus {
+  outline: none;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--up-acc);
+}
+
+.up-tm-custom-role button {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--up-surface2);
+  color: var(--t1);
+  font: 500 12px/1 var(--f);
+  cursor: pointer;
+}
+
+/* Quiet row actions */
+.up-tm-qbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--t2);
+  font: 500 12px/1 var(--f);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.up-tm-qbtn:hover {
+  background: var(--up-surface);
+  color: var(--t1);
+}
+
+.up-tm-qbtn--tonal {
+  background: var(--up-surface);
+  color: var(--t1);
+}
+
+.up-tm-qbtn--tonal:hover {
+  background: var(--up-surface2);
+}
+
+.up-tm-qbtn--ok {
+  background: var(--up-acc);
+  color: var(--up-on-acc);
+}
+
+.up-tm-qbtn--ok:hover {
+  background: var(--up-acc-hover);
+  color: var(--up-on-acc);
+}
+
+.up-tm-qbtn--rm {
+  color: var(--t3);
+  width: 32px;
+  padding: 0;
+}
+
+.up-tm-qbtn--rm:hover {
+  background: var(--up-surface);
+  color: var(--up-err);
+}
+
+/* Layout A: Roster Rows */
+.up-tm-roster {
+  margin-top: 4px;
+}
+
+.up-tm-rrow {
+  display: grid;
+  gap: 10px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--up-hair);
+}
+
+.up-tm-rtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+}
+
+.up-tm-rwho {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.up-tm-rname {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.up-tm-rname b {
+  font: 600 15px/1.25 var(--f);
+  color: var(--t1);
+  overflow-wrap: anywhere;
+}
+
+.up-tm-racts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.up-tm-rroles {
+  padding-left: 47px;
+}
+
+.up-tm-contrib-wrap {
+  padding-left: 47px;
+  margin-top: 2px;
+}
+
+.up-tm-contrib-det summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 500 12px/1.3 var(--f);
+  color: var(--t3);
+  padding: 4px 0;
+}
+
+.up-tm-contrib-det summary::-webkit-details-marker {
+  display: none;
+}
+
+.up-tm-contrib-det summary:hover {
+  color: var(--t1);
+}
+
+.up-tm-contrib-ta {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--up-surface);
+  color: var(--t1);
+  font-size: 13px;
+  line-height: 1.45;
+  resize: none;
+  overflow: hidden;
+  min-height: 40px;
+}
+
+.up-tm-contrib-ta:focus {
+  outline: none;
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--up-acc);
+}
+
+.up-tm-contrib-cnt {
+  display: block;
+  text-align: right;
+  margin-top: 3px;
+  font: 400 11px/1 var(--mono);
+  color: var(--t3);
+}
+
+/* Layout B: Avatar Grid (badges live on subline so long names never truncate next to pill) */
+.up-tm-agrid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(244px, 1fr));
+  gap: 12px;
+}
+
+.up-tm-acard {
+  background: var(--up-surface);
+  border-radius: 12px;
+  padding: 13px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  transition: background-color var(--up-dur) var(--up-ease);
+}
+
+.up-tm-acard.is-open {
+  background: var(--card);
+  box-shadow: var(--up-shadow);
+}
+
+.up-tm-acard__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.up-tm-acard__meta {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 4px;
+}
+
+.up-tm-acard__name {
+  font: 600 14px/1.25 var(--f);
+  color: var(--t1);
+  overflow-wrap: anywhere;
+}
+
+.up-tm-acard__sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.up-tm-acard__roles {
+  font-size: 12px;
+  color: var(--t2);
+  overflow-wrap: anywhere;
+}
+
+.up-tm-acard__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--up-hair);
+}
+
+.up-tm-acard__edit {
+  display: grid;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--up-hair);
+}
+
+.up-tm-solo-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--t3);
+}
+
+@media (max-width: 599px) {
+  .up-tm-rroles,
+  .up-tm-contrib-wrap {
+    padding-left: 0;
+  }
+  .up-tm-agrid {
+    grid-template-columns: 1fr;
+  }
+  .up-tm-add-btn {
+    height: 44px;
+    padding: 0 16px;
+  }
+  .up-tm-name-trigger {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .up-tm-layout-grp button {
+    height: 44px;
+    padding: 0 12px;
+  }
+  .up-tm-invite-wrap {
+    height: 48px;
+  }
+  .up-tm-sec .up-rchip {
+    height: 44px;
+    padding: 0 13px;
+  }
+  .up-tm-qbtn {
+    height: 44px;
+    padding: 0 14px;
+  }
+  .up-tm-qbtn--rm {
+    width: 44px;
+  }
+  .up-tm-contrib-det summary {
+    min-height: 44px;
+  }
+  .up-tm-custom-role input,
+  .up-tm-custom-role button {
+    height: 44px;
+  }
+}
