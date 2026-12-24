@@ -325,7 +325,7 @@ class ProjectPage {
     const go = (i: number) => {
       if (this.preview) { this.preview.stop(); this.preview = null; }
       gal.querySelectorAll(":scope > :not(.gal__art):not(.gal__play):not(.gal__nav):not(.gal__count):not(.gal__prog)").forEach((e) => e.remove());
-      this.at = Math.max(0, Math.min(slides.length - 1, i));
+      this.at = slides.length > 0 ? ((i % slides.length) + slides.length) % slides.length : 0;
       const s = slides[this.at];
       const old = art.childElementCount && !calmNow() ? (art.cloneNode(true) as HTMLElement) : null;
       art.innerHTML = renderFrame(bare, s.frame);
