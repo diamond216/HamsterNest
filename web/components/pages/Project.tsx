@@ -544,7 +544,7 @@ export default function Project() {
   }, [manageOpen]);
 
   const isTh = lang === "th";
-  const editHref = `${BASE}${Paths.upload()}?edit=${encodeURIComponent(slug)}`;
+  const editHref = `${BASE}${Paths.edit(slug)}`;
   const activeWork = works.find((x) => x.id === slug) || works[0];
 
   const handlePatchTheme = (patch: Partial<ProjectTheme>) => {

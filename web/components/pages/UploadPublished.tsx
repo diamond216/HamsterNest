@@ -258,10 +258,10 @@ export default function UploadPublished({
           </p>
         </div>
         <div className="up-pub-head-actions">
-          <button type="button" className="up-head-btn up-head-btn--primary" onClick={onEdit}>
+          <a className="up-head-btn up-head-btn--primary" href={Paths.edit(slug)}>
             <EditIcon />
             <span>{copy.editProject}</span>
-          </button>
+          </a>
           <button type="button" className="up-head-btn up-head-btn--secondary" onClick={onPostAnother}>
             <PlusIcon />
             <span>{copy.postAnother}</span>

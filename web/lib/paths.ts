@@ -15,14 +15,15 @@ export const Paths = {
   project: (id: string, part = "") => `/project/#${id}${part ? "&" + part : ""}`,
   profile: (handle: string, tab = "") => `/profile/#${handle}${tab ? "/" + tab : ""}`,
   upload: () => "/upload/",
+  edit: (id: string) => `/edit/#${id}`,
   settings: () => "/settings/",
 };
 
-export type PageName = "home" | "devlogs" | "project" | "profile" | "upload" | "settings" | "";
+export type PageName = "home" | "devlogs" | "project" | "profile" | "upload" | "edit" | "settings" | "";
 
 export const pageOf = (pathname: string): PageName => {
   const p = pathname.replace(/\/+$/, "");
   if (p === "") return "home";
-  const m = p.match(/^\/(devlogs|project|profile|upload|settings)$/);
+  const m = p.match(/^\/(devlogs|project|profile|upload|edit|settings)$/);
   return m ? (m[1] as PageName) : "";
 };
