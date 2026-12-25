@@ -326,6 +326,7 @@ const I18N = {
     phSubtitle: "e.g. Hamster Game Jam 2026",
     lblStory: "Description",
     phStory: "How you built it and what makes it fun.",
+    descGuide: "Share what it does, how you built it, key features or controls, and what you learned.",
     secSchool: "School & province",
     lblSchool: "School",
     phSchool: "Triam Udom Suksa School",
@@ -427,6 +428,7 @@ const I18N = {
     phSubtitle: "เช่น Hamster Game Jam 2026",
     lblStory: "รายละเอียด",
     phStory: "เล่าวิธีสร้างและจุดเด่นของผลงาน",
+    descGuide: "เล่าว่าผลงานทำอะไรได้ สร้างอย่างไร ปุ่มควบคุมหรือฟีเจอร์หลัก และสิ่งที่ได้เรียนรู้",
     secSchool: "โรงเรียนและจังหวัด",
     lblSchool: "โรงเรียน",
     phSchool: "โรงเรียนเตรียมอุดมศึกษา",
@@ -1141,9 +1143,11 @@ export default function EditProject() {
             <label htmlFor="ed-story">{copy.lblStory}</label>
             <span className="up-mono">{draft.description.length}/2000</span>
           </div>
+          <p className="up-desc-guide" id="ed-story-guide">{copy.descGuide}</p>
           <textarea
             id="ed-story"
             className="up-well up-well--ta"
+            aria-describedby="ed-story-guide"
             rows={4}
             maxLength={2000}
             value={draft.description}

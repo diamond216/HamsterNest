@@ -739,6 +739,12 @@ html.theme-swap .up-page *::after {
   margin-top: 24px;
 }
 
+.up-desc-guide {
+  margin: 0;
+  font: 400 13px/1.45 var(--f);
+  color: var(--t2);
+}
+
 /* v6 interaction & Light-mode surface definition polish */
 .up-vid-row.is-empty {
   border: 0 !important;

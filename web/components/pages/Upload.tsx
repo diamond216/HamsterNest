@@ -1232,9 +1232,11 @@ export default function Upload() {
                 <label htmlFor="up-desc">{copy.lblStory}</label>
                 <span className="up-mono">{form.description.length}/600</span>
               </div>
+              <p className="up-desc-guide" id="up-desc-guide">{copy.descGuide}</p>
               <textarea
                 className="up-well up-well--ta"
                 id="up-desc"
+                aria-describedby="up-desc-guide"
                 rows={4}
                 maxLength={600}
                 value={form.description}
