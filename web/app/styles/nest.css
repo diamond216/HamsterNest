@@ -421,6 +421,7 @@ html:not(.calm) .chips--leave .chips__panel .chip{animation:none}
   .chips--open .chips__panel{display:flex}
   .chips__panel .chips__g{flex-wrap:wrap;overflow:visible;margin:0;padding:0;max-width:none}
   .chips__panel .chips__g--rk{margin-left:0}
+  .chips__panel .chip{min-height:44px}
   .grid{gap:25px}
   .hero{aspect-ratio:4/5;max-height:min(440px,60vh);margin:12px 0 4px}
   .hero__in{padding:24px;background:linear-gradient(0deg,rgba(14,12,10,.9),rgba(14,12,10,.8) 55%,rgba(14,12,10,.2))}

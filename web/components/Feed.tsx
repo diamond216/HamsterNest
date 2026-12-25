@@ -57,6 +57,41 @@ function Card({ w, i, did, t }: { w: Work; i: number; did: string; t: T }) {
   );
 }
 
+function CategoryIcon({ room }: { room: Tab }) {
+  if (room === "Game") {
+    return (
+      <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="2" y="6" width="20" height="12" rx="4" />
+        <path d="M6 12h4M8 10v4M15.5 11h.01M18 13h.01" />
+      </svg>
+    );
+  }
+  if (room === "IoT") {
+    return (
+      <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="6" y="6" width="12" height="12" rx="2" />
+        <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3" />
+      </svg>
+    );
+  }
+  if (room === "Web") {
+    return (
+      <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+      </svg>
+    );
+  }
+  return (
+    <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+    </svg>
+  );
+}
+
 const Sk = () => <div className="pc pc--sk" aria-hidden="true"><span className="pc__pic sk" /><span className="sk sk--t" /><span className="sk sk--s" /></div>;
 
 export function Feed<I = Work>(cfg: FeedConfig<I>) {
@@ -293,7 +328,10 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
         <div className="chips__panel" id={`chips-${uid}`}>
         <div className="chips__g" role="group" aria-label={t("Categories")}>
           {(["All", ...ROOMS] as Tab[]).map((r) => (
-            <button key={r} type="button" className="chip" data-room={r} aria-pressed={f.tab === r} onClick={() => { if (r !== f.tab) pillArm.current = true; change((x) => ({ ...x, tab: r })); }}>{t(r === "All" ? "All categories" : r)}</button>
+            <button key={r} type="button" className="chip" data-room={r} aria-pressed={f.tab === r} onClick={() => { if (r !== f.tab) pillArm.current = true; change((x) => ({ ...x, tab: r })); }}>
+              <CategoryIcon room={r} />
+              <span>{t(r === "All" ? "All categories" : r)}</span>
+            </button>
           ))}
         </div>
         {!cfg.noRank && (
