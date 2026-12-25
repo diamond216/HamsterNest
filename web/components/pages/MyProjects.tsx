@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNest } from "@/lib/nest";
 import SelectDropdown, { type SelectGroup } from "@/components/SelectDropdown";
 import { works, type Work } from "@/lib/data/works";
+import { Session } from "@/lib/session";
 import { draw } from "@/lib/art";
 import { BASE, Paths } from "@/lib/paths";
 import { thaiLang } from "@/lib/i18n";
@@ -92,6 +93,9 @@ const COPY = {
     emptyTitle: "No matching projects",
     emptyBody: (q: string) => `Nothing in your projects matches "${q}". Try another word or reset search.`,
     resetFilters: "Reset search",
+    signedOutTitle: "You are not logged in",
+    signedOutBody: "Log in to view and manage only the projects you created or lead.",
+    logInBtn: "Log in",
   },
   th: {
     pageTitle: "ผลงานของฉัน - Hamster Nest",
@@ -115,6 +119,9 @@ const COPY = {
     emptyTitle: "ไม่พบผลงานที่ตรงกัน",
     emptyBody: (q: string) => `ไม่มีผลงานของคุณที่ตรงกับ "${q}" ลองคำอื่นหรือล้างการค้นหา`,
     resetFilters: "ล้างการค้นหา",
+    signedOutTitle: "ยังไม่ได้เข้าสู่ระบบ",
+    signedOutBody: "เข้าสู่ระบบเพื่อดูและจัดการเฉพาะผลงานที่คุณสร้างหรือเป็นหัวหน้าทีม",
+    logInBtn: "เข้าสู่ระบบ",
   },
 };
 
@@ -136,6 +143,22 @@ function updateAge(w: Work): number {
   return 9999;
 }
 
+function formatUpdatedWhen(raw: string, lang: "en" | "th"): string {
+  if (lang !== "th") return raw;
+  const s = String(raw || "").trim().toLowerCase();
+  if (s === "today") return "วันนี้";
+  if (s === "yesterday") return "เมื่อวาน";
+  if (s === "last week") return "สัปดาห์ที่แล้ว";
+  if (s === "last month") return "เดือนที่แล้ว";
+  if (s === "last year") return "ปีที่แล้ว";
+  const m = s.match(/^(\d+)\s+(day|week|month|year)s?\s+ago$/);
+  if (m) {
+    const unit = { day: "วัน", week: "สัปดาห์", month: "เดือน", year: "ปี" }[m[2]] || m[2];
+    return `${m[1]} ${unit}ที่แล้ว`;
+  }
+  return raw;
+}
+
 function originOf(w: Work): string {
   if (w.originSubtitle) return w.originSubtitle;
   if (w.event) return w.event;
@@ -155,10 +178,10 @@ export default function MyProjects() {
     document.title = copy.pageTitle;
   }, [copy.pageTitle]);
 
-  // Owner-only: strictly the signed-in user's own projects
+  // Owner-only: strictly empty when signed out, else the signed-in user's own projects
   const ownProjects = useMemo(
-    () => works.filter((w) => w.maker === user.name || w.leader === user.name),
-    [user.name],
+    () => (signedIn ? works.filter((w) => w.maker === user.name || w.leader === user.name) : []),
+    [signedIn, user.name],
   );
 
   const visibleProjects = useMemo(() => {
@@ -215,7 +238,7 @@ export default function MyProjects() {
                 <span className="mp-scope-dot" aria-hidden="true" />
                 <span>{copy.scopePill}</span>
               </span>
-              <span className="mp-count-pill">{copy.countTotal(ownProjects.length)}</span>
+              {signedIn && <span className="mp-count-pill">{copy.countTotal(ownProjects.length)}</span>}
             </div>
             <h1>{copy.heading}</h1>
             <p className="mp-head__lead">
@@ -230,105 +253,121 @@ export default function MyProjects() {
           </div>
         </header>
 
-        {/* Compact Search & Sort Bar */}
-        <div className="mp-bar">
-          <div className="mp-search">
-            <SearchIcon />
-            <input
-              type="search"
-              value={query}
-              placeholder={copy.phSearch}
-              aria-label={copy.phSearch}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            {query && (
-              <button
-                type="button"
-                className="mp-search__clear"
-                aria-label={copy.clearSearch}
-                onClick={() => setQuery("")}
-              >
-                <CloseIcon />
-              </button>
-            )}
-          </div>
-          <div className="mp-sort-wrap">
-            <SelectDropdown
-              ariaLabel={copy.sortAria}
-              value={sortBy}
-              placeholder={copy.sortAria}
-              groups={sortGroups}
-              onChange={(val) => setSortBy(val as SortMode)}
-            />
-          </div>
-        </div>
-
-        {/* Project Rows or Empty State */}
-        {visibleProjects.length > 0 ? (
-          <div className="mp-list">
-            {visibleProjects.map((w, i) => {
-              const dot = ROOM_DOT[w.room] || "#766D63";
-              const roomLabel = lang === "th" ? ROOM_TH[w.room] || w.room : w.room;
-              const origin = originOf(w);
-              const isReslash = w.id === "re-slash";
-              const thumbSvg = draw(w, i % 7).replace("<svg ", '<svg style="width:100%;height:100%;display:block" ');
-              return (
-                <article key={w.id} className="mp-card">
-                  <Link className="mp-thumb" href={Paths.project(w.id)} aria-label={w.name}>
-                    {isReslash ? (
-                      <img src={`${BASE}/hero/reslash/reslash-1920.jpg`} alt={w.name} />
-                    ) : (
-                      <span
-                        role="img"
-                        aria-label={w.name}
-                        style={{ display: "block", width: "100%", height: "100%" }}
-                        dangerouslySetInnerHTML={{ __html: thumbSvg }}
-                      />
-                    )}
-                  </Link>
-                  <div className="mp-body">
-                    <div className="mp-title-row">
-                      <h2 lang={thaiLang(w.name)}>{w.name}</h2>
-                      <span className="mp-status mp-status--live">
-                        <i aria-hidden="true" />
-                        <span>{copy.statusLive}</span>
-                      </span>
-                    </div>
-                    <p className="mp-tagline">{w.shortDescription || w.blurb}</p>
-                    <div className="mp-meta">
-                      <span className="mp-cat">
-                        <span className="mp-cat__dot" style={{ background: dot }} aria-hidden="true" />
-                        <span>{roomLabel}</span>
-                      </span>
-                      {origin && <span className="mp-origin">{origin}</span>}
-                      <span className="mp-date">{copy.updatedPrefix(w.update.when)}</span>
-                    </div>
-                  </div>
-                  <div className="mp-acts">
-                    <Link className="ed-head-btn ed-head-btn--secondary mp-btn-sm" href={Paths.edit(w.id)}>
-                      <EditIcon />
-                      <span>{copy.editBtn}</span>
-                    </Link>
-                    <Link className="ed-head-btn ed-head-btn--ghost mp-btn-sm" href={Paths.project(w.id)}>
-                      <ExternalBoxIcon />
-                      <span>{copy.viewLiveBtn}</span>
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        ) : (
+        {/* Signed-out gate OR owner project workspace */}
+        {!signedIn ? (
           <div className="mp-empty">
             <div className="mp-empty__ico">
               <FolderIcon />
             </div>
-            <h2>{copy.emptyTitle}</h2>
-            <p>{copy.emptyBody(query.trim())}</p>
-            <button type="button" className="ed-head-btn ed-head-btn--secondary" onClick={() => setQuery("")}>
-              {copy.resetFilters}
+            <h2>{copy.signedOutTitle}</h2>
+            <p>{copy.signedOutBody}</p>
+            <button type="button" className="ed-head-btn ed-head-btn--primary" onClick={() => Session.signIn()}>
+              {copy.logInBtn}
             </button>
           </div>
+        ) : (
+          <>
+            {/* Compact Search & Sort Bar */}
+            <div className="mp-bar">
+              <div className="mp-search">
+                <SearchIcon />
+                <input
+                  type="search"
+                  value={query}
+                  placeholder={copy.phSearch}
+                  aria-label={copy.phSearch}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                {query && (
+                  <button
+                    type="button"
+                    className="mp-search__clear"
+                    aria-label={copy.clearSearch}
+                    onClick={() => setQuery("")}
+                  >
+                    <CloseIcon />
+                  </button>
+                )}
+              </div>
+              <div className="mp-sort-wrap">
+                <SelectDropdown
+                  ariaLabel={copy.sortAria}
+                  value={sortBy}
+                  placeholder={copy.sortAria}
+                  groups={sortGroups}
+                  onChange={(val) => setSortBy(val as SortMode)}
+                />
+              </div>
+            </div>
+
+            {/* Project Rows or Empty State */}
+            {visibleProjects.length > 0 ? (
+              <div className="mp-list">
+                {visibleProjects.map((w, i) => {
+                  const dot = ROOM_DOT[w.room] || "#766D63";
+                  const roomLabel = lang === "th" ? ROOM_TH[w.room] || w.room : w.room;
+                  const origin = originOf(w);
+                  const isReslash = w.id === "re-slash";
+                  const thumbSvg = draw(w, i % 7).replace("<svg ", '<svg style="width:100%;height:100%;display:block" ');
+                  return (
+                    <article key={w.id} className="mp-card">
+                      <Link className="mp-thumb" href={Paths.project(w.id)} aria-label={w.name}>
+                        {isReslash ? (
+                          <img src={`${BASE}/hero/reslash/reslash-1920.jpg`} alt={w.name} />
+                        ) : (
+                          <span
+                            role="img"
+                            aria-label={w.name}
+                            style={{ display: "block", width: "100%", height: "100%" }}
+                            dangerouslySetInnerHTML={{ __html: thumbSvg }}
+                          />
+                        )}
+                      </Link>
+                      <div className="mp-body">
+                        <div className="mp-title-row">
+                          <h2 lang={thaiLang(w.name)}>{w.name}</h2>
+                          <span className="mp-status mp-status--live">
+                            <i aria-hidden="true" />
+                            <span>{copy.statusLive}</span>
+                          </span>
+                        </div>
+                        <p className="mp-tagline">{w.shortDescription || w.blurb}</p>
+                        <div className="mp-meta">
+                          <span className="mp-cat">
+                            <span className="mp-cat__dot" style={{ background: dot }} aria-hidden="true" />
+                            <span>{roomLabel}</span>
+                          </span>
+                          {origin && <span className="mp-origin">{origin}</span>}
+                          <span className="mp-date">{copy.updatedPrefix(formatUpdatedWhen(w.update.when, lang))}</span>
+                        </div>
+                      </div>
+                      <div className="mp-acts">
+                        <Link className="ed-head-btn ed-head-btn--secondary mp-btn-sm" href={Paths.edit(w.id)}>
+                          <EditIcon />
+                          <span>{copy.editBtn}</span>
+                        </Link>
+                        <Link className="ed-head-btn ed-head-btn--ghost mp-btn-sm" href={Paths.project(w.id)}>
+                          <ExternalBoxIcon />
+                          <span>{copy.viewLiveBtn}</span>
+                        </Link>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="mp-empty">
+                <div className="mp-empty__ico">
+                  <FolderIcon />
+                </div>
+                <h2>{copy.emptyTitle}</h2>
+                <p>{copy.emptyBody(query.trim())}</p>
+                <button type="button" className="ed-head-btn ed-head-btn--secondary" onClick={() => setQuery("")}>
+                  {copy.resetFilters}
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </main>
