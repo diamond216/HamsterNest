@@ -6,6 +6,7 @@ export type SelectOption = {
   id: string;
   label: string;
   badge?: string;
+  dot?: string;
 };
 
 export type SelectGroup = {
@@ -170,7 +171,13 @@ export default function SelectDropdown({
         <span className="up-org-trig__val">
           {selectedOption ? (
             <>
-              {showDot && <span className="up-org-trig__dot" aria-hidden="true" />}
+              {(showDot || selectedOption.dot) && (
+                <span
+                  className="up-org-trig__dot"
+                  style={selectedOption.dot ? { background: selectedOption.dot } : undefined}
+                  aria-hidden="true"
+                />
+              )}
               <span>{selectedOption.label}</span>
               {autoBadge && <em className="up-org-trig__auto">{autoBadge}</em>}
             </>
@@ -234,6 +241,7 @@ export default function SelectDropdown({
                           onClick={() => commit(it.id)}
                         >
                           <span className="up-org-opt__l">
+                            {it.dot && <span className="up-rdot" style={{ background: it.dot }} aria-hidden="true" />}
                             <span>{it.label}</span>
                             {it.badge && <span className="up-org-opt__now">{it.badge}</span>}
                           </span>

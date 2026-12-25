@@ -694,6 +694,11 @@
   .ed-danger-row {
     flex-direction: column;
     align-items: stretch;
+    gap: 12px;
+  }
+
+  .ed-danger-row__copy {
+    flex: none;
   }
 
   .ed-btn-danger {

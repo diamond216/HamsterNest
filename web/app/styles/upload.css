@@ -735,6 +735,10 @@ html.theme-swap .up-page *::after {
   line-height: 1.55;
 }
 
+.up-desc-full {
+  margin-top: 24px;
+}
+
 /* v6 interaction & Light-mode surface definition polish */
 .up-vid-row.is-empty {
   border: 0 !important;

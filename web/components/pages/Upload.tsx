@@ -655,24 +655,6 @@ export default function Upload() {
             <div className="up-room-bar">
               <h1>{copy.heading}</h1>
               <div className="up-room-actions">
-                <div className="up-rooms" role="group" aria-label={copy.roomGroupLabel}>
-                  {GENRES.map((g) => (
-                    <button
-                      key={g.id}
-                      type="button"
-                      className="up-rbtn"
-                      aria-pressed={form.genre === g.id}
-                      onClick={() => {
-                        setForm((f) => ({ ...f, genre: g.id, genreOther: g.id !== "other" ? "" : f.genreOther }));
-                        clearError("genre");
-                        setTicketPop((n) => n + 1);
-                      }}
-                    >
-                      <span className="up-rdot" style={{ background: g.dot }} />
-                      <span>{lang === "th" ? g.th : g.en}</span>
-                    </button>
-                  ))}
-                </div>
                 <button
                   ref={pvOpenBtnRef}
                   type="button"
@@ -983,6 +965,34 @@ export default function Upload() {
               </div>
 
               <div className="up-copy-col">
+                <div className="up-fl">
+                  <div className="up-ed-meta">
+                    <span id="up-category-lbl">
+                      {lang === "th" ? "หมวดหมู่" : "Category"}
+                      <span className="up-req">*</span>
+                    </span>
+                  </div>
+                  <SelectDropdown
+                    ariaLabelledBy="up-category-lbl"
+                    value={form.genre}
+                    placeholder={lang === "th" ? "หมวดหมู่" : "Category"}
+                    groups={[
+                      {
+                        items: GENRES.map((g) => ({
+                          id: g.id,
+                          label: lang === "th" ? g.th : g.en,
+                          dot: g.dot,
+                        })),
+                      },
+                    ]}
+                    onChange={(val) => {
+                      setForm((f) => ({ ...f, genre: val, genreOther: val !== "other" ? "" : f.genreOther }));
+                      clearError("genre");
+                      setTicketPop((n) => n + 1);
+                    }}
+                  />
+                </div>
+
                 {form.genre === "other" && (
                   <div className={`up-fl${errors.genreOther ? " is-err" : ""}`}>
                     <div className="up-ed-meta">
@@ -1214,23 +1224,24 @@ export default function Upload() {
                   </div>
                 )}
 
-                <div className="up-fl">
-                  <div className="up-ed-meta">
-                    <label htmlFor="up-desc">{copy.lblStory}</label>
-                    <span className="up-mono">{form.description.length}/600</span>
-                  </div>
-                  <textarea
-                    className="up-well up-well--ta"
-                    id="up-desc"
-                    rows={4}
-                    maxLength={600}
-                    value={form.description}
-                    placeholder={copy.phStory}
-                    onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                  />
-                </div>
               </div>
             </section>
+
+            <div className="up-fl up-desc-full">
+              <div className="up-ed-meta">
+                <label htmlFor="up-desc">{copy.lblStory}</label>
+                <span className="up-mono">{form.description.length}/600</span>
+              </div>
+              <textarea
+                className="up-well up-well--ta"
+                id="up-desc"
+                rows={4}
+                maxLength={600}
+                value={form.description}
+                placeholder={copy.phStory}
+                onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
+              />
+            </div>
 
             <section className="up-sec">
               <details

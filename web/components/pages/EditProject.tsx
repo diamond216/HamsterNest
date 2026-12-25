@@ -300,7 +300,7 @@ const I18N = {
     saveChanges: "Save changes",
     savedBtn: "Saved",
     discard: "Discard",
-    roomLbl: "Room",
+    roomLbl: "Category",
     cover: "Cover",
     video: "Video",
     gallery: "Gallery",
@@ -401,7 +401,7 @@ const I18N = {
     saveChanges: "บันทึกการแก้ไข",
     savedBtn: "บันทึกแล้ว",
     discard: "ยกเลิกการแก้",
-    roomLbl: "หมวด",
+    roomLbl: "หมวดหมู่",
     cover: "ปก",
     video: "วิดีโอ",
     gallery: "แกลเลอรี",
@@ -717,6 +717,19 @@ export default function EditProject() {
   };
 
   // Dropdown options
+  const categoryGroups: SelectGroup[] = useMemo(
+    () => [
+      {
+        items: GENRES.map((g) => ({
+          id: g.id,
+          label: lang === "th" ? g.th : g.en,
+          dot: g.dot,
+        })),
+      },
+    ],
+    [lang],
+  );
+
   const originGroups: SelectGroup[] = useMemo(
     () =>
       CATEGORY_GROUPS.map((g) => ({
@@ -856,25 +869,6 @@ export default function EditProject() {
             </button>
           </div>
         </header>
-
-        {/* Room selector */}
-        <div className="up-room-bar">
-          <span className="up-room-lbl">{copy.roomLbl}</span>
-          <div className="up-rooms" role="group" aria-label={copy.roomLbl}>
-            {GENRES.map((g) => (
-              <button
-                key={g.id}
-                type="button"
-                className="up-rbtn"
-                aria-pressed={draft.genre === g.id}
-                onClick={() => updateDraft("genre", g.id)}
-              >
-                <span className="up-rdot" style={{ background: g.dot }} aria-hidden="true" />
-                <span>{lang === "th" ? g.th : g.en}</span>
-              </button>
-            ))}
-          </div>
-        </div>
 
         {/* 2-Column Editorial Stage */}
         <section className="up-stage">
@@ -1069,6 +1063,19 @@ export default function EditProject() {
               </div>
             </div>
 
+            <div className="up-fl">
+              <span className="up-ed-meta" id="ed-category-lbl">
+                <span>{copy.roomLbl}<span className="up-req">*</span></span>
+              </span>
+              <SelectDropdown
+                ariaLabelledBy="ed-category-lbl"
+                value={draft.genre}
+                placeholder={copy.roomLbl}
+                groups={categoryGroups}
+                onChange={(val) => updateDraft("genre", val)}
+              />
+            </div>
+
             {draft.genre === "other" && (
               <div className="up-fl">
                 <label className="up-ed-meta" htmlFor="ed-genre-other">
@@ -1125,23 +1132,25 @@ export default function EditProject() {
               )}
             </div>
 
-            <div className="up-fl">
-              <div className="up-ed-meta">
-                <label htmlFor="ed-story">{copy.lblStory}</label>
-                <span className="up-mono">{draft.description.length}/2000</span>
-              </div>
-              <textarea
-                id="ed-story"
-                className="up-well up-well--ta"
-                rows={4}
-                maxLength={2000}
-                value={draft.description}
-                placeholder={copy.phStory}
-                onChange={(e) => updateDraft("description", e.target.value)}
-              />
-            </div>
           </div>
         </section>
+
+        {/* Full-width Description */}
+        <div className="up-fl up-desc-full">
+          <div className="up-ed-meta">
+            <label htmlFor="ed-story">{copy.lblStory}</label>
+            <span className="up-mono">{draft.description.length}/2000</span>
+          </div>
+          <textarea
+            id="ed-story"
+            className="up-well up-well--ta"
+            rows={4}
+            maxLength={2000}
+            value={draft.description}
+            placeholder={copy.phStory}
+            onChange={(e) => updateDraft("description", e.target.value)}
+          />
+        </div>
 
         {/* Disclosure: School & province */}
         <section className="up-sec">
