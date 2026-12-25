@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My projects - Hamster Nest</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Bai+Jamjuree:wght@500;600;700&display=swap">
+<style>
+/* =========================================================
+   HamsterNest Root Tokens (exact match to nest.css & upload.css)
+   ========================================================= */
+:root {
+  --f: "IBM Plex Sans Thai Looped", system-ui, "Segoe UI", sans-serif;
+  --disp: "Bai Jamjuree", "IBM Plex Sans Thai Looped", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "IBM Plex Sans Thai Looped", ui-monospace, monospace;
+  --top: 56px;
+  --ease-soft: cubic-bezier(.37, 0, .63, 1);
+  --dur-short: 150ms;
+  --page: #FAF9F6;
+  --card: #FFFFFF;
+  --raised: #F2EFE9;
+  --raised2: #E9E4DA;
+  --line: #E6E1D8;
+  --t1: #1F1B16;
+  --t2: #57504A;
+  --t3: #6E665C;
+  --acc: #1E6A64;
+  --acc-hover: #175650;
+  --on-acc: #FFFFFF;
+  --pressed-shadow: 0 1px 2px rgba(31, 27, 22, .08);
+  --err: #B3261E;
+  --scrim: rgba(20, 18, 15, .45);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --page: #0F0F0F;
+  --card: #1C1C1C;
+  --raised: #262626;
+  --raised2: #313131;
+  --line: #3A3A3A;
+  --t1: #ECE7DF;
+  --t2: #BDB5AA;
+  --t3: #A39B90;
+  --acc: #5BB3A8;
+  --acc-hover: #74C4B9;
+  --on-acc: #0F0F0F;
+  --pressed-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  --err: #F28B82;
+  --scrim: rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+html { background: var(--page); }
+body {
+  font-family: var(--f);
+  color: var(--t1);
+  background: var(--page);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+svg { display: block; flex: none; }
+:focus-visible { outline: 2px solid var(--up-acc, var(--acc)); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   Site Top Bar (matching Upload, Edit, Settings)
+   ========================================================= */
+.tb {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--top);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+}
+.tb__l {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font: 700 15px/1 var(--disp);
+  letter-spacing: -.015em;
+  color: var(--t1);
+  white-space: nowrap;
+}
+.brand__mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--t1);
+  color: var(--page);
+  display: grid;
+  place-items: center;
+  font: 700 13px/1 var(--disp);
+  flex: none;
+}
+.tb__sep {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+  flex: none;
+}
+.tb__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--t2);
+  font: 500 14px/1 var(--f);
+  cursor: pointer;
+  white-space: nowrap;
+  min-width: 0;
+  transition: background-color var(--dur-short) var(--ease-soft), color var(--dur-short) var(--ease-soft);
+}
+.tb__back span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 240px;
+}
+.tb__back:hover {
+  background: var(--raised);
+  color: var(--t1);
+}
+.tb__r {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.lang {
+  display: flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--raised);
+  height: 34px;
+  align-items: center;
+}
+.lang button {
+  border: 0;
+  background: none;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font: 500 13px/1 var(--f);
+  cursor: pointer;
+  color: var(--t2);
+}
+.lang button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--t1);
+  box-shadow: var(--pressed-shadow);
+}
+.theme-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--t1);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-soft);
+}
+.theme-btn:hover { background: var(--raised2); }
+
+/* =========================================================
+   Scoped Studio Tokens & Surfaces
+   ========================================================= */
+.up-page {
+  --up-ease: cubic-bezier(.22, 1, .36, 1);
+  --up-spring: cubic-bezier(.34, 1.45, .64, 1);
+  --up-dur: 180ms;
+  --up-surface: #EAE4D9;
+  --up-surface2: #DCD4C6;
+  --up-hair: rgba(31, 27, 22, .16);
+  --up-hair-strong: rgba(31, 27, 22, .30);
+  --up-on-acc: #FFFFFF;
+  --up-warn: #7A4900;
+  --up-warn-bg: rgba(196, 134, 20, .16);
+  --up-ok: #1B5E3A;
+  --up-ok-bg: rgba(27, 94, 58, .12);
+  --up-shadow: 0 16px 40px rgba(31, 27, 22, .12);
+  --up-acc: #1E6A64;
+  --up-acc-hover: #175650;
+  --up-acc-tint: rgba(30, 106, 100, .11);
+
+  position: relative;
+  color: var(--t1);
+  overflow-x: clip;
+  min-height: calc(100dvh - var(--top));
+}
+
+:root:not([data-theme="dark"]) .up-page {
+  background: #F7F4EE;
+}
+
+:root[data-theme="dark"] .up-page {
+  --up-surface: #1A1A1A;
+  --up-surface2: #262626;
+  --up-hair: rgba(236, 231, 223, .13);
+  --up-hair-strong: rgba(236, 231, 223, .26);
+  --up-on-acc: #0F0F0F;
+  --up-warn: #F0C46B;
+  --up-warn-bg: rgba(240, 196, 107, .15);
+  --up-ok: #7BD4A0;
+  --up-ok-bg: rgba(123, 212, 160, .14);
+  --up-shadow: 0 20px 48px rgba(0, 0, 0, .6);
+  --up-acc: #5BB3A8;
+  --up-acc-hover: #74C4B9;
+  --up-acc-tint: rgba(91, 179, 168, .14);
+}
+
+.up-wash {
+  position: fixed;
+  inset: var(--top) 0 auto;
+  height: 340px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(65% 80% at 50% 0%, var(--up-acc-tint), transparent 75%);
+}
+
+.up-studio {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 24px 88px;
+}
+
+/* Light-mode tonal surface rings */
+:root:not([data-theme="dark"]) .up-page :is(.up-org-trig, .mp-tabs, .mp-search, .mp-card, .mp-empty) {
+  box-shadow: inset 0 0 0 1px rgba(31, 27, 22, .10);
+}
+
+.up-page :is(.up-head-btn, .up-org-trig, .up-org-opt, .mp-tab):active:not(:disabled) {
+  transform: scale(.97);
+}
+
+/* =========================================================
+   Prominent Top Header
+   ========================================================= */
+.ed-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--up-hair);
+}
+.ed-head__copy {
+  min-width: 0;
+  flex: 1 1 300px;
+}
+.ed-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.ed-scope-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--up-acc-tint);
+  color: var(--up-acc);
+  font: 600 11.5px/1 var(--mono);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.ed-scope-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+  flex: none;
+}
+.ed-count-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--up-surface);
+  color: var(--t2);
+  font: 500 11.5px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.ed-head h1 {
+  margin: 0;
+  font: 600 clamp(24px, 3vw, 30px)/1.16 var(--disp);
+  letter-spacing: -.02em;
+  color: var(--t1);
+}
+.ed-head__lead {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--t2);
+  max-width: 60ch;
+}
+.ed-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.up-head-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  font: 600 14px/1 var(--disp);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--up-dur) var(--up-ease), color var(--up-dur) var(--ease-soft), transform 120ms var(--up-ease);
+}
+.up-head-btn--primary {
+  background: var(--up-acc);
+  color: var(--up-on-acc);
+}
+.up-head-btn--primary:hover { background: var(--up-acc-hover); }
+.up-head-btn--secondary {
+  background: var(--up-surface);
+  color: var(--t1);
+  box-shadow: inset 0 0 0 1px var(--up-hair-strong);
+}
+.up-head-btn--secondary:hover { background: var(--up-surface2); }
+.up-head-btn--ghost {
+  background: transparent;
+  color: var(--t2);
+  padding: 0 13px;
+}
+.up-head-btn--ghost:hover { background: var(--up-surface); color: var(--t1); }
+.up-head-btn--sm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 13.5px;
+  border-radius: 9px;
+}
+
+/* =========================================================
+   Compact Filter / Search / Sort Bar
+   ========================================================= */
+.mp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 30;
+}
+.mp-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--up-surface);
+}
+.mp-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--t2);
+  font: 500 13.5px/1 var(--f);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--up-dur) var(--up-ease), color var(--up-dur) var(--up-ease);
+}
+.mp-tab:hover { color: var(--t1); }
+.mp-tab[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--t1);
+  font-weight: 600;
+  box-shadow: var(--pressed-shadow);
+}
+.mp-tab__n {
+  font: 500 11.5px/1 var(--mono);
+  color: var(--t3);
+  font-variant-numeric: tabular-nums;
+}
+.mp-tab[aria-pressed="true"] .mp-tab__n { color: var(--up-acc); }
+
+.mp-bar__r {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 320px;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.mp-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 200px;
+  max-width: 280px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 11px;
+  background: var(--up-surface);
+  transition: background-color var(--up-dur) var(--up-ease), box-shadow var(--up-dur) var(--up-ease);
+}
+.mp-search:focus-within {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--up-acc) !important;
+}
+.mp-search svg { color: var(--t3); }
+.mp-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 14px;
+  color: var(--t1);
+}
+.mp-search input::placeholder { color: var(--t3); }
+.mp-search__clear {
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--t3);
+  cursor: pointer;
+}
+.mp-search__clear:hover { background: var(--up-surface2); color: var(--t1); }
+
+/* Custom Sort Dropdown (exact Origin/Settings SelectDropdown style) */
+.up-org-field { position: relative; width: 176px; flex: none; }
+.up-org-trig {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--up-surface);
+  color: var(--t1);
+  font: 500 13.5px/1.25 var(--f);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--up-dur) var(--up-ease), box-shadow var(--up-dur) var(--up-ease);
+}
+.up-org-trig:hover { background: var(--up-surface2); }
+.up-org-trig[aria-expanded="true"],
+.up-org-trig:focus-visible {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--up-acc) !important;
+  outline: none;
+}
+.up-org-trig__val {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.up-org-trig__val span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.up-org-trig__chev { color: var(--t3); flex: none; transition: transform 180ms var(--up-ease); }
+.up-org-trig[aria-expanded="true"] .up-org-trig__chev { transform: rotate(180deg); color: var(--up-acc); }
+
+.up-org-pop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 45;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--up-shadow);
+  border: 1px solid var(--up-hair);
+}
+.up-org-grp__items { display: flex; flex-direction: column; gap: 2px; }
+.up-org-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--t1);
+  font: 500 13.5px/1.2 var(--f);
+  text-align: left;
+  cursor: pointer;
+}
+.up-org-opt:hover { background: var(--up-surface); }
+.up-org-opt[aria-selected="true"] {
+  background: var(--up-acc-tint);
+  color: var(--up-acc);
+  font-weight: 600;
+}
+
+/* =========================================================
+   Project Rows / Cards
+   ========================================================= */
+.mp-list {
+  display: grid;
+  gap: 12px;
+}
+.mp-card {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px 20px;
+  padding: 14px 16px 14px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  transition: background-color var(--up-dur) var(--up-ease);
+}
+.mp-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--up-surface);
+}
+.mp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mp-body {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+.mp-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mp-title-row h2 {
+  margin: 0;
+  font: 600 17.5px/1.25 var(--disp);
+  letter-spacing: -.01em;
+  color: var(--t1);
+  overflow-wrap: anywhere;
+}
+.mp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font: 600 11px/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+.mp-status--live { background: var(--up-ok-bg); color: var(--up-ok); }
+.mp-status--draft { background: var(--up-warn-bg); color: var(--up-warn); }
+.mp-status i { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+
+.mp-tagline {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--t2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mp-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--t3);
+}
+.mp-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  color: var(--t2);
+}
+.mp-cat__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+}
+.mp-origin { color: var(--t2); }
+.mp-date { font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.mp-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+/* Empty State */
+.mp-empty {
+  padding: 48px 24px;
+  border-radius: 16px;
+  background: var(--card);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.mp-empty__ico {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--up-surface);
+  color: var(--t2);
+  display: grid;
+  place-items: center;
+}
+.mp-empty h2 {
+  margin: 4px 0 0;
+  font: 600 18px/1.25 var(--disp);
+  color: var(--t1);
+}
+.mp-empty p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--t2);
+  max-width: 42ch;
+}
+
+/* Toast */
+.up-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 95;
+  transform: translateX(-50%) translateY(14px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--t1);
+  color: var(--page);
+  font: 500 13.5px/1.2 var(--f);
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  transition: opacity var(--up-dur) var(--up-ease), transform 200ms var(--up-spring);
+}
+.up-toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* =========================================================
+   Responsive (<=799px tablet & <=599px / 390x844 mobile >=44px)
+   ========================================================= */
+@media (max-width: 819px) {
+  .mp-card {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+  .mp-acts {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    padding-top: 10px;
+    border-top: 1px solid var(--up-hair);
+  }
+}
+
+@media (max-width: 599px) {
+  .tb { padding: 0 10px; gap: 6px; }
+  .brand { min-width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+  .brand__txt { display: none; }
+  .tb__back { min-height: 44px; padding: 0 8px; }
+  .tb__back span { max-width: 140px; }
+  .lang { height: 44px; padding: 0; }
+  .lang button { height: 44px; min-width: 44px; padding: 0 10px; }
+  .theme-btn { width: 44px; height: 44px; }
+  .up-studio { padding: 20px 16px 64px; }
+
+  .ed-head { flex-direction: column; align-items: stretch; gap: 14px; padding-bottom: 18px; margin-bottom: 18px; }
+  .ed-head__copy { flex: none; }
+  .ed-head__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .up-head-btn { width: 100%; min-height: 46px; padding: 0 12px; font-size: 13.5px; }
+
+  .mp-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .mp-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .mp-tab { justify-content: center; height: 44px; padding: 0 8px; font-size: 13px; }
+  .mp-bar__r { flex: none; width: 100%; display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .mp-search { max-width: none; width: 100%; height: 44px; }
+  .mp-search__clear { width: 44px; height: 44px; }
+  .up-org-field { width: 100%; }
+  .up-org-trig, .up-org-opt { min-height: 44px; }
+
+  .mp-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+  .mp-acts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .mp-acts .up-head-btn--sm {
+    min-height: 44px;
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="tb">
+  <div class="tb__l">
+    <a class="brand" href="#top" aria-label="Hamster Nest">
+      <span class="brand__mark" aria-hidden="true">H</span>
+      <span class="brand__txt">Hamster Nest</span>
+    </a>
+    <span class="tb__sep" aria-hidden="true"></span>
+    <button type="button" class="tb__back" id="btn-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      <span id="back-lbl">Back to Nest</span>
+    </button>
+  </div>
+  <div class="tb__r">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-en" aria-pressed="true">EN</button>
+      <button type="button" id="lang-th" aria-pressed="false">ไทย</button>
+    </div>
+    <button type="button" class="theme-btn" id="btn-theme" aria-label="Toggle color theme">
+      <svg id="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg id="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="up-page" id="up-page">
+  <div class="up-wash" aria-hidden="true"></div>
+  <div class="up-studio" id="studio"></div>
+  <div class="up-toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+(() => {
+  const ROOM_META = {
+    game: { en: "Game", th: "เกม", dot: "#8C0DCE" },
+    iot: { en: "IoT", th: "IoT", dot: "#7AA12E" },
+    website: { en: "Web", th: "เว็บ", dot: "#009FC0" },
+    ai: { en: "AI", th: "AI", dot: "#D45229" }
+  };
+
+  const MY_PROJECTS = [
+    {
+      id: "loomlight",
+      title: "Loomlight",
+      taglineEn: "Weave lantern threads to guide moths across dark forest ruins.",
+      taglineTh: "ถักเส้นแสงตะเกียงเพื่อนำทางผีเสื้อกลางคืนผ่านซากโบราณสถาน",
+      room: "game",
+      status: "live",
+      originEn: "Unity Game Lab (Term 2)",
+      originTh: "Unity Game Lab (เทอม 2)",
+      updatedAt: "2026-12-24",
+      createdAt: "2026-12-20",
+      updatedEn: "Updated Dec 24, 2026",
+      updatedTh: "อัปเดต 24 ธ.ค. 2569",
+      thumb: "../project-page/assets/slide-1.jpg"
+    },
+    {
+      id: "reslash-proto",
+      title: "RE//SLASH Prototype",
+      taglineEn: "Early katana parry test build with room-scale momentum counter.",
+      taglineTh: "ต้นแบบเกมปัดป้องดาบคาตานะพร้อมระบบนับโมเมนตัม",
+      room: "game",
+      status: "draft",
+      originEn: "Game Jam 2026",
+      originTh: "Game Jam 2026",
+      updatedAt: "2026-12-25",
+      createdAt: "2026-12-25",
+      updatedEn: "Edited Dec 25, 2026",
+      updatedTh: "แก้ไขล่าสุด 25 ธ.ค. 2569",
+      thumb: "../project-page/assets/card-reslash.jpg"
+    },
+    {
+      id: "chordbench",
+      title: "ChordBench Live",
+      taglineEn: "Browser chord-progression sketchbook with MIDI export for class bands.",
+      taglineTh: "สมุดร่างคอร์ดบนเบราว์เซอร์พร้อมส่งออกไฟล์ MIDI สำหรับวงดนตรีโรงเรียน",
+      room: "website",
+      status: "live",
+      originEn: "Tech Product",
+      originTh: "ผลิตภัณฑ์เทคโนโลยี",
+      updatedAt: "2026-12-18",
+      createdAt: "2026-12-10",
+      updatedEn: "Updated Dec 18, 2026",
+      updatedTh: "อัปเดต 18 ธ.ค. 2569",
+      thumb: "../project-page/assets/card-chordbench.jpg"
+    },
+    {
+      id: "hydropulse",
+      title: "HydroPulse Soil Node",
+      taglineEn: "Solar ESP32 moisture node that alerts the greenhouse chat before beds dry.",
+      taglineTh: "เซ็นเซอร์ความชื้นดิน ESP32 พลังงานแสงอาทิตย์ แจ้งเตือนก่อนแปลงผักแห้ง",
+      room: "iot",
+      status: "live",
+      originEn: "Hamster Python 101",
+      originTh: "Hamster Python 101",
+      updatedAt: "2026-12-11",
+      createdAt: "2026-11-28",
+      updatedEn: "Updated Dec 11, 2026",
+      updatedTh: "อัปเดต 11 ธ.ค. 2569",
+      thumb: "../project-page/assets/card-hydropulse.jpg"
+    },
+    {
+      id: "transit-quiet-map",
+      title: "Transit Quiet Map",
+      taglineEn: "Crowd-rated quiet study spots within a five-minute walk of BTS stations.",
+      taglineTh: "แผนที่มุมอ่านหนังสือเงียบ ๆ ในระยะเดิน 5 นาทีจากสถานีรถไฟฟ้า",
+      room: "website",
+      status: "live",
+      originEn: "Competition",
+      originTh: "การแข่งขัน",
+      updatedAt: "2026-11-29",
+      createdAt: "2026-11-15",
+      updatedEn: "Updated Nov 29, 2026",
+      updatedTh: "อัปเดต 29 พ.ย. 2569",
+      thumb: "../project-page/assets/card-transitmap.jpg"
+    }
+  ];
+
+  const I18N = {
+    en: {
+      pageTitle: "My projects - Hamster Nest",
+      backLbl: "Back to Nest",
+      scopePill: "Your projects",
+      countTotal: (n) => `${n} ${n === 1 ? "project" : "projects"}`,
+      heading: "My projects",
+      lead: "Signed in as Sakana (@sakana). Only projects you created or lead appear here.",
+      viewProfile: "View profile",
+      newProject: "New project",
+      tabAll: "All",
+      tabLive: "Live",
+      tabDraft: "Draft",
+      phSearch: "Search your projects...",
+      clearSearch: "Clear search",
+      sortNewest: "Newest",
+      sortUpdated: "Updated",
+      sortTitle: "Title A to Z",
+      sortAria: "Sort projects",
+      statusLive: "Live",
+      statusDraft: "Draft",
+      editBtn: "Edit",
+      viewLiveBtn: "View live",
+      previewBtn: "Preview",
+      emptyTitle: "No matching projects",
+      emptyBody: (q) => q ? `Nothing in your projects matches "${q}". Try another word or reset filters.` : "No projects in this status yet.",
+      resetFilters: "Reset filters",
+      toastNew: "Opened Upload studio (demo)",
+      toastProfile: "Opened Sakana's profile (demo)",
+      toastBack: "Returned to Hamster Nest (demo)",
+      toastEdit: (t) => `Opened Edit page for ${t} (demo)`,
+      toastLive: (t) => `Opened live page for ${t} (demo)`,
+      toastPreview: (t) => `Opened draft preview for ${t} (demo)`
+    },
+    th: {
+      pageTitle: "ผลงานของฉัน - Hamster Nest",
+      backLbl: "กลับไปหน้าหลัก",
+      scopePill: "ผลงานของคุณ",
+      countTotal: (n) => `ทั้งหมด ${n} ชิ้น`,
+      heading: "ผลงานของฉัน",
+      lead: "เข้าสู่ระบบในชื่อ Sakana (@sakana) แสดงเฉพาะผลงานที่คุณสร้างหรือเป็นหัวหน้าทีม",
+      viewProfile: "ดูโปรไฟล์",
+      newProject: "สร้างผลงานใหม่",
+      tabAll: "ทั้งหมด",
+      tabLive: "เผยแพร่แล้ว",
+      tabDraft: "แบบร่าง",
+      phSearch: "ค้นหาผลงานของคุณ...",
+      clearSearch: "ล้างคำค้นหา",
+      sortNewest: "ใหม่สุด",
+      sortUpdated: "อัปเดตล่าสุด",
+      sortTitle: "ชื่อ ก-ฮ / A-Z",
+      sortAria: "เรียงลำดับผลงาน",
+      statusLive: "เผยแพร่แล้ว",
+      statusDraft: "แบบร่าง",
+      editBtn: "แก้ไข",
+      viewLiveBtn: "ดูหน้าจริง",
+      previewBtn: "ดูตัวอย่าง",
+      emptyTitle: "ไม่พบผลงานที่ตรงกัน",
+      emptyBody: (q) => q ? `ไม่มีผลงานของคุณที่ตรงกับ "${q}" ลองคำอื่นหรือล้างตัวกรอง` : "ยังไม่มีผลงานในสถานะนี้",
+      resetFilters: "ล้างตัวกรอง",
+      toastNew: "เปิดหน้าอัปโหลดผลงานแล้ว (ตัวอย่าง)",
+      toastProfile: "เปิดโปรไฟล์ Sakana แล้ว (ตัวอย่าง)",
+      toastBack: "กลับไปหน้าหลัก Hamster Nest แล้ว (ตัวอย่าง)",
+      toastEdit: (t) => `เปิดหน้าแก้ไข ${t} แล้ว (ตัวอย่าง)`,
+      toastLive: (t) => `เปิดหน้าผลงานจริง ${t} แล้ว (ตัวอย่าง)`,
+      toastPreview: (t) => `เปิดตัวอย่างแบบร่าง ${t} แล้ว (ตัวอย่าง)`
+    }
+  };
+
+  const ICONS = {
+    plus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
+    user: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+    edit: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+    viewLive: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
+    search: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+    chev: `<svg class="up-org-trig__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`,
+    chk: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>`,
+    folder: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`
+  };
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  let lang = "en";
+  let statusFilter = "all"; // "all" | "live" | "draft"
+  let query = "";
+  let sortBy = "updated"; // "newest" | "updated" | "title"
+  let sortOpen = false;
+  let toastTimer = 0;
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("is-on"), 2000);
+  }
+
+  function filteredProjects() {
+    const q = query.trim().toLowerCase();
+    const list = MY_PROJECTS.filter((p) => {
+      if (statusFilter !== "all" && p.status !== statusFilter) return false;
+      if (!q) return true;
+      const room = ROOM_META[p.room];
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.taglineEn.toLowerCase().includes(q) ||
+        p.taglineTh.toLowerCase().includes(q) ||
+        p.originEn.toLowerCase().includes(q) ||
+        room.en.toLowerCase().includes(q) ||
+        room.th.toLowerCase().includes(q)
+      );
+    });
+    return [...list].sort((a, b) => {
+      if (sortBy === "title") return a.title.localeCompare(b.title);
+      if (sortBy === "newest") return b.createdAt.localeCompare(a.createdAt);
+      return b.updatedAt.localeCompare(a.updatedAt);
+    });
+  }
+
+  function render() {
+    const c = I18N[lang];
+    document.documentElement.lang = lang;
+    document.title = c.pageTitle;
+    document.getElementById("back-lbl").textContent = c.backLbl;
+    document.getElementById("lang-en").setAttribute("aria-pressed", String(lang === "en"));
+    document.getElementById("lang-th").setAttribute("aria-pressed", String(lang === "th"));
+
+    const liveCount = MY_PROJECTS.filter((p) => p.status === "live").length;
+    const draftCount = MY_PROJECTS.filter((p) => p.status === "draft").length;
+    const items = filteredProjects();
+
+    const sortOpts = [
+      { id: "updated", label: c.sortUpdated },
+      { id: "newest", label: c.sortNewest },
+      { id: "title", label: c.sortTitle }
+    ];
+    const activeSort = sortOpts.find((o) => o.id === sortBy) || sortOpts[0];
+
+    const studio = document.getElementById("studio");
+    studio.innerHTML = `
+      <!-- Prominent Studio Header -->
+      <section class="ed-head">
+        <div class="ed-head__copy">
+          <div class="ed-status-row">
+            <span class="ed-scope-pill"><span class="ed-scope-dot" aria-hidden="true"></span><span>${c.scopePill}</span></span>
+            <span class="ed-count-pill">${c.countTotal(MY_PROJECTS.length)}</span>
+          </div>
+          <h1>${c.heading}</h1>
+          <p class="ed-head__lead">${c.lead}</p>
+        </div>
+        <div class="ed-head__actions">
+          <button type="button" class="up-head-btn up-head-btn--secondary" id="btn-profile">
+            ${ICONS.user}
+            <span>${c.viewProfile}</span>
+          </button>
+          <button type="button" class="up-head-btn up-head-btn--primary" id="btn-new-proj">
+            ${ICONS.plus}
+            <span>${c.newProject}</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Compact Filter / Search / Sort Bar -->
+      <div class="mp-bar">
+        <div class="mp-tabs" role="group" aria-label="Filter by status">
+          <button type="button" class="mp-tab" data-status="all" aria-pressed="${statusFilter === "all"}">
+            <span>${c.tabAll}</span><span class="mp-tab__n">${MY_PROJECTS.length}</span>
+          </button>
+          <button type="button" class="mp-tab" data-status="live" aria-pressed="${statusFilter === "live"}">
+            <span>${c.tabLive}</span><span class="mp-tab__n">${liveCount}</span>
+          </button>
+          <button type="button" class="mp-tab" data-status="draft" aria-pressed="${statusFilter === "draft"}">
+            <span>${c.tabDraft}</span><span class="mp-tab__n">${draftCount}</span>
+          </button>
+        </div>
+
+        <div class="mp-bar__r">
+          <div class="mp-search">
+            ${ICONS.search}
+            <input type="text" id="in-search" placeholder="${c.phSearch}" value="${esc(query)}" aria-label="${c.phSearch}">
+            ${query ? `<button type="button" class="mp-search__clear" id="btn-clear-search" aria-label="${c.clearSearch}">x</button>` : ""}
+          </div>
+
+          <div class="up-org-field">
+            <button type="button" class="up-org-trig" id="trig-sort" aria-haspopup="listbox" aria-expanded="${sortOpen}" aria-label="${c.sortAria}">
+              <span class="up-org-trig__val"><span>${activeSort.label}</span></span>
+              ${ICONS.chev}
+            </button>
+            ${sortOpen ? `
+              <div class="up-org-pop" role="listbox" aria-label="${c.sortAria}">
+                <div class="up-org-grp__items">
+                  ${sortOpts.map((o) => `
+                    <button type="button" role="option" class="up-org-opt" data-sort="${o.id}" aria-selected="${sortBy === o.id}">
+                      <span>${o.label}</span>
+                      ${sortBy === o.id ? ICONS.chk : ""}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Cards or Empty State -->
+      ${items.length ? `
+        <section class="mp-list" aria-label="${c.heading}">
+          ${items.map((p) => {
+            const room = ROOM_META[p.room];
+            const isLive = p.status === "live";
+            return `
+              <article class="mp-card">
+                <div class="mp-thumb">
+                  <img src="${esc(p.thumb)}" alt="${esc(p.title)}">
+                </div>
+                <div class="mp-body">
+                  <div class="mp-title-row">
+                    <h2>${esc(p.title)}</h2>
+                    <span class="mp-status ${isLive ? "mp-status--live" : "mp-status--draft"}">
+                      <i aria-hidden="true"></i>
+                      <span>${isLive ? c.statusLive : c.statusDraft}</span>
+                    </span>
+                  </div>
+                  <p class="mp-tagline">${esc(lang === "th" ? p.taglineTh : p.taglineEn)}</p>
+                  <div class="mp-meta">
+                    <span class="mp-cat"><span class="mp-cat__dot" style="background:${room.dot}" aria-hidden="true"></span><span>${room[lang]}</span></span>
+                    <span class="mp-origin">${esc(lang === "th" ? p.originTh : p.originEn)}</span>
+                    <span class="mp-date">${esc(lang === "th" ? p.updatedTh : p.updatedEn)}</span>
+                  </div>
+                </div>
+                <div class="mp-acts">
+                  <button type="button" class="up-head-btn up-head-btn--secondary up-head-btn--sm" data-edit="${p.id}">
+                    ${ICONS.edit}
+                    <span>${c.editBtn}</span>
+                  </button>
+                  <button type="button" class="up-head-btn up-head-btn--ghost up-head-btn--sm" data-view="${p.id}">
+                    ${ICONS.viewLive}
+                    <span>${isLive ? c.viewLiveBtn : c.previewBtn}</span>
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </section>
+      ` : `
+        <section class="mp-empty" aria-live="polite">
+          <span class="mp-empty__ico" aria-hidden="true">${ICONS.folder}</span>
+          <h2>${c.emptyTitle}</h2>
+          <p>${esc(c.emptyBody(query.trim()))}</p>
+          <button type="button" class="up-head-btn up-head-btn--secondary" id="btn-reset-filters">${c.resetFilters}</button>
+        </section>
+      `}
+    `;
+
+    wireEvents();
+  }
+
+  function wireEvents() {
+    const c = I18N[lang];
+    document.getElementById("btn-profile")?.addEventListener("click", () => showToast(c.toastProfile));
+    document.getElementById("btn-new-proj")?.addEventListener("click", () => showToast(c.toastNew));
+
+    document.querySelectorAll("[data-status]").forEach((b) => {
+      b.addEventListener("click", () => { statusFilter = b.dataset.status; render(); });
+    });
+
+    const srch = document.getElementById("in-search");
+    srch?.addEventListener("input", (e) => {
+      query = e.target.value;
+      render();
+      const next = document.getElementById("in-search");
+      if (next) { next.focus(); next.setSelectionRange(query.length, query.length); }
+    });
+
+    document.getElementById("btn-clear-search")?.addEventListener("click", () => {
+      query = "";
+      render();
+      document.getElementById("in-search")?.focus();
+    });
+
+    document.getElementById("trig-sort")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      sortOpen = !sortOpen;
+      render();
+    });
+
+    document.querySelectorAll("[data-sort]").forEach((b) => {
+      b.addEventListener("click", () => {
+        sortBy = b.dataset.sort;
+        sortOpen = false;
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-edit]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const p = MY_PROJECTS.find((x) => x.id === b.dataset.edit);
+        showToast(c.toastEdit(p ? p.title : ""));
+      });
+    });
+
+    document.querySelectorAll("[data-view]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const p = MY_PROJECTS.find((x) => x.id === b.dataset.view);
+        if (!p) return;
+        showToast(p.status === "live" ? c.toastLive(p.title) : c.toastPreview(p.title));
+      });
+    });
+
+    document.getElementById("btn-reset-filters")?.addEventListener("click", () => {
+      statusFilter = "all";
+      query = "";
+      render();
+    });
+  }
+
+  // Global Chrome
+  document.getElementById("lang-en").addEventListener("click", () => { lang = "en"; document.getElementById("toast").classList.remove("is-on"); render(); });
+  document.getElementById("lang-th").addEventListener("click", () => { lang = "th"; document.getElementById("toast").classList.remove("is-on"); render(); });
+  document.getElementById("btn-theme").addEventListener("click", () => {
+    const isDark = document.documentElement.dataset.theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "light" : "dark";
+    document.getElementById("ico-moon").style.display = isDark ? "block" : "none";
+    document.getElementById("ico-sun").style.display = isDark ? "none" : "block";
+  });
+  document.getElementById("btn-back").addEventListener("click", () => showToast(I18N[lang].toastBack));
+
+  document.addEventListener("click", (e) => {
+    if (sortOpen && !e.target.closest(".up-org-field")) { sortOpen = false; render(); }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sortOpen) { sortOpen = false; render(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
