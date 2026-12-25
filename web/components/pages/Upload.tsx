@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNest } from "@/lib/nest";
 import UploadPublished from "@/components/pages/UploadPublished";
 import SelectDropdown from "@/components/SelectDropdown";
+import DescriptionFormatGuide from "@/components/DescriptionFormatGuide";
 import {
   CATEGORY_GROUPS,
   CURRENT_USER,
@@ -1232,7 +1233,7 @@ export default function Upload() {
                 <label htmlFor="up-desc">{copy.lblStory}</label>
                 <span className="up-mono">{form.description.length}/600</span>
               </div>
-              <p className="up-desc-guide" id="up-desc-guide">{copy.descGuide}</p>
+              <DescriptionFormatGuide id="up-desc-guide" lang={lang} />
               <textarea
                 className="up-well up-well--ta"
                 id="up-desc"

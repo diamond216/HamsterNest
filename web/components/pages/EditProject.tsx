@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useNest } from "@/lib/nest";
 import SelectDropdown, { type SelectGroup } from "@/components/SelectDropdown";
+import DescriptionFormatGuide from "@/components/DescriptionFormatGuide";
 import { works, type Work } from "@/lib/data/works";
 import { SampleDetails } from "@/lib/data/details";
 import { BASE, Paths } from "@/lib/paths";
@@ -326,7 +327,6 @@ const I18N = {
     phSubtitle: "e.g. Hamster Game Jam 2026",
     lblStory: "Description",
     phStory: "How you built it and what makes it fun.",
-    descGuide: "Share what it does, how you built it, key features or controls, and what you learned.",
     secSchool: "School & province",
     lblSchool: "School",
     phSchool: "Triam Udom Suksa School",
@@ -428,7 +428,6 @@ const I18N = {
     phSubtitle: "เช่น Hamster Game Jam 2026",
     lblStory: "รายละเอียด",
     phStory: "เล่าวิธีสร้างและจุดเด่นของผลงาน",
-    descGuide: "เล่าว่าผลงานทำอะไรได้ สร้างอย่างไร ปุ่มควบคุมหรือฟีเจอร์หลัก และสิ่งที่ได้เรียนรู้",
     secSchool: "โรงเรียนและจังหวัด",
     lblSchool: "โรงเรียน",
     phSchool: "โรงเรียนเตรียมอุดมศึกษา",
@@ -1143,7 +1142,7 @@ export default function EditProject() {
             <label htmlFor="ed-story">{copy.lblStory}</label>
             <span className="up-mono">{draft.description.length}/2000</span>
           </div>
-          <p className="up-desc-guide" id="ed-story-guide">{copy.descGuide}</p>
+          <DescriptionFormatGuide id="ed-story-guide" lang={lang} />
           <textarea
             id="ed-story"
             className="up-well up-well--ta"
