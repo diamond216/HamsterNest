@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNest } from "@/lib/nest";
 import UploadPublished from "@/components/pages/UploadPublished";
 import SelectDropdown from "@/components/SelectDropdown";
+import { CategoryIcon } from "@/components/CategoryIcon";
 import DescriptionFormatGuide from "@/components/DescriptionFormatGuide";
 import {
   CATEGORY_GROUPS,
@@ -1047,7 +1048,7 @@ export default function Upload() {
                         items: GENRES.map((g) => ({
                           id: g.id,
                           label: lang === "th" ? g.th : g.en,
-                          dot: g.dot,
+                          icon: <CategoryIcon room={g.id} colored />,
                         })),
                       },
                     ]}

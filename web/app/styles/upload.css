@@ -905,6 +905,28 @@ html.theme-swap .up-page *::after {
   flex: none;
 }
 
+.up-cat-ico {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.up-cat-ico[data-cat="game"] { color: #7A0BB5; }
+.up-cat-ico[data-cat="iot"] { color: #3E6614; }
+.up-cat-ico[data-cat="web"],
+.up-cat-ico[data-cat="website"] { color: #006B82; }
+.up-cat-ico[data-cat="ai"] { color: #B43D18; }
+.up-cat-ico[data-cat="idea"] { color: #7C5214; }
+.up-cat-ico[data-cat="other"] { color: #57504A; }
+
+:root[data-theme="dark"] .up-cat-ico[data-cat="game"] { color: #D494F9; }
+:root[data-theme="dark"] .up-cat-ico[data-cat="iot"] { color: #B3D468; }
+:root[data-theme="dark"] .up-cat-ico[data-cat="web"],
+:root[data-theme="dark"] .up-cat-ico[data-cat="website"] { color: #5CD4EC; }
+:root[data-theme="dark"] .up-cat-ico[data-cat="ai"] { color: #F59D7E; }
+:root[data-theme="dark"] .up-cat-ico[data-cat="idea"] { color: #E5C287; }
+:root[data-theme="dark"] .up-cat-ico[data-cat="other"] { color: #C8C0B6; }
+
 .up-org-trig__auto {
   font: 600 10px/1 var(--mono);
   font-style: normal;

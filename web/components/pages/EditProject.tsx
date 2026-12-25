@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useNest } from "@/lib/nest";
 import SelectDropdown, { type SelectGroup } from "@/components/SelectDropdown";
+import { CategoryIcon } from "@/components/CategoryIcon";
 import DescriptionFormatGuide from "@/components/DescriptionFormatGuide";
 import { works, type Work } from "@/lib/data/works";
 import { SampleDetails } from "@/lib/data/details";
@@ -724,7 +725,7 @@ export default function EditProject() {
         items: GENRES.map((g) => ({
           id: g.id,
           label: lang === "th" ? g.th : g.en,
-          dot: g.dot,
+          icon: <CategoryIcon room={g.id} colored />,
         })),
       },
     ],
