@@ -391,7 +391,7 @@ export function Shell({ children }: { children: ReactNode }) {
   }, [layout, closeDrawer, openSearch, showAbout, reopenAcct]);
 
   const cur = ({ home: "home", devlogs: "logs" } as Record<string, string>)[page] || "";
-  const si = (k: "home" | "logs", label: string, href: string) => (
+  const si = (k: "home" | "logs" | "folder", label: string, href: string) => (
     <Link className="si" href={href} aria-current={cur === k ? "page" : undefined}><Ico k={k} /><span>{t(label)}</span></Link>
   );
   const seen = seenIds.map((id) => works.find((w) => w.id === id)).filter((w) => !!w);
@@ -451,7 +451,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 <hr />
               </div>
             )}
-            {si("home", "Home", Paths.home())}{si("logs", "Dev logs", Paths.devlogs())}
+            {si("home", "Home", Paths.home())}{si("logs", "Dev logs", Paths.devlogs())}{si("folder", "My projects", Paths.myProjects())}
             <div className="full-only">
               <hr /><h4 id="side-hist" tabIndex={-1}>{t("Browsing history")}</h4>
               {seen.length ? seen.slice(0, 5).map((w) => (

@@ -12,6 +12,7 @@ export const Paths = {
     return "/" + (qs ? "?" + qs : "");
   },
   devlogs: () => "/devlogs/",
+  myProjects: () => "/my-projects/",
   project: (id: string, part = "") => `/project/#${id}${part ? "&" + part : ""}`,
   profile: (handle: string, tab = "") => `/profile/#${handle}${tab ? "/" + tab : ""}`,
   upload: () => "/upload/",
@@ -19,11 +20,11 @@ export const Paths = {
   settings: () => "/settings/",
 };
 
-export type PageName = "home" | "devlogs" | "project" | "profile" | "upload" | "edit" | "settings" | "";
+export type PageName = "home" | "devlogs" | "my-projects" | "project" | "profile" | "upload" | "edit" | "settings" | "";
 
 export const pageOf = (pathname: string): PageName => {
   const p = pathname.replace(/\/+$/, "");
   if (p === "") return "home";
-  const m = p.match(/^\/(devlogs|project|profile|upload|edit|settings)$/);
+  const m = p.match(/^\/(devlogs|my-projects|project|profile|upload|edit|settings)$/);
   return m ? (m[1] as PageName) : "";
 };
