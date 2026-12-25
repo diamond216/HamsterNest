@@ -204,15 +204,66 @@ export const UPLOAD_I18N = {
     acceptedLabel: "This is our work. All info is true.",
     termsToggle: "Terms and Services",
     termsClauses: [
-      "Originality: Submitted work must be created by you or your listed team, with rights to all included assets.",
-      "Public showcase: Title, tagline, plain-text description, media, tools, links, school, province, and team credits appear on Hamster Nest.",
-      "Account privacy: Account email and phone are used for verification and moderation, not published automatically.",
-      "Minors (<20): Creators under 20 confirm parental or guardian consent prior to submission.",
-      "Media formats: Cover, video, and gallery images may be transcoded or resized for web playback.",
-      "Team attribution: Invited members start as pending confirmation until they accept.",
-      "Moderation: Staff may request edits or remove submissions violating safety or copyright rules.",
-      "Edits & withdrawal: Team leaders can update or request removal of a listing from My Projects.",
-      "Duplicate prevention: Similar titles are checked to prevent duplicate team submissions.",
+      {
+        title: "Data Controller",
+        body: [
+          "X-Bis (Thailand) Co., Ltd. (Hamster Hub)",
+          "Email hamzterhub@gmail.com",
+          "Address 293 Chatkaew Village, Soi 11, Khlong Chan, Bang Kapi, Bangkok 10240",
+        ],
+      },
+      {
+        title: "Data Collected and Purpose",
+        body: [
+          "The information you enter and files you upload on this page, including project title, category, origin, description, tools used, links, build period, school, province, cover image, additional images, video, team name, and member names with roles, are collected to store and display your project, verify accuracy, and contact you when necessary.",
+        ],
+      },
+      {
+        title: "Copyright and Your Representation",
+        body: [
+          "You retain copyright in the work you create and may use it elsewhere.",
+          "You represent that your project and the contents of your files (images, audio, music, fonts, code, models, AI-generated images or audio, etc.) are yours or that you have the lawful right to use them, do not infringe others' rights, and contain no illegal content or malicious software.",
+          "For collaborative work, you must accurately credit all contributors and obtain their permission before submitting.",
+        ],
+      },
+      {
+        title: "License to Display and Publish",
+        body: [
+          "You grant the organizer a non-exclusive, royalty-free license to copy and display your project and accompanying metadata on the Hamster Nest website, your and your teammates' profiles, and Hamster Hub promotional materials to showcase learning outcomes and promote the program. The organizer will credit you using your profile display name.",
+          "This license does not cover disclosing your real name, age, or identifiable image or voice. The organizer will request separate consent when required.",
+        ],
+      },
+      {
+        title: "Who Can See Your Data",
+        body: [
+          "Published projects are visible to website visitors. Other details such as school, province, and contact information are accessible only to relevant staff. Data may be stored with service providers such as Google, Cloudflare, Vercel, and MongoDB, which may be located outside Thailand.",
+        ],
+      },
+      {
+        title: "Retention Period",
+        body: [
+          "Your project and accompanying data are kept until you request deletion or ask to stop publishing. Upon receiving your request, the organizer will remove the content from channels it manages within a reasonable time, but cannot recall copies already saved or redistributed by others.",
+        ],
+      },
+      {
+        title: "Your Rights",
+        body: [
+          "You may request access to and a copy of your data, request correction, deletion, objection, or restriction of use, and withdraw consent by contacting hamzterhub@gmail.com with your name and project title. The organizer may verify your identity before acting. Withdrawal does not affect actions already taken before withdrawal.",
+        ],
+      },
+      {
+        title: "Users Under 20 Years Old",
+        body: [
+          "You must read this notice together with a parent or guardian and obtain their acknowledgment before accepting. Clicking accept constitutes the submitter's representation that you have done so.",
+        ],
+      },
+      {
+        title: "What This Consent Does Not Cover",
+        body: [
+          "Submitting a project is not subscribing to marketing communications and is not consent to use your data for purposes other than those stated here. If the organizer wishes to use it for another purpose, it will request separate consent.",
+          "Do not enter health data, religion, national ID numbers, or other people's personal data in text fields.",
+        ],
+      },
     ],
     publish: "Publish project",
     errRequired: "Required.",
@@ -353,15 +404,66 @@ export const UPLOAD_I18N = {
     acceptedLabel: "ผลงานนี้เป็นของทีมเรา และข้อมูลจริงทั้งหมด",
     termsToggle: "ข้อตกลงและเงื่อนไขการใช้บริการ",
     termsClauses: [
-      "ความเป็นเจ้าของผลงาน: ผลงานที่ส่งต้องสร้างโดยคุณหรือทีมที่ระบุ และมีสิทธิ์ใช้งานสื่อทั้งหมด",
-      "การเผยแพร่สาธารณะ: ชื่อผลงาน คำอธิบาย สื่อประกอบ เครื่องมือ ลิงก์ โรงเรียน จังหวัด และรายชื่อทีมจะแสดงบน Hamster Nest",
-      "ความเป็นส่วนตัวของบัญชี: อีเมลและเบอร์โทรในบัญชีใช้สำหรับยืนยันตัวตนและติดต่อโดยทีมงานเท่านั้น",
-      "ผู้เยาว์ (<20 ปี): ผู้ส่งที่อายุต่ำกว่า 20 ปี ยืนยันว่าได้รับความยินยอมจากผู้ปกครองแล้ว",
-      "การปรับขนาดสื่อ: ภาพปก วิดีโอ และภาพแกลเลอรีอาจถูกปรับขนาดเพื่อการแสดงผลบนเว็บ",
-      "การยืนยันสมาชิกทีม: เพื่อนร่วมทีมที่ถูกเชิญจะอยู่ในสถานะรอยืนยันจนกว่าจะกดรับ",
-      "การตรวจสอบ: ทีมงานมีสิทธิ์ขอให้แก้ไขหรือลบผลงานที่ละเมิดลิขสิทธิ์หรือกฎความปลอดภัย",
-      "การแก้ไขและถอนผลงาน: หัวหน้าทีมสามารถแก้ไขหรือขอถอนผลงานได้จากหน้าผลงานของฉัน",
-      "การป้องกันการส่งซ้ำ: ระบบจะตรวจสอบชื่อผลงานที่คล้ายกันเพื่อลดการส่งซ้ำภายในทีม",
+      {
+        title: "ผู้ควบคุมข้อมูล",
+        body: [
+          "บริษัท เอ็กซ์บิส (ประเทศไทย) จำกัด (Hamster Hub)",
+          "อีเมล hamzterhub@gmail.com",
+          "ที่อยู่ 293 หมู่บ้านฉัตรแก้ว ซอย 11 แขวงคลองจั่น เขตบางกะปิ กรุงเทพฯ 10240",
+        ],
+      },
+      {
+        title: "ข้อมูลที่เก็บและเหตุผล",
+        body: [
+          "ข้อมูลที่คุณกรอกและไฟล์ที่คุณอัปโหลดในหน้านี้ ได้แก่ ชื่อโปรเจกต์ ประเภท ที่มาของผลงาน คำอธิบาย เครื่องมือที่ใช้ ลิงก์ ช่วงเวลาที่ทำ โรงเรียน จังหวัด ภาพปก รูปเพิ่มเติม วิดีโอ ชื่อทีม และรายชื่อพร้อมหน้าที่ของสมาชิก เก็บเพื่อบันทึกและแสดงผลงานของคุณ ตรวจสอบความถูกต้อง และติดต่อกลับเมื่อจำเป็น",
+        ],
+      },
+      {
+        title: "ลิขสิทธิ์และการรับรองของคุณ",
+        body: [
+          "คุณยังเป็นเจ้าของลิขสิทธิ์ในผลงานที่สร้างเอง และนำไปใช้ที่อื่นได้",
+          "คุณรับรองว่าผลงานและเนื้อหาในไฟล์ (ภาพ เสียง เพลง ฟอนต์ โค้ด โมเดล ภาพหรือเสียงที่สร้างด้วย AI ฯลฯ) เป็นของคุณหรือคุณมีสิทธิ์ใช้ถูกต้อง ไม่ละเมิดสิทธิ์ของผู้อื่น และไม่มีเนื้อหาผิดกฎหมายหรือโปรแกรมประสงค์ร้าย",
+          "หากเป็นผลงานร่วม ต้องระบุผู้ร่วมทำตามความเป็นจริง และได้รับอนุญาตจากผู้ร่วมทำก่อนส่ง",
+        ],
+      },
+      {
+        title: "การอนุญาตให้แสดงและเผยแพร่ผลงาน",
+        body: [
+          "คุณอนุญาตให้ผู้จัดทำสำเนาและแสดงผลงานกับข้อมูลประกอบผลงานบนเว็บไซต์ Hamster Nest โปรไฟล์ของคุณและเพื่อนร่วมทีม และสื่อประชาสัมพันธ์ของ Hamster Hub เพื่อแสดงผลงานการเรียนรู้และประชาสัมพันธ์ โดยไม่ผูกขาดและไม่มีค่าตอบแทน ผู้จัดจะให้เครดิตตามชื่อที่แสดงบนโปรไฟล์",
+          "การอนุญาตนี้ไม่ครอบคลุมการเปิดเผยชื่อจริง อายุ ภาพหรือเสียงที่ระบุตัวบุคคลได้ ผู้จัดจะขอความยินยอมแยกต่างหากเมื่อจำเป็น",
+        ],
+      },
+      {
+        title: "ใครเห็นข้อมูลบ้าง",
+        body: [
+          "ผลงานที่เผยแพร่แล้วเปิดให้ผู้เข้าชมเว็บไซต์เห็นได้ ส่วนข้อมูลอื่น เช่น โรงเรียน จังหวัด และการติดต่อ เข้าถึงได้เฉพาะทีมงานที่เกี่ยวข้อง ข้อมูลอาจเก็บไว้กับผู้ให้บริการ เช่น Google, Cloudflare, Vercel และ MongoDB ซึ่งอาจอยู่ต่างประเทศ",
+        ],
+      },
+      {
+        title: "ระยะเวลาเก็บ",
+        body: [
+          "เก็บผลงานและข้อมูลประกอบไว้จนกว่าคุณขอลบหรือขอให้หยุดเผยแพร่ เมื่อได้รับคำขอ ผู้จัดจะนำเนื้อหาออกจากช่องทางที่ผู้จัดดูแลภายในระยะเวลาที่เหมาะสม แต่อาจเรียกคืนสำเนาที่บุคคลอื่นบันทึกหรือเผยแพร่ต่อไปแล้วไม่ได้",
+        ],
+      },
+      {
+        title: "สิทธิ์ของคุณ",
+        body: [
+          "ขอเข้าถึงและรับสำเนา แก้ไข ลบ คัดค้านหรือระงับการใช้ข้อมูล และถอนความยินยอมได้ โดยติดต่อ hamzterhub@gmail.com พร้อมแจ้งชื่อและชื่อผลงาน ผู้จัดอาจตรวจสอบตัวตนก่อนดำเนินการ การถอนไม่กระทบสิ่งที่ทำไปแล้วก่อนถอน",
+        ],
+      },
+      {
+        title: "ผู้ที่อายุต่ำกว่า 20 ปี",
+        body: [
+          "ต้องอ่านข้อความนี้ร่วมกับผู้ปกครอง และให้ผู้ปกครองรับทราบก่อนกดยอมรับ การกดยอมรับถือเป็นคำรับรองของผู้ส่งผลงาน",
+        ],
+      },
+      {
+        title: "สิ่งที่ไม่ใช่การยินยอม",
+        body: [
+          "การส่งผลงานไม่ใช่การสมัครรับข่าวสารการตลาด และไม่ใช่ความยินยอมให้ใช้ข้อมูลเพื่อเรื่องอื่นนอกเหนือจากที่ระบุไว้ หากผู้จัดจะใช้เพื่อวัตถุประสงค์อื่น จะขอความยินยอมแยกต่างหาก",
+          "อย่าใส่ข้อมูลสุขภาพ ศาสนา เลขบัตรประชาชน หรือข้อมูลส่วนตัวของผู้อื่นในช่องข้อความ",
+        ],
+      },
     ],
     publish: "เผยแพร่ผลงาน",
     errRequired: "จำเป็นต้องกรอก",

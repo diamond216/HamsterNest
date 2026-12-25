@@ -1876,8 +1876,13 @@ export default function Upload() {
               </button>
             </div>
             <ol className="up-terms-ol">
-              {copy.termsClauses.map((c) => (
-                <li key={c}>{c}</li>
+              {copy.termsClauses.map((clause) => (
+                <li key={clause.title}>
+                  <strong className="up-terms-title">{clause.title}</strong>
+                  {clause.body.map((line, i) => (
+                    <p key={i} className="up-terms-p">{line}</p>
+                  ))}
+                </li>
               ))}
             </ol>
           </div>
