@@ -1230,10 +1230,12 @@ export default function Upload() {
 
             <div className="up-fl up-desc-full">
               <div className="up-ed-meta">
-                <label htmlFor="up-desc">{copy.lblStory}</label>
+                <span className="up-ed-meta__l">
+                  <label htmlFor="up-desc">{copy.lblStory}</label>
+                  <DescriptionFormatGuide id="up-desc-guide" lang={lang} />
+                </span>
                 <span className="up-mono">{form.description.length}/600</span>
               </div>
-              <DescriptionFormatGuide id="up-desc-guide" lang={lang} />
               <textarea
                 className="up-well up-well--ta"
                 id="up-desc"

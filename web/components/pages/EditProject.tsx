@@ -1139,10 +1139,12 @@ export default function EditProject() {
         {/* Full-width Description */}
         <div className="up-fl up-desc-full">
           <div className="up-ed-meta">
-            <label htmlFor="ed-story">{copy.lblStory}</label>
+            <span className="up-ed-meta__l">
+              <label htmlFor="ed-story">{copy.lblStory}</label>
+              <DescriptionFormatGuide id="ed-story-guide" lang={lang} />
+            </span>
             <span className="up-mono">{draft.description.length}/2000</span>
           </div>
-          <DescriptionFormatGuide id="ed-story-guide" lang={lang} />
           <textarea
             id="ed-story"
             className="up-well up-well--ta"
