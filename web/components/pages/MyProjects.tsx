@@ -245,12 +245,14 @@ export default function MyProjects() {
               {signedIn ? copy.lead(displayName, user.handle) : copy.leadOut}
             </p>
           </div>
-          <div className="ed-head__actions">
-            <Link className="ed-head-btn ed-head-btn--primary" href={Paths.upload()}>
-              <PlusIcon />
-              <span>{copy.newProject}</span>
-            </Link>
-          </div>
+          {signedIn && (
+            <div className="ed-head__actions">
+              <Link className="ed-head-btn ed-head-btn--primary" href={Paths.upload()}>
+                <PlusIcon />
+                <span>{copy.newProject}</span>
+              </Link>
+            </div>
+          )}
         </header>
 
         {/* Signed-out gate OR owner project workspace */}
