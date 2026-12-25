@@ -492,27 +492,6 @@
   color: var(--t2);
 }
 
-.ed-btn-warn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--card);
-  color: var(--t1);
-  box-shadow: inset 0 0 0 1px var(--up-hair-strong);
-  font: 600 13.5px/1 var(--disp);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.ed-btn-warn:hover {
-  background: var(--up-surface2);
-}
-
 .ed-btn-danger {
   display: inline-flex;
   align-items: center;
@@ -708,7 +687,6 @@
     align-items: stretch;
   }
 
-  .ed-btn-warn,
   .ed-btn-danger {
     width: 100%;
     min-height: 46px;

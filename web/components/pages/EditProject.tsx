@@ -361,13 +361,7 @@ const I18N = {
     yourContrib: "Your contribution",
     phContrib: "Short note on what you built (max 500)...",
     dangerTitle: "Danger zone",
-    dangerLead: "Visibility and permanent removal actions live here, away from Save changes.",
-    unpubTitle: "Unpublish project",
-    unpubDesc: "Temporarily take this project down from Browse, Search, and your public profile. You can republish anytime.",
-    unpubBtn: "Unpublish project",
-    repubTitle: "Republish project",
-    repubDesc: "Make this project visible again in Browse, Search, and your public profile.",
-    repubBtn: "Republish project",
+    dangerLead: "Permanent removal actions live here, away from Save changes.",
     delTitle: "Delete project permanently",
     delDesc: "Removes all media, links, and team credits for this project. This action cannot be undone.",
     delBtn: "Delete project",
@@ -389,8 +383,6 @@ const I18N = {
     toastSaved: (t: string) => `Changes saved to ${t}`,
     toastNoChanges: "All changes are already saved",
     toastDiscarded: "Unsaved edits discarded",
-    toastUnpub: "Project unpublished from public view",
-    toastRepub: "Project is live again",
     toastInvite: (n: string) => `Copied invite link for ${n}`,
     toastDeleted: "Project deleted (reset to default sample)",
     justNow: "just now",
@@ -470,13 +462,7 @@ const I18N = {
     yourContrib: "ส่วนที่คุณทำ",
     phContrib: "สรุปสั้น ๆ ว่าคุณทำส่วนไหน (สูงสุด 500)...",
     dangerTitle: "พื้นที่จัดการขั้นสูง",
-    dangerLead: "การเปลี่ยนสถานะเผยแพร่หรือลบผลงานจะแยกออกจากปุ่มบันทึกด้านบน",
-    unpubTitle: "ยกเลิกการเผยแพร่",
-    unpubDesc: "ซ่อนผลงานจากหน้าค้นหาและโปรไฟล์สาธารณะชั่วคราว สามารถกลับมาเผยแพร่ได้ทุกเมื่อ",
-    unpubBtn: "ยกเลิกการเผยแพร่",
-    repubTitle: "เผยแพร่ผลงานอีกครั้ง",
-    repubDesc: "เปิดการแสดงผลงานนี้ในหน้าค้นหาและโปรไฟล์สาธารณะบน Hamster Nest อีกครั้ง",
-    repubBtn: "เผยแพร่อีกครั้ง",
+    dangerLead: "การลบผลงานถาวรจะแยกออกจากปุ่มบันทึกด้านบน",
     delTitle: "ลบผลงานถาวร",
     delDesc: "ลบภาพ วิดีโอ ลิงก์ และรายชื่อทีมของผลงานนี้ทั้งหมด ไม่สามารถกู้คืนได้",
     delBtn: "ลบผลงาน",
@@ -498,8 +484,6 @@ const I18N = {
     toastSaved: (t: string) => `บันทึกการแก้ไข ${t} แล้ว`,
     toastNoChanges: "บันทึกการแก้ไขทั้งหมดแล้ว",
     toastDiscarded: "ยกเลิกการแก้ไขที่ยังไม่บันทึกแล้ว",
-    toastUnpub: "ยกเลิกการเผยแพร่แล้ว",
-    toastRepub: "เผยแพร่ผลงานอีกครั้งแล้ว",
     toastInvite: (n: string) => `คัดลอกลิงก์เชิญสำหรับ ${n} แล้ว`,
     toastDeleted: "ลบผลงานเรียบร้อย (รีเซ็ตข้อมูลตัวอย่างแล้ว)",
     justNow: "เมื่อสักครู่",
@@ -642,15 +626,6 @@ export default function EditProject() {
       return;
     }
     router.push(Paths.project(slug));
-  };
-
-  const handleTogglePublish = () => {
-    const nextPub = !savedData.published;
-    const nextSaved: EditProjectData = { ...clone(savedData), published: nextPub };
-    saveToStorage(slug, nextSaved);
-    setSavedData(nextSaved);
-    setDraft((prev) => ({ ...prev, published: nextPub }));
-    showToast(nextPub ? copy.toastRepub : copy.toastUnpub);
   };
 
   const handleDeleteConfirm = () => {
@@ -1570,15 +1545,6 @@ export default function EditProject() {
             <p>{copy.dangerLead}</p>
           </div>
           <div className="ed-danger-list">
-            <div className="ed-danger-row">
-              <div className="ed-danger-row__copy">
-                <b>{draft.published ? copy.unpubTitle : copy.repubTitle}</b>
-                <p>{draft.published ? copy.unpubDesc : copy.repubDesc}</p>
-              </div>
-              <button type="button" className="ed-btn-warn" onClick={handleTogglePublish}>
-                {draft.published ? copy.unpubBtn : copy.repubBtn}
-              </button>
-            </div>
             <div className="ed-danger-row ed-danger-row--delete">
               <div className="ed-danger-row__copy">
                 <b>{copy.delTitle}</b>
