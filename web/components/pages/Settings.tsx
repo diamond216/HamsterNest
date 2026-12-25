@@ -572,7 +572,7 @@ export default function Settings() {
             </div>
             <p>{copy.leaveBody}</p>
             <div className="up-modal__foot">
-              <button type="button" className="ed-head-btn ed-head-btn--secondary" onClick={() => setLeaveModalOpen(false)}>
+              <button type="button" className="ed-head-btn ed-head-btn--ghost" onClick={() => setLeaveModalOpen(false)}>
                 {copy.leaveStay}
               </button>
               <button

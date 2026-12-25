@@ -1657,6 +1657,39 @@ html.theme-swap .up-page *::after {
   padding: 24px;
 }
 
+.up-modal__box--sm {
+  width: min(500px, 100%);
+}
+
+.up-modal__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--up-hair);
+}
+
+@media (max-width: 599px) {
+  .up-modal {
+    padding: 16px;
+  }
+  .up-modal__box {
+    padding: 20px 18px;
+  }
+  .up-modal__foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .up-modal__foot > button,
+  .up-modal__foot > a {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
 .up-modal__top {
   display: flex;
   align-items: center;
