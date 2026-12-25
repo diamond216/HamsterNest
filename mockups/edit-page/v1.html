@@ -333,10 +333,6 @@ svg { display: block; flex: none; }
   letter-spacing: .03em;
   text-transform: uppercase;
 }
-.ed-status-pill.is-hidden {
-  background: var(--up-surface);
-  color: var(--t2);
-}
 .ed-status-dot {
   width: 7px;
   height: 7px;
@@ -1780,7 +1776,6 @@ svg { display: block; flex: none; }
       backTo: (t) => `Back to ${t || "project"}`,
       pageTitle: (t) => `Edit ${t || "Project"} - Hamster Nest`,
       statusLive: "Live / Public",
-      statusHidden: "Unpublished / Hidden",
       dirtyState: "Unsaved changes",
       savedState: "Saved just now",
       cleanState: "All changes saved",
@@ -1856,8 +1851,8 @@ svg { display: block; flex: none; }
       unpubTitle: "Unpublish project",
       unpubDesc: "Hide this project from Browse, Search, and your public profile. You can republish it anytime.",
       unpubBtn: "Unpublish project",
-      repubTitle: "Project is hidden",
-      repubDesc: "Only you can see this project right now. Republish to make it visible on Hamster Nest again.",
+      repubTitle: "Republish project",
+      repubDesc: "Make this project visible again in Browse, Search, and your public profile.",
       repubBtn: "Republish project",
       delTitle: "Delete project permanently",
       delDesc: "Removes all media, links, and team credits for this project. This action cannot be undone.",
@@ -1896,7 +1891,6 @@ svg { display: block; flex: none; }
       backTo: (t) => `กลับไปหน้า ${t || "ผลงาน"}`,
       pageTitle: (t) => `แก้ไข ${t || "ผลงาน"} - Hamster Nest`,
       statusLive: "เผยแพร่แล้ว / สาธารณะ",
-      statusHidden: "ซ่อนไว้ / ยังไม่เผยแพร่",
       dirtyState: "มีการแก้ไขที่ยังไม่บันทึก",
       savedState: "บันทึกเมื่อสักครู่",
       cleanState: "บันทึกครบแล้ว",
@@ -1972,8 +1966,8 @@ svg { display: block; flex: none; }
       unpubTitle: "ซ่อนผลงานจากสาธารณะ",
       unpubDesc: "ซ่อนผลงานจากหน้าค้นหาและโปรไฟล์สาธารณะ โดยข้อมูลยังอยู่ครบและกลับมาเผยแพร่ได้ทุกเมื่อ",
       unpubBtn: "ซ่อนผลงาน",
-      repubTitle: "ผลงานถูกซ่อนอยู่",
-      repubDesc: "ตอนนี้มีเพียงคุณที่มองเห็นผลงานนี้ กดเผยแพร่อีกครั้งเพื่อให้กลับมาแสดงบน Hamster Nest",
+      repubTitle: "เผยแพร่ผลงานอีกครั้ง",
+      repubDesc: "เปิดการแสดงผลงานนี้ในหน้าค้นหาและโปรไฟล์สาธารณะบน Hamster Nest อีกครั้ง",
       repubBtn: "เผยแพร่อีกครั้ง",
       delTitle: "ลบผลงานถาวร",
       delDesc: "ลบภาพ วิดีโอ ลิงก์ และรายชื่อทีมของผลงานนี้ทั้งหมด ไม่สามารถกู้คืนได้",
@@ -2194,16 +2188,17 @@ svg { display: block; flex: none; }
     const dirtyPillClass = dirty ? "is-dirty" : (justSaved ? "is-saved" : "");
     const dirtyPillText = dirty ? c.dirtyState : (justSaved ? c.savedState : c.cleanState);
 
+    const saveIconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>`;
+    const savedIconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>`;
+    const viewLiveIconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`;
+
     const studio = document.getElementById("studio");
     studio.innerHTML = `
       <!-- Top Edit Header (matching Upload Complete prominent top bar) -->
       <section class="ed-head">
         <div class="ed-head__copy">
           <div class="ed-status-row">
-            <span class="ed-status-pill${form.published ? "" : " is-hidden"}">
-              <span class="ed-status-dot" aria-hidden="true"></span>
-              <span>${form.published ? c.statusLive : c.statusHidden}</span>
-            </span>
+            ${form.published ? `<span class="ed-status-pill"><span class="ed-status-dot" aria-hidden="true"></span><span>${c.statusLive}</span></span>` : ""}
             <span class="ed-dirty-pill ${dirtyPillClass}" id="dirty-pill">${dirtyPillText}</span>
           </div>
           <h1>${c.heading}</h1>
@@ -2215,11 +2210,11 @@ svg { display: block; flex: none; }
         <div class="ed-head__actions">
           <button type="button" class="up-head-btn up-head-btn--ghost" id="btn-discard-top" ${dirty ? "" : "hidden"}>${c.discard}</button>
           <button type="button" class="up-head-btn up-head-btn--secondary" id="btn-view-live">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            ${viewLiveIconSvg}
             <span>${c.viewLive}</span>
           </button>
           <button type="button" class="up-head-btn ${dirty ? "up-head-btn--primary" : "up-head-btn--clean"}" id="btn-save-top">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            ${dirty ? saveIconSvg : savedIconSvg}
             <span>${dirty ? c.saveChanges : c.savedBtn}</span>
           </button>
         </div>
@@ -2702,7 +2697,10 @@ svg { display: block; flex: none; }
       const saveTop = document.getElementById("btn-save-top");
       if (saveTop) {
         saveTop.className = `up-head-btn ${dirty ? "up-head-btn--primary" : "up-head-btn--clean"}`;
-        saveTop.querySelector("span").textContent = dirty ? c.saveChanges : c.savedBtn;
+        const saveSvg = dirty
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>`
+          : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>`;
+        saveTop.innerHTML = `${saveSvg}<span>${dirty ? c.saveChanges : c.savedBtn}</span>`;
       }
       const discTop = document.getElementById("btn-discard-top");
       if (discTop) discTop.hidden = !dirty;
