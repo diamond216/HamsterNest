@@ -965,55 +965,6 @@ export default function Upload() {
               </div>
 
               <div className="up-copy-col">
-                <div className="up-fl">
-                  <div className="up-ed-meta">
-                    <span id="up-genre-lbl">
-                      {lang === "th" ? "หมวดหมู่" : "Category"}
-                      <span className="up-req">*</span>
-                    </span>
-                  </div>
-                  <SelectDropdown
-                    ariaLabelledBy="up-genre-lbl"
-                    value={form.genre}
-                    placeholder={lang === "th" ? "หมวดหมู่" : "Category"}
-                    groups={[
-                      {
-                        items: GENRES.map((g) => ({
-                          id: g.id,
-                          label: lang === "th" ? g.th : g.en,
-                          dot: g.dot,
-                        })),
-                      },
-                    ]}
-                    onChange={(val) => {
-                      setForm((f) => ({ ...f, genre: val, genreOther: val !== "other" ? "" : f.genreOther }));
-                      clearError("genre");
-                      setTicketPop((n) => n + 1);
-                    }}
-                  />
-                </div>
-
-                {form.genre === "other" && (
-                  <div className={`up-fl${errors.genreOther ? " is-err" : ""}`}>
-                    <div className="up-ed-meta">
-                      <label htmlFor="up-genre-other">{copy.lblGenreOther}<span className="up-req">*</span></label>
-                      <span className="up-mono">{form.genreOther.length}/80</span>
-                    </div>
-                    <input
-                      className="up-well"
-                      id="up-genre-other"
-                      type="text"
-                      maxLength={80}
-                      value={form.genreOther}
-                      onChange={(e) => {
-                        setForm((f) => ({ ...f, genreOther: e.target.value }));
-                        clearError("genreOther");
-                      }}
-                    />
-                    {errors.genreOther && <p className="up-ferr">{errors.genreOther}</p>}
-                  </div>
-                )}
-
                 <div className={`up-caption${errors.title || errors.shortDescription ? " is-err" : ""}`}>
                   <div className={`up-ed-field up-fl${errors.title ? " is-err" : ""}`}>
                     <input
@@ -1078,6 +1029,55 @@ export default function Upload() {
                     <p className="up-ferr">{errors.title || errors.shortDescription}</p>
                   )}
                 </div>
+
+                <div className="up-fl">
+                  <div className="up-ed-meta">
+                    <span id="up-genre-lbl">
+                      {lang === "th" ? "หมวดหมู่" : "Category"}
+                      <span className="up-req">*</span>
+                    </span>
+                  </div>
+                  <SelectDropdown
+                    ariaLabelledBy="up-genre-lbl"
+                    value={form.genre}
+                    placeholder={lang === "th" ? "หมวดหมู่" : "Category"}
+                    groups={[
+                      {
+                        items: GENRES.map((g) => ({
+                          id: g.id,
+                          label: lang === "th" ? g.th : g.en,
+                          dot: g.dot,
+                        })),
+                      },
+                    ]}
+                    onChange={(val) => {
+                      setForm((f) => ({ ...f, genre: val, genreOther: val !== "other" ? "" : f.genreOther }));
+                      clearError("genre");
+                      setTicketPop((n) => n + 1);
+                    }}
+                  />
+                </div>
+
+                {form.genre === "other" && (
+                  <div className={`up-fl${errors.genreOther ? " is-err" : ""}`}>
+                    <div className="up-ed-meta">
+                      <label htmlFor="up-genre-other">{copy.lblGenreOther}<span className="up-req">*</span></label>
+                      <span className="up-mono">{form.genreOther.length}/80</span>
+                    </div>
+                    <input
+                      className="up-well"
+                      id="up-genre-other"
+                      type="text"
+                      maxLength={80}
+                      value={form.genreOther}
+                      onChange={(e) => {
+                        setForm((f) => ({ ...f, genreOther: e.target.value }));
+                        clearError("genreOther");
+                      }}
+                    />
+                    {errors.genreOther && <p className="up-ferr">{errors.genreOther}</p>}
+                  </div>
+                )}
 
                 <div className={`up-fl${errors.category ? " is-err" : ""}`}>
                   <div className="up-ed-meta">
