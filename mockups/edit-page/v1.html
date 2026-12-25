@@ -869,10 +869,14 @@ svg { display: block; flex: none; }
 .up-well--ta {
   height: auto;
   min-height: 98px;
+  max-height: 520px;
   border-radius: 14px;
   padding: 13px 15px;
   resize: vertical;
   line-height: 1.55;
+}
+.up-desc-full {
+  margin-top: 24px;
 }
 .up-fl.is-err .up-well,
 .up-fl.is-err .up-tag-well {
@@ -1620,7 +1624,8 @@ svg { display: block; flex: none; }
   .up-tm-agrid { grid-template-columns: 1fr; }
   .up-tm-contrib-det summary { min-height: 44px; }
 
-  .ed-danger-row { flex-direction: column; align-items: stretch; }
+  .ed-danger-row { flex-direction: column; align-items: stretch; gap: 12px; }
+  .ed-danger-row__copy { flex: none; }
   .ed-btn-warn, .ed-btn-danger { width: 100%; }
 
   .ed-savebar {
@@ -1785,7 +1790,7 @@ svg { display: block; flex: none; }
       saveChanges: "Save changes",
       savedBtn: "Saved",
       discard: "Discard",
-      roomLbl: "Room",
+      roomLbl: "Category",
       needed: "Needed",
       cover: "Cover",
       video: "Video",
@@ -1900,7 +1905,7 @@ svg { display: block; flex: none; }
       saveChanges: "บันทึกการแก้ไข",
       savedBtn: "บันทึกแล้ว",
       discard: "ยกเลิกการแก้",
-      roomLbl: "หมวด",
+      roomLbl: "หมวดหมู่",
       needed: "จำเป็น",
       cover: "ปก",
       video: "วิดีโอ",
@@ -2192,6 +2197,7 @@ svg { display: block; flex: none; }
     const savedIconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>`;
     const viewLiveIconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`;
 
+    const activeGenre = GENRES.find((g) => g.id === activeRoom) || GENRES[0];
     const studio = document.getElementById("studio");
     studio.innerHTML = `
       <!-- Top Edit Header (matching Upload Complete prominent top bar) -->
@@ -2219,19 +2225,6 @@ svg { display: block; flex: none; }
           </button>
         </div>
       </section>
-
-      <!-- Room Selector Strip -->
-      <div class="up-room-bar">
-        <span class="up-room-lbl">${c.roomLbl}</span>
-        <div class="up-rooms" role="group" aria-label="${c.roomLbl}">
-          ${GENRES.map((g) => `
-            <button type="button" class="up-rbtn" data-room-pick="${g.id}" aria-pressed="${form.genre === g.id}">
-              <span class="up-rdot" style="background:${g.dot}"></span>
-              <span>${g[lang]}</span>
-            </button>
-          `).join("")}
-        </div>
-      </div>
 
       <!-- 2-Column Drop-to-Card Studio Stage -->
       <section class="up-stage">
@@ -2320,17 +2313,6 @@ svg { display: block; flex: none; }
         </div>
 
         <div class="up-copy-col">
-          ${form.genre === "other" ? `
-            <div class="up-fl${errors.genreOther ? " is-err" : ""}">
-              <div class="up-ed-meta">
-                <label for="in-genre-other">${c.lblGenreOther}<span class="up-req">*</span></label>
-                <span class="up-mono">${form.genreOther.length}/80</span>
-              </div>
-              <input class="up-well" id="in-genre-other" type="text" maxlength="80" value="${esc(form.genreOther)}">
-              ${errors.genreOther ? `<p class="up-ferr">${errors.genreOther}</p>` : ""}
-            </div>
-          ` : ""}
-
           <div class="up-caption${errors.title || errors.shortDescription ? " is-err" : ""}">
             <div class="up-fl${errors.title ? " is-err" : ""}">
               <input class="up-ed-title" id="in-title" type="text" maxlength="120" aria-label="${c.phTitle}" placeholder="${c.phTitle}" value="${esc(form.title)}">
@@ -2347,6 +2329,46 @@ svg { display: block; flex: none; }
             </div>
             ${(errors.title || errors.shortDescription) ? `<p class="up-ferr">${errors.title || errors.shortDescription}</p>` : ""}
           </div>
+
+          <!-- Category Custom Dropdown (matching Origin selection button style) -->
+          <div class="up-fl">
+            <div class="up-ed-meta"><span id="lbl-category">${c.roomLbl}<span class="up-req">*</span></span></div>
+            <div class="up-org-field">
+              <button type="button" class="up-org-trig" id="trig-category" aria-haspopup="listbox" aria-expanded="${openDropdown === "category"}" aria-labelledby="lbl-category">
+                <span class="up-org-trig__val">
+                  <span class="up-org-trig__dot" style="background:${activeGenre.dot}" aria-hidden="true"></span>
+                  <span>${esc(activeGenre[lang])}</span>
+                </span>
+                <svg class="up-org-trig__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              ${openDropdown === "category" ? `
+                <div class="up-org-pop" role="listbox" aria-labelledby="lbl-category">
+                  <div class="up-org-grp__items">
+                    ${GENRES.map((g) => `
+                      <button type="button" role="option" class="up-org-opt" data-room-pick="${g.id}" aria-selected="${form.genre === g.id}">
+                        <span class="up-org-opt__l">
+                          <span class="up-rdot" style="background:${g.dot}" aria-hidden="true"></span>
+                          <span>${esc(g[lang])}</span>
+                        </span>
+                        ${form.genre === g.id ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>` : ""}
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+
+          ${form.genre === "other" ? `
+            <div class="up-fl${errors.genreOther ? " is-err" : ""}">
+              <div class="up-ed-meta">
+                <label for="in-genre-other">${c.lblGenreOther}<span class="up-req">*</span></label>
+                <span class="up-mono">${form.genreOther.length}/80</span>
+              </div>
+              <input class="up-well" id="in-genre-other" type="text" maxlength="80" value="${esc(form.genreOther)}">
+              ${errors.genreOther ? `<p class="up-ferr">${errors.genreOther}</p>` : ""}
+            </div>
+          ` : ""}
 
           <!-- Origin Custom Grouped Dropdown -->
           <div class="up-fl${errors.category ? " is-err" : ""}">
@@ -2392,14 +2414,17 @@ svg { display: block; flex: none; }
               ${errors.subtitle ? `<p class="up-ferr">${errors.subtitle}</p>` : ""}
             </div>
           ` : ""}
+        </div>
+      </section>
 
-          <div class="up-fl">
-            <div class="up-ed-meta">
-              <label for="in-desc">${c.lblStory}</label>
-              <span class="up-mono" id="desc-cnt">${form.description.length}/600</span>
-            </div>
-            <textarea class="up-well up-well--ta" id="in-desc" rows="4" maxlength="600" placeholder="${c.phStory}">${esc(form.description)}</textarea>
+      <!-- Full-width Description -->
+      <section class="up-desc-full">
+        <div class="up-fl">
+          <div class="up-ed-meta">
+            <label for="in-desc">${c.lblStory}</label>
+            <span class="up-mono" id="desc-cnt">${form.description.length}/600</span>
           </div>
+          <textarea class="up-well up-well--ta" id="in-desc" rows="4" maxlength="600" placeholder="${c.phStory}">${esc(form.description)}</textarea>
         </div>
       </section>
 
@@ -2710,11 +2735,18 @@ svg { display: block; flex: none; }
     document.getElementById("btn-discard-top")?.addEventListener("click", discardForm);
     document.getElementById("btn-view-live")?.addEventListener("click", openLiveModal);
 
+    document.getElementById("trig-category")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openDropdown = openDropdown === "category" ? null : "category";
+      render();
+    });
+
     document.querySelectorAll("[data-room-pick]").forEach((btn) => {
       btn.addEventListener("click", () => {
         form.genre = btn.dataset.roomPick;
         if (form.genre !== "other") form.genreOther = "";
         delete errors.genreOther;
+        openDropdown = null;
         justSaved = false;
         render();
       });
