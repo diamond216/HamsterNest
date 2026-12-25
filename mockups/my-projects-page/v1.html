@@ -262,11 +262,11 @@ svg { display: block; flex: none; }
 }
 
 /* Light-mode tonal surface rings */
-:root:not([data-theme="dark"]) .up-page :is(.up-org-trig, .mp-tabs, .mp-search, .mp-card, .mp-empty) {
+:root:not([data-theme="dark"]) .up-page :is(.up-org-trig, .mp-search, .mp-card, .mp-empty) {
   box-shadow: inset 0 0 0 1px rgba(31, 27, 22, .10);
 }
 
-.up-page :is(.up-head-btn, .up-org-trig, .up-org-opt, .mp-tab):active:not(:disabled) {
+.up-page :is(.up-head-btn, .up-org-trig, .up-org-opt):active:not(:disabled) {
   transform: scale(.97);
 }
 
@@ -382,69 +382,24 @@ svg { display: block; flex: none; }
 }
 
 /* =========================================================
-   Compact Filter / Search / Sort Bar
+   Compact Search / Sort Bar
    ========================================================= */
 .mp-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 20px;
   position: relative;
   z-index: 30;
 }
-.mp-tabs {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 3px;
-  border-radius: 11px;
-  background: var(--up-surface);
-}
-.mp-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 38px;
-  padding: 0 13px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--t2);
-  font: 500 13.5px/1 var(--f);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color var(--up-dur) var(--up-ease), color var(--up-dur) var(--up-ease);
-}
-.mp-tab:hover { color: var(--t1); }
-.mp-tab[aria-pressed="true"] {
-  background: var(--card);
-  color: var(--t1);
-  font-weight: 600;
-  box-shadow: var(--pressed-shadow);
-}
-.mp-tab__n {
-  font: 500 11.5px/1 var(--mono);
-  color: var(--t3);
-  font-variant-numeric: tabular-nums;
-}
-.mp-tab[aria-pressed="true"] .mp-tab__n { color: var(--up-acc); }
-
-.mp-bar__r {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 1 1 320px;
-  justify-content: flex-end;
-  min-width: 0;
-}
 .mp-search {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 1 1 200px;
-  max-width: 280px;
+  flex: 1 1 260px;
+  max-width: 420px;
   height: 44px;
   padding: 0 12px;
   border-radius: 11px;
@@ -614,7 +569,6 @@ svg { display: block; flex: none; }
   letter-spacing: .02em;
 }
 .mp-status--live { background: var(--up-ok-bg); color: var(--up-ok); }
-.mp-status--draft { background: var(--up-warn-bg); color: var(--up-warn); }
 .mp-status i { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
 
 .mp-tagline {
@@ -738,14 +692,11 @@ svg { display: block; flex: none; }
 
   .ed-head { flex-direction: column; align-items: stretch; gap: 14px; padding-bottom: 18px; margin-bottom: 18px; }
   .ed-head__copy { flex: none; }
-  .ed-head__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .ed-head__actions { display: grid; grid-template-columns: 1fr; gap: 8px; width: 100%; }
   .up-head-btn { width: 100%; min-height: 46px; padding: 0 12px; font-size: 13.5px; }
 
-  .mp-bar { flex-direction: column; align-items: stretch; gap: 10px; }
-  .mp-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
-  .mp-tab { justify-content: center; height: 44px; padding: 0 8px; font-size: 13px; }
-  .mp-bar__r { flex: none; width: 100%; display: grid; grid-template-columns: 1fr; gap: 8px; }
-  .mp-search { max-width: none; width: 100%; height: 44px; }
+  .mp-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+  .mp-search { flex: none; max-width: none; width: 100%; height: 44px; }
   .mp-search__clear { width: 44px; height: 44px; }
   .up-org-field { width: 100%; }
   .up-org-trig, .up-org-opt { min-height: 44px; }
@@ -816,7 +767,6 @@ svg { display: block; flex: none; }
       taglineEn: "Weave lantern threads to guide moths across dark forest ruins.",
       taglineTh: "ถักเส้นแสงตะเกียงเพื่อนำทางผีเสื้อกลางคืนผ่านซากโบราณสถาน",
       room: "game",
-      status: "live",
       originEn: "Unity Game Lab (Term 2)",
       originTh: "Unity Game Lab (เทอม 2)",
       updatedAt: "2026-12-24",
@@ -826,27 +776,11 @@ svg { display: block; flex: none; }
       thumb: "../project-page/assets/slide-1.jpg"
     },
     {
-      id: "reslash-proto",
-      title: "RE//SLASH Prototype",
-      taglineEn: "Early katana parry test build with room-scale momentum counter.",
-      taglineTh: "ต้นแบบเกมปัดป้องดาบคาตานะพร้อมระบบนับโมเมนตัม",
-      room: "game",
-      status: "draft",
-      originEn: "Game Jam 2026",
-      originTh: "Game Jam 2026",
-      updatedAt: "2026-12-25",
-      createdAt: "2026-12-25",
-      updatedEn: "Edited Dec 25, 2026",
-      updatedTh: "แก้ไขล่าสุด 25 ธ.ค. 2569",
-      thumb: "../project-page/assets/card-reslash.jpg"
-    },
-    {
       id: "chordbench",
       title: "ChordBench Live",
       taglineEn: "Browser chord-progression sketchbook with MIDI export for class bands.",
       taglineTh: "สมุดร่างคอร์ดบนเบราว์เซอร์พร้อมส่งออกไฟล์ MIDI สำหรับวงดนตรีโรงเรียน",
       room: "website",
-      status: "live",
       originEn: "Tech Product",
       originTh: "ผลิตภัณฑ์เทคโนโลยี",
       updatedAt: "2026-12-18",
@@ -861,7 +795,6 @@ svg { display: block; flex: none; }
       taglineEn: "Solar ESP32 moisture node that alerts the greenhouse chat before beds dry.",
       taglineTh: "เซ็นเซอร์ความชื้นดิน ESP32 พลังงานแสงอาทิตย์ แจ้งเตือนก่อนแปลงผักแห้ง",
       room: "iot",
-      status: "live",
       originEn: "Hamster Python 101",
       originTh: "Hamster Python 101",
       updatedAt: "2026-12-11",
@@ -876,7 +809,6 @@ svg { display: block; flex: none; }
       taglineEn: "Crowd-rated quiet study spots within a five-minute walk of BTS stations.",
       taglineTh: "แผนที่มุมอ่านหนังสือเงียบ ๆ ในระยะเดิน 5 นาทีจากสถานีรถไฟฟ้า",
       room: "website",
-      status: "live",
       originEn: "Competition",
       originTh: "การแข่งขัน",
       updatedAt: "2026-11-29",
@@ -895,11 +827,7 @@ svg { display: block; flex: none; }
       countTotal: (n) => `${n} ${n === 1 ? "project" : "projects"}`,
       heading: "My projects",
       lead: "Signed in as Sakana (@sakana). Only projects you created or lead appear here.",
-      viewProfile: "View profile",
       newProject: "New project",
-      tabAll: "All",
-      tabLive: "Live",
-      tabDraft: "Draft",
       phSearch: "Search your projects...",
       clearSearch: "Clear search",
       sortNewest: "Newest",
@@ -907,19 +835,15 @@ svg { display: block; flex: none; }
       sortTitle: "Title A to Z",
       sortAria: "Sort projects",
       statusLive: "Live",
-      statusDraft: "Draft",
       editBtn: "Edit",
       viewLiveBtn: "View live",
-      previewBtn: "Preview",
       emptyTitle: "No matching projects",
-      emptyBody: (q) => q ? `Nothing in your projects matches "${q}". Try another word or reset filters.` : "No projects in this status yet.",
-      resetFilters: "Reset filters",
+      emptyBody: (q) => `Nothing in your projects matches "${q}". Try another word or reset search.`,
+      resetFilters: "Reset search",
       toastNew: "Opened Upload studio (demo)",
-      toastProfile: "Opened Sakana's profile (demo)",
       toastBack: "Returned to Hamster Nest (demo)",
       toastEdit: (t) => `Opened Edit page for ${t} (demo)`,
-      toastLive: (t) => `Opened live page for ${t} (demo)`,
-      toastPreview: (t) => `Opened draft preview for ${t} (demo)`
+      toastLive: (t) => `Opened live page for ${t} (demo)`
     },
     th: {
       pageTitle: "ผลงานของฉัน - Hamster Nest",
@@ -928,11 +852,7 @@ svg { display: block; flex: none; }
       countTotal: (n) => `ทั้งหมด ${n} ชิ้น`,
       heading: "ผลงานของฉัน",
       lead: "เข้าสู่ระบบในชื่อ Sakana (@sakana) แสดงเฉพาะผลงานที่คุณสร้างหรือเป็นหัวหน้าทีม",
-      viewProfile: "ดูโปรไฟล์",
       newProject: "สร้างผลงานใหม่",
-      tabAll: "ทั้งหมด",
-      tabLive: "เผยแพร่แล้ว",
-      tabDraft: "แบบร่าง",
       phSearch: "ค้นหาผลงานของคุณ...",
       clearSearch: "ล้างคำค้นหา",
       sortNewest: "ใหม่สุด",
@@ -940,25 +860,20 @@ svg { display: block; flex: none; }
       sortTitle: "ชื่อ ก-ฮ / A-Z",
       sortAria: "เรียงลำดับผลงาน",
       statusLive: "เผยแพร่แล้ว",
-      statusDraft: "แบบร่าง",
       editBtn: "แก้ไข",
       viewLiveBtn: "ดูหน้าจริง",
-      previewBtn: "ดูตัวอย่าง",
       emptyTitle: "ไม่พบผลงานที่ตรงกัน",
-      emptyBody: (q) => q ? `ไม่มีผลงานของคุณที่ตรงกับ "${q}" ลองคำอื่นหรือล้างตัวกรอง` : "ยังไม่มีผลงานในสถานะนี้",
-      resetFilters: "ล้างตัวกรอง",
+      emptyBody: (q) => `ไม่มีผลงานของคุณที่ตรงกับ "${q}" ลองคำอื่นหรือล้างการค้นหา`,
+      resetFilters: "ล้างการค้นหา",
       toastNew: "เปิดหน้าอัปโหลดผลงานแล้ว (ตัวอย่าง)",
-      toastProfile: "เปิดโปรไฟล์ Sakana แล้ว (ตัวอย่าง)",
       toastBack: "กลับไปหน้าหลัก Hamster Nest แล้ว (ตัวอย่าง)",
       toastEdit: (t) => `เปิดหน้าแก้ไข ${t} แล้ว (ตัวอย่าง)`,
-      toastLive: (t) => `เปิดหน้าผลงานจริง ${t} แล้ว (ตัวอย่าง)`,
-      toastPreview: (t) => `เปิดตัวอย่างแบบร่าง ${t} แล้ว (ตัวอย่าง)`
+      toastLive: (t) => `เปิดหน้าผลงานจริง ${t} แล้ว (ตัวอย่าง)`
     }
   };
 
   const ICONS = {
     plus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
-    user: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
     edit: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
     viewLive: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
     search: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
@@ -970,7 +885,6 @@ svg { display: block; flex: none; }
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   let lang = "en";
-  let statusFilter = "all"; // "all" | "live" | "draft"
   let query = "";
   let sortBy = "updated"; // "newest" | "updated" | "title"
   let sortOpen = false;
@@ -987,7 +901,6 @@ svg { display: block; flex: none; }
   function filteredProjects() {
     const q = query.trim().toLowerCase();
     const list = MY_PROJECTS.filter((p) => {
-      if (statusFilter !== "all" && p.status !== statusFilter) return false;
       if (!q) return true;
       const room = ROOM_META[p.room];
       return (
@@ -1014,8 +927,6 @@ svg { display: block; flex: none; }
     document.getElementById("lang-en").setAttribute("aria-pressed", String(lang === "en"));
     document.getElementById("lang-th").setAttribute("aria-pressed", String(lang === "th"));
 
-    const liveCount = MY_PROJECTS.filter((p) => p.status === "live").length;
-    const draftCount = MY_PROJECTS.filter((p) => p.status === "draft").length;
     const items = filteredProjects();
 
     const sortOpts = [
@@ -1038,10 +949,6 @@ svg { display: block; flex: none; }
           <p class="ed-head__lead">${c.lead}</p>
         </div>
         <div class="ed-head__actions">
-          <button type="button" class="up-head-btn up-head-btn--secondary" id="btn-profile">
-            ${ICONS.user}
-            <span>${c.viewProfile}</span>
-          </button>
           <button type="button" class="up-head-btn up-head-btn--primary" id="btn-new-proj">
             ${ICONS.plus}
             <span>${c.newProject}</span>
@@ -1049,45 +956,31 @@ svg { display: block; flex: none; }
         </div>
       </section>
 
-      <!-- Compact Filter / Search / Sort Bar -->
+      <!-- Compact Search / Sort Bar -->
       <div class="mp-bar">
-        <div class="mp-tabs" role="group" aria-label="Filter by status">
-          <button type="button" class="mp-tab" data-status="all" aria-pressed="${statusFilter === "all"}">
-            <span>${c.tabAll}</span><span class="mp-tab__n">${MY_PROJECTS.length}</span>
-          </button>
-          <button type="button" class="mp-tab" data-status="live" aria-pressed="${statusFilter === "live"}">
-            <span>${c.tabLive}</span><span class="mp-tab__n">${liveCount}</span>
-          </button>
-          <button type="button" class="mp-tab" data-status="draft" aria-pressed="${statusFilter === "draft"}">
-            <span>${c.tabDraft}</span><span class="mp-tab__n">${draftCount}</span>
-          </button>
+        <div class="mp-search">
+          ${ICONS.search}
+          <input type="text" id="in-search" placeholder="${c.phSearch}" value="${esc(query)}" aria-label="${c.phSearch}">
+          ${query ? `<button type="button" class="mp-search__clear" id="btn-clear-search" aria-label="${c.clearSearch}">x</button>` : ""}
         </div>
 
-        <div class="mp-bar__r">
-          <div class="mp-search">
-            ${ICONS.search}
-            <input type="text" id="in-search" placeholder="${c.phSearch}" value="${esc(query)}" aria-label="${c.phSearch}">
-            ${query ? `<button type="button" class="mp-search__clear" id="btn-clear-search" aria-label="${c.clearSearch}">x</button>` : ""}
-          </div>
-
-          <div class="up-org-field">
-            <button type="button" class="up-org-trig" id="trig-sort" aria-haspopup="listbox" aria-expanded="${sortOpen}" aria-label="${c.sortAria}">
-              <span class="up-org-trig__val"><span>${activeSort.label}</span></span>
-              ${ICONS.chev}
-            </button>
-            ${sortOpen ? `
-              <div class="up-org-pop" role="listbox" aria-label="${c.sortAria}">
-                <div class="up-org-grp__items">
-                  ${sortOpts.map((o) => `
-                    <button type="button" role="option" class="up-org-opt" data-sort="${o.id}" aria-selected="${sortBy === o.id}">
-                      <span>${o.label}</span>
-                      ${sortBy === o.id ? ICONS.chk : ""}
-                    </button>
-                  `).join("")}
-                </div>
+        <div class="up-org-field">
+          <button type="button" class="up-org-trig" id="trig-sort" aria-haspopup="listbox" aria-expanded="${sortOpen}" aria-label="${c.sortAria}">
+            <span class="up-org-trig__val"><span>${activeSort.label}</span></span>
+            ${ICONS.chev}
+          </button>
+          ${sortOpen ? `
+            <div class="up-org-pop" role="listbox" aria-label="${c.sortAria}">
+              <div class="up-org-grp__items">
+                ${sortOpts.map((o) => `
+                  <button type="button" role="option" class="up-org-opt" data-sort="${o.id}" aria-selected="${sortBy === o.id}">
+                    <span>${o.label}</span>
+                    ${sortBy === o.id ? ICONS.chk : ""}
+                  </button>
+                `).join("")}
               </div>
-            ` : ""}
-          </div>
+            </div>
+          ` : ""}
         </div>
       </div>
 
@@ -1096,7 +989,6 @@ svg { display: block; flex: none; }
         <section class="mp-list" aria-label="${c.heading}">
           ${items.map((p) => {
             const room = ROOM_META[p.room];
-            const isLive = p.status === "live";
             return `
               <article class="mp-card">
                 <div class="mp-thumb">
@@ -1105,9 +997,9 @@ svg { display: block; flex: none; }
                 <div class="mp-body">
                   <div class="mp-title-row">
                     <h2>${esc(p.title)}</h2>
-                    <span class="mp-status ${isLive ? "mp-status--live" : "mp-status--draft"}">
+                    <span class="mp-status mp-status--live">
                       <i aria-hidden="true"></i>
-                      <span>${isLive ? c.statusLive : c.statusDraft}</span>
+                      <span>${c.statusLive}</span>
                     </span>
                   </div>
                   <p class="mp-tagline">${esc(lang === "th" ? p.taglineTh : p.taglineEn)}</p>
@@ -1124,7 +1016,7 @@ svg { display: block; flex: none; }
                   </button>
                   <button type="button" class="up-head-btn up-head-btn--ghost up-head-btn--sm" data-view="${p.id}">
                     ${ICONS.viewLive}
-                    <span>${isLive ? c.viewLiveBtn : c.previewBtn}</span>
+                    <span>${c.viewLiveBtn}</span>
                   </button>
                 </div>
               </article>
@@ -1146,12 +1038,7 @@ svg { display: block; flex: none; }
 
   function wireEvents() {
     const c = I18N[lang];
-    document.getElementById("btn-profile")?.addEventListener("click", () => showToast(c.toastProfile));
     document.getElementById("btn-new-proj")?.addEventListener("click", () => showToast(c.toastNew));
-
-    document.querySelectorAll("[data-status]").forEach((b) => {
-      b.addEventListener("click", () => { statusFilter = b.dataset.status; render(); });
-    });
 
     const srch = document.getElementById("in-search");
     srch?.addEventListener("input", (e) => {
@@ -1192,12 +1079,11 @@ svg { display: block; flex: none; }
       b.addEventListener("click", () => {
         const p = MY_PROJECTS.find((x) => x.id === b.dataset.view);
         if (!p) return;
-        showToast(p.status === "live" ? c.toastLive(p.title) : c.toastPreview(p.title));
+        showToast(c.toastLive(p.title));
       });
     });
 
     document.getElementById("btn-reset-filters")?.addEventListener("click", () => {
-      statusFilter = "all";
       query = "";
       render();
     });
