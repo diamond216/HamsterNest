@@ -1222,7 +1222,7 @@ export default function Upload() {
                   <textarea
                     className="up-well up-well--ta"
                     id="up-desc"
-                    rows={3}
+                    rows={4}
                     maxLength={600}
                     value={form.description}
                     placeholder={copy.phStory}

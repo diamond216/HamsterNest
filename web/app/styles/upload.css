@@ -727,10 +727,12 @@ html.theme-swap .up-page *::after {
 
 .up-well--ta {
   height: auto;
-  min-height: 92px;
+  min-height: 98px;
+  max-height: 520px;
   border-radius: 14px;
-  padding: 14px 16px;
-  resize: none;
+  padding: 13px 15px;
+  resize: vertical;
+  line-height: 1.55;
 }
 
 /* v6 interaction & Light-mode surface definition polish */
