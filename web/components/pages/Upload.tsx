@@ -967,13 +967,13 @@ export default function Upload() {
               <div className="up-copy-col">
                 <div className="up-fl">
                   <div className="up-ed-meta">
-                    <span id="up-category-lbl">
+                    <span id="up-genre-lbl">
                       {lang === "th" ? "หมวดหมู่" : "Category"}
                       <span className="up-req">*</span>
                     </span>
                   </div>
                   <SelectDropdown
-                    ariaLabelledBy="up-category-lbl"
+                    ariaLabelledBy="up-genre-lbl"
                     value={form.genre}
                     placeholder={lang === "th" ? "หมวดหมู่" : "Category"}
                     groups={[
