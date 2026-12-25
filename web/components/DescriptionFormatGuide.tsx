@@ -37,7 +37,7 @@ export default function DescriptionFormatGuide({ id, lang }: Props) {
   return (
     <details className="up-fmt-guide" id={id}>
       <summary className="up-fmt-guide__sum">
-        <span>{isTh ? "คู่มือจัดรูปแบบ (Markdown / HTML)" : "Formatting guide (Markdown / HTML)"}</span>
+        <span>{isTh ? "รองรับรูปแบบ Markdown และ HTML" : "Supports markdown and html format"}</span>
         <svg
           className="up-fmt-guide__chev"
           width="14"
