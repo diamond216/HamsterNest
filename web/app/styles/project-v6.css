@@ -7,8 +7,8 @@
   --pj-card-alpha: 1;
   --pj-t1: #ECE7DF;
   --pj-t2: #A8A095;
-  --pj-acc: #ECE7DF;
-  --pj-on-acc: #0F0F0F;
+  --pj-acc: #FF9248;
+  --pj-on-acc: #140B04;
   --pj-pat-img: none;
   --pj-pat-size: 36px 36px;
   --pj-pat-repeat: repeat;
@@ -47,7 +47,7 @@
   --pj-card: #FFFFFF;
   --pj-t1: #1F1B16;
   --pj-t2: #5C544B;
-  --pj-acc: #1F1B16;
+  --pj-acc: #A63B00;
   --pj-on-acc: #FFFFFF;
   --pj-raised: #EAE4D9;
   --pj-raised2: #DCD4C6;

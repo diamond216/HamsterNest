@@ -18,16 +18,17 @@
   --up-frost-fx: blur(14px) saturate(120%);
   --up-scrim: rgba(20, 18, 15, .52);
   --up-shadow: 0 16px 40px rgba(31, 27, 22, .12);
-  /* Default room: Game */
-  --up-acc: #7A0BB5;
-  --up-acc-hover: #620891;
-  --up-acc-tint: rgba(122, 11, 181, .14);
+  /* Default global accent: orange */
+  --up-acc: #A63B00;
+  --up-acc-hover: #8A3100;
+  --up-acc-tint: rgba(166, 59, 0, .12);
 
   position: relative;
   color: var(--t1);
   overflow-x: clip;
 }
 
+.up-page[data-room="game"] { --up-acc: #7A0BB5; --up-acc-hover: #620891; --up-acc-tint: rgba(122, 11, 181, .14); }
 .up-page[data-room="iot"] { --up-acc: #3E6614; --up-acc-hover: #2F4F0E; --up-acc-tint: rgba(62, 102, 20, .16); }
 .up-page[data-room="website"] { --up-acc: #006B82; --up-acc-hover: #005466; --up-acc-tint: rgba(0, 107, 130, .15); }
 .up-page[data-room="ai"] { --up-acc: #B43D18; --up-acc-hover: #923012; --up-acc-tint: rgba(180, 61, 24, .15); }
@@ -39,7 +40,7 @@
   --up-surface2: #262626;
   --up-hair: rgba(236, 231, 223, .13);
   --up-hair-strong: rgba(236, 231, 223, .26);
-  --up-on-acc: #0F0F0F;
+  --up-on-acc: #140B04;
   --up-err: #F28B82;
   --up-err-bg: rgba(242, 139, 130, .14);
   --up-warn: #F0C46B;
@@ -48,16 +49,17 @@
   --up-ok-bg: rgba(123, 212, 160, .14);
   --up-scrim: rgba(0, 0, 0, .68);
   --up-shadow: 0 20px 48px rgba(0, 0, 0, .6);
-  --up-acc: #D494F9;
-  --up-acc-hover: #E1B2FC;
-  --up-acc-tint: rgba(212, 148, 249, .13);
+  --up-acc: #FF9248;
+  --up-acc-hover: #FFA96D;
+  --up-acc-tint: rgba(255, 146, 72, .16);
 }
 
-:root[data-theme="dark"] .up-page[data-room="iot"] { --up-acc: #B3D468; --up-acc-hover: #C5E084; --up-acc-tint: rgba(179, 212, 104, .14); }
-:root[data-theme="dark"] .up-page[data-room="website"] { --up-acc: #5CD4EC; --up-acc-hover: #80E0F3; --up-acc-tint: rgba(92, 212, 236, .13); }
-:root[data-theme="dark"] .up-page[data-room="ai"] { --up-acc: #F59D7E; --up-acc-hover: #F9B59D; --up-acc-tint: rgba(245, 157, 126, .13); }
-:root[data-theme="dark"] .up-page[data-room="idea"] { --up-acc: #E5C287; --up-acc-hover: #EED2A3; --up-acc-tint: rgba(229, 194, 135, .14); }
-:root[data-theme="dark"] .up-page[data-room="other"] { --up-acc: #C8C0B6; --up-acc-hover: #DBD4CB; --up-acc-tint: rgba(200, 192, 182, .11); }
+:root[data-theme="dark"] .up-page[data-room="game"] { --up-acc: #D494F9; --up-acc-hover: #E1B2FC; --up-on-acc: #0F0F0F; --up-acc-tint: rgba(212, 148, 249, .13); }
+:root[data-theme="dark"] .up-page[data-room="iot"] { --up-acc: #B3D468; --up-acc-hover: #C5E084; --up-on-acc: #0F0F0F; --up-acc-tint: rgba(179, 212, 104, .14); }
+:root[data-theme="dark"] .up-page[data-room="website"] { --up-acc: #5CD4EC; --up-acc-hover: #80E0F3; --up-on-acc: #0F0F0F; --up-acc-tint: rgba(92, 212, 236, .13); }
+:root[data-theme="dark"] .up-page[data-room="ai"] { --up-acc: #F59D7E; --up-acc-hover: #F9B59D; --up-on-acc: #0F0F0F; --up-acc-tint: rgba(245, 157, 126, .13); }
+:root[data-theme="dark"] .up-page[data-room="idea"] { --up-acc: #E5C287; --up-acc-hover: #EED2A3; --up-on-acc: #0F0F0F; --up-acc-tint: rgba(229, 194, 135, .14); }
+:root[data-theme="dark"] .up-page[data-room="other"] { --up-acc: #C8C0B6; --up-acc-hover: #DBD4CB; --up-on-acc: #0F0F0F; --up-acc-tint: rgba(200, 192, 182, .11); }
 
 /* Zero-specificity reset so component text colors always win */
 :where(.up-page) :where(button, input, select, textarea) {
