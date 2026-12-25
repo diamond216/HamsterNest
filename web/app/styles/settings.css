@@ -2,17 +2,19 @@
    Reuses upload.css tokens and edit.css header/danger/savebar rhythm */
 
 .st-page {
-  --up-acc: #1E6A64;
-  --up-acc-hover: #175650;
-  --up-acc-tint: rgba(30, 106, 100, .14);
+  --up-acc: #A63B00;
+  --up-acc-hover: #8A3100;
+  --up-on-acc: #FFFFFF;
+  --up-acc-tint: rgba(166, 59, 0, .12);
   min-height: calc(100dvh - var(--top));
   padding-bottom: 108px;
 }
 
 :root[data-theme="dark"] .st-page {
-  --up-acc: #5BB3A8;
-  --up-acc-hover: #74C4B9;
-  --up-acc-tint: rgba(91, 179, 168, .15);
+  --up-acc: #FF9248;
+  --up-acc-hover: #FFA96D;
+  --up-on-acc: #140B04;
+  --up-acc-tint: rgba(255, 146, 72, .16);
 }
 
 .st-studio {
@@ -184,7 +186,7 @@
 }
 
 :root[data-theme="dark"] .st-sw[aria-checked="true"] .st-sw__knob {
-  background: #0F0F0F;
+  background: var(--up-on-acc);
 }
 
 .st-sw[aria-checked="true"] .st-sw__knob {
