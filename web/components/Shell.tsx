@@ -480,14 +480,19 @@ export function Shell({ children }: { children: ReactNode }) {
               <section className="sfoot" tabIndex={-1} aria-label={t("About Hamster Nest")}>
                 <p><b>Hamster Nest</b><br /><span>{t("by Hamster Hub, a technology community")}</span></p>
                 <p className="sfoot__c">
-                  {CONTACTS.map(([k, v, href, ext], i) => (
-                    <Fragment key={k}>
-                      {i > 0 && <span aria-hidden="true"> · </span>}
-                      <a href={href} {...(ext ? { target: "_blank", rel: "noopener" } : {})} aria-label={t(`${k}: ${v}${ext ? " (opens in a new tab)" : ""}`)}>{k === "Phone" ? v : k}</a>
-                    </Fragment>
+                  {CONTACTS.map(([k, v, href, ext]) => (
+                    <a key={k} href={href} {...(ext ? { target: "_blank", rel: "noopener" } : {})} aria-label={t(`${k}: ${v}${ext ? " (opens in a new tab)" : ""}`)}>{k === "Phone" ? v : k}</a>
                   ))}
                 </p>
-                <p><Link href={Paths.settings()}>{t("Settings")}</Link></p>
+                <p className="sfoot__act">
+                  <Link className="sfoot__btn" href={Paths.settings()}>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="3" />
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+                    </svg>
+                    <span>{t("Settings")}</span>
+                  </Link>
+                </p>
                 <p>{t("Projects, names and numbers on this page are sample data.")}</p>
               </section>
             </div>
