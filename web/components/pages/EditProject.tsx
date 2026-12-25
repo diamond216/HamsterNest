@@ -121,6 +121,13 @@ function linkTypeFromLabel(label: string, url: string): string {
   return "other";
 }
 
+function normalizeDate(val: string | undefined, fallback: string): string {
+  const s = (val || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  if (/^\d{4}-\d{2}$/.test(s)) return `${s}-01`;
+  return fallback;
+}
+
 function buildInitialFromWork(work: Work): EditProjectData {
   const genre = genreIdOf(work.room);
   const dot = GENRES.find((g) => g.id === genre)?.dot || "#8C0DCE";
@@ -189,8 +196,8 @@ function buildInitialFromWork(work: Work): EditProjectData {
     province: "กรุงเทพมหานคร",
     links: links.length > 0 ? links : [{ type: "website", url: `https://hamsterhub.co/nest/p/${work.id}` }],
     tools: work.platforms?.length ? [...work.platforms] : ["Unity", "C#"],
-    periodFrom: work.period?.from || "2026-09-12",
-    periodTo: work.period?.to || "2026-12-20",
+    periodFrom: normalizeDate(work.period?.from, "2026-09-12"),
+    periodTo: normalizeDate(work.period?.to, "2026-12-20"),
     teamName: work.teamName || "",
     leader: "me",
     myRoles: work.team?.[0]?.[1] ? [work.team[0][1]] : ["Code"],
@@ -205,7 +212,11 @@ function loadSaved(slug: string): EditProjectData | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as EditProjectData;
     if (!parsed || typeof parsed.title !== "string") return null;
-    return parsed;
+    return {
+      ...parsed,
+      periodFrom: normalizeDate(parsed.periodFrom, "2026-09-12"),
+      periodTo: normalizeDate(parsed.periodTo, "2026-12-20"),
+    };
   } catch {
     return null;
   }
@@ -260,6 +271,12 @@ const CheckCircleIcon = () => (
 const ChevIcon = () => (
   <svg className="up-disc__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
     <path d="m6 9 6 6 6-6" />
+  </svg>
+);
+
+const PlaySlotIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style={{ opacity: 0.72, marginBottom: 10 }}>
+    <path d="M8 5v14l11-7z" />
   </svg>
 );
 
@@ -602,7 +619,7 @@ export default function EditProject() {
     if (!validate()) return false;
     const next: EditProjectData = {
       ...clone(draft),
-      lastSavedAt: copy.justNow,
+      lastSavedAt: "justNow",
     };
     saveToStorage(slug, next);
     setSavedData(clone(next));
@@ -628,11 +645,11 @@ export default function EditProject() {
   };
 
   const handleTogglePublish = () => {
-    const nextPub = !draft.published;
-    const next = { ...clone(draft), published: nextPub, lastSavedAt: copy.justNow };
-    saveToStorage(slug, next);
-    setDraft(clone(next));
-    setSavedData(clone(next));
+    const nextPub = !savedData.published;
+    const nextSaved: EditProjectData = { ...clone(savedData), published: nextPub };
+    saveToStorage(slug, nextSaved);
+    setSavedData(nextSaved);
+    setDraft((prev) => ({ ...prev, published: nextPub }));
     showToast(nextPub ? copy.toastRepub : copy.toastUnpub);
   };
 
@@ -834,7 +851,13 @@ export default function EditProject() {
             </div>
             <h1>{copy.heading}</h1>
             <p className="ed-head__meta">
-              <span>{copy.lastSaved(draft.lastSavedAt)}</span>
+              <span>
+                {copy.lastSaved(
+                  draft.lastSavedAt === "justNow" || draft.lastSavedAt === "just now"
+                    ? copy.justNow
+                    : draft.lastSavedAt,
+                )}
+              </span>
               <span className="ed-head__slug">/project/#{slug}</span>
             </p>
           </div>
@@ -987,7 +1010,11 @@ export default function EditProject() {
                     onClick={() => setActiveSlot("video")}
                     aria-label={copy.video}
                   >
-                    {draft.video && <img src={draft.video.poster || draft.video.url} alt="" />}
+                    {draft.video ? (
+                      <img src={draft.video.poster || draft.video.url} alt="" />
+                    ) : (
+                      <PlaySlotIcon />
+                    )}
                     <span className="ed-slot__tag">{copy.video}</span>
                   </button>
                 </div>
@@ -1196,7 +1223,9 @@ export default function EditProject() {
               <span>{copy.secExtras}</span>
               <span className="up-disc__r">
                 <span className="up-stat-chip">
-                  {draft.links.length} / {draft.tools.length}
+                  {lang === "th"
+                    ? `${draft.links.length} ลิงก์, ${draft.tools.length} เครื่องมือ`
+                    : `${draft.links.length} ${draft.links.length === 1 ? "link" : "links"}, ${draft.tools.length} ${draft.tools.length === 1 ? "tool" : "tools"}`}
                 </span>
                 <ChevIcon />
               </span>
