@@ -1777,12 +1777,12 @@ html.theme-swap .up-page *::after {
 }
 
 .up-head-btn--primary {
-  background: var(--up-acc);
-  color: var(--up-on-acc);
+  background: var(--t1);
+  color: var(--page);
 }
 
 .up-head-btn--primary:hover {
-  background: var(--up-acc-hover);
+  opacity: .88;
 }
 
 .up-head-btn--secondary {
@@ -2065,11 +2065,11 @@ html.theme-swap .up-page *::after {
 }
 
 .up-share-btn[data-share="discord"] svg {
-  color: #4752C4;
+  color: #3B45B0;
 }
 
 .up-share-btn[data-share="line"] svg {
-  color: #068A3E;
+  color: #045C29;
 }
 
 .up-share-btn[data-share="x"] svg {
