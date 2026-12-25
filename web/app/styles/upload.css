@@ -9,11 +9,11 @@
   --up-hair-strong: rgba(31, 27, 22, .32);
   --up-on-acc: #FFFFFF;
   --up-err: #B3261E;
-  --up-err-bg: rgba(179, 38, 30, .09);
+  --up-err-bg: rgba(179, 38, 30, .13);
   --up-warn: #7A4900;
-  --up-warn-bg: rgba(196, 134, 20, .14);
+  --up-warn-bg: rgba(196, 134, 20, .20);
   --up-ok: #1B5E3A;
-  --up-ok-bg: rgba(27, 94, 58, .11);
+  --up-ok-bg: rgba(27, 94, 58, .15);
   --up-frost: color-mix(in srgb, var(--page) 86%, transparent);
   --up-frost-fx: blur(14px) saturate(120%);
   --up-scrim: rgba(20, 18, 15, .52);
@@ -21,18 +21,18 @@
   /* Default room: Game */
   --up-acc: #7A0BB5;
   --up-acc-hover: #620891;
-  --up-acc-tint: rgba(140, 13, 206, .09);
+  --up-acc-tint: rgba(122, 11, 181, .14);
 
   position: relative;
   color: var(--t1);
   overflow-x: clip;
 }
 
-.up-page[data-room="iot"] { --up-acc: #3E6614; --up-acc-hover: #2F4F0E; --up-acc-tint: rgba(167, 201, 87, .18); }
-.up-page[data-room="website"] { --up-acc: #006B82; --up-acc-hover: #005466; --up-acc-tint: rgba(0, 180, 216, .12); }
-.up-page[data-room="ai"] { --up-acc: #B43D18; --up-acc-hover: #923012; --up-acc-tint: rgba(224, 116, 78, .13); }
-.up-page[data-room="idea"] { --up-acc: #7C5214; --up-acc-hover: #613F0E; --up-acc-tint: rgba(208, 176, 128, .20); }
-.up-page[data-room="other"] { --up-acc: #4A433C; --up-acc-hover: #35302B; --up-acc-tint: rgba(74, 67, 60, .09); }
+.up-page[data-room="iot"] { --up-acc: #3E6614; --up-acc-hover: #2F4F0E; --up-acc-tint: rgba(62, 102, 20, .16); }
+.up-page[data-room="website"] { --up-acc: #006B82; --up-acc-hover: #005466; --up-acc-tint: rgba(0, 107, 130, .15); }
+.up-page[data-room="ai"] { --up-acc: #B43D18; --up-acc-hover: #923012; --up-acc-tint: rgba(180, 61, 24, .15); }
+.up-page[data-room="idea"] { --up-acc: #7C5214; --up-acc-hover: #613F0E; --up-acc-tint: rgba(124, 82, 20, .16); }
+.up-page[data-room="other"] { --up-acc: #4A433C; --up-acc-hover: #35302B; --up-acc-tint: rgba(74, 67, 60, .14); }
 
 :root[data-theme="dark"] .up-page {
   --up-surface: #1A1A1A;
@@ -1018,6 +1018,35 @@ html.theme-swap .up-page *::after {
 .up-disc {
   margin: 0;
   min-width: 0;
+}
+
+/* Light-mode selected/active highlights (matching Dark-mode visibility) */
+:root:not([data-theme="dark"]) .up-page :is(.up-rbtn[aria-pressed="true"], .up-rchip[aria-pressed="true"]) {
+  box-shadow: 0 0 0 3px var(--up-acc-tint);
+}
+
+:root:not([data-theme="dark"]) .up-page .up-org-trig[aria-expanded="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--up-acc), 0 0 0 3px var(--up-acc-tint);
+}
+
+:root:not([data-theme="dark"]) .up-page .up-org-opt[aria-selected="true"] {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--up-acc) 45%, transparent);
+}
+
+:root:not([data-theme="dark"]) .up-page .up-tm-layout-grp button[aria-pressed="true"] {
+  background: var(--up-acc-tint);
+  color: var(--up-acc);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--up-acc) 45%, transparent);
+}
+
+:root:not([data-theme="dark"]) .up-page :is(.up-badge--lead, .up-badge--pend, .up-badge--ok, .up-stat-chip--ok, .up-stat-chip--req) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent);
+}
+
+:root:not([data-theme="dark"]) .up-page .up-slot.is-sel .up-slot__tag {
+  background: var(--up-acc);
+  color: var(--up-on-acc);
 }
 
 /* Light-mode warm page ground scoped strictly to /upload/ */

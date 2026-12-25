@@ -420,9 +420,18 @@
   cursor: pointer;
 }
 
-/* Light-mode surface rings */
+/* Light-mode surface rings & selected/active highlights */
 :root:not([data-theme="dark"]) .ed-page :is(.ed-slot, .ed-danger-row, .ed-savebar) {
   box-shadow: inset 0 0 0 1px rgba(31, 27, 22, .10);
+}
+
+:root:not([data-theme="dark"]) .ed-page :is(.ed-status-pill, .ed-dirty-pill.is-dirty, .ed-dirty-pill.is-saved) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent);
+}
+
+:root:not([data-theme="dark"]) .ed-page .ed-slot.is-sel .ed-slot__tag {
+  background: var(--up-acc);
+  color: var(--up-on-acc);
 }
 
 /* Link row spacing & delete button tap target */
