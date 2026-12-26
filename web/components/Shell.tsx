@@ -25,8 +25,8 @@ const DETAIL = ["project", "profile", "upload", "settings"];
 const CONTACTS: [string, string, string, boolean][] = [
   ["Facebook", "Hamster Hub", "https://www.facebook.com/", true],
   ["LINE", "@smart-school", "https://line.me/R/ti/p/@smart-school", true],
-  ["Phone", "090-060-2555", "tel:0900602555", false],
   ["Instagram", "hamsterhub_ig", "https://www.instagram.com/hamsterhub_ig", true],
+  ["Phone", "090-060-2555", "tel:0900602555", false],
 ];
 const $$ = (s: string, r: ParentNode = document) => [...r.querySelectorAll<HTMLElement>(s)];
 const visible = (x: HTMLElement) => x.offsetParent !== null;
