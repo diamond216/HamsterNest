@@ -683,6 +683,12 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
   box-shadow: inset 0 0 0 1.5px var(--up-err);
   background: var(--up-err-bg);
 }
+.cp-hex-err {
+  margin: -6px 0 0;
+  font: 500 12px/1.35 var(--f);
+  color: var(--up-err);
+}
+.cp-hex-err[hidden] { display: none; }
 .cp-in-tri {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -836,6 +842,7 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
   .cp-split span { width: 32px; }
   .cp-sv { height: 152px; }
   .cp-hue { height: 22px; }
+  .cp-hue::after { content: ""; position: absolute; inset: -11px 0; }
   .cp-hue__thumb { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
   .cp-fmt-row { grid-template-columns: 1fr; }
   .cp-fmt-seg { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
@@ -1099,6 +1106,7 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
       aaPass: (r) => `${r.toFixed(2)}:1 AA`,
       aaLow: (r) => `${r.toFixed(2)}:1 Low contrast`,
       autoFix: "Auto-fix",
+      hexErr: "Use 3 or 6 hex digits (e.g. #FF9248)",
       drawerWcag: (r, ok) => `Ink on Card ${r.toFixed(2)}:1 ${ok ? "AA PASS" : "LOW"}`,
       toastSaved: "Theme colors saved (demo)",
       toastReset: "Reset colors to default",
@@ -1131,6 +1139,7 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
       aaPass: (r) => `${r.toFixed(2)}:1 AA`,
       aaLow: (r) => `${r.toFixed(2)}:1 คอนทราสต์ต่ำ`,
       autoFix: "แก้ไขอัตโนมัติ",
+      hexErr: "ใส่รหัสสี 3 หรือ 6 หลัก (เช่น #FF9248)",
       drawerWcag: (r, ok) => `ตัวอักษรบนกล่อง ${r.toFixed(2)}:1 ${ok ? "ผ่าน AA" : "ต่ำ"}`,
       toastSaved: "บันทึกสีธีมแล้ว (ตัวอย่าง)",
       toastReset: "รีเซ็ตสีเป็นค่าเริ่มต้นแล้ว",
@@ -1326,7 +1335,7 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
           <button type="button" data-fmt="hsl" aria-pressed="${fmt === "hsl"}">HSL</button>
         </div>
         ${fmt === "hex" ? `
-          <input type="text" class="cp-in-single${hexErr ? " is-err" : ""}" id="cp-in-hex" maxlength="7" value="${curHex}" aria-label="Hex color">
+          <input type="text" class="cp-in-single${hexErr ? " is-err" : ""}" id="cp-in-hex" maxlength="7" value="${curHex}" aria-label="Hex color" aria-invalid="${hexErr ? "true" : "false"}" aria-describedby="cp-hex-err">
         ` : fmt === "rgb" ? `
           <div class="cp-in-tri">
             <input type="number" id="cp-in-r" min="0" max="255" value="${rgb.r}" aria-label="Red">
@@ -1341,6 +1350,7 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
           </div>
         `}
       </div>
+      <p class="cp-hex-err" id="cp-hex-err" role="alert" ${hexErr && fmt === "hex" ? "" : "hidden"}>${c.hexErr}</p>
 
       <!-- Live Contrast Badge + Auto-Fix -->
       <div class="cp-wcag" id="cp-pop-wcag"></div>
@@ -1430,13 +1440,21 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 
     document.getElementById("cp-in-hex")?.addEventListener("input", (e) => {
       const n = normHex(e.target.value);
+      const errEl = document.getElementById("cp-hex-err");
       if (n) {
         hexErr = false;
         e.target.classList.remove("is-err");
+        e.target.setAttribute("aria-invalid", "false");
+        if (errEl) errEl.hidden = true;
         setActiveColorHex(n, true);
       } else {
         hexErr = true;
         e.target.classList.add("is-err");
+        e.target.setAttribute("aria-invalid", "true");
+        if (errEl) {
+          errEl.textContent = c.hexErr;
+          errEl.hidden = false;
+        }
       }
     });
 
@@ -1468,6 +1486,7 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
     });
 
     document.getElementById("btn-revert-before")?.addEventListener("click", () => {
+      hexErr = false;
       setActiveColorHex(beforeHex, true);
       renderPopover();
     });
@@ -1490,7 +1509,9 @@ input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
     document.getElementById("btn-close-pop")?.addEventListener("click", () => closePicker(true));
     document.getElementById("btn-pop-done")?.addEventListener("click", () => closePicker(true));
     document.getElementById("btn-pop-reset")?.addEventListener("click", () => {
-      setActiveColorHex(DEFAULTS[mode][activeKey], true);
+      hexErr = false;
+      const orig = beforeHex || DEFAULTS[mode][activeKey];
+      setActiveColorHex(orig, true);
       renderPopover();
     });
   }
