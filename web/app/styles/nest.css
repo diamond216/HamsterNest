@@ -311,7 +311,7 @@ html{scrollbar-width:thin;scrollbar-color:var(--sb-thumb) var(--sb-track)}
 .btn--acc{background:var(--acc);color:var(--on-acc)}
 .chip[aria-pressed=true]{background:var(--t1);font-weight:500;color:var(--on-ink)}
 .chips .chip[aria-pressed=true]{border-color:transparent}
-@supports (anchor-name:--a){.chips__g::before{content:"";position:absolute;z-index:0;position-anchor:--chip-on;top:anchor(top);bottom:anchor(bottom);left:anchor(left);right:anchor(right);border:1px solid transparent;border-radius:6px;background:var(--t1);pointer-events:none}.chips__g--rk::before{position-anchor:--rank-on}.chips__g:not(:has(.chip[aria-pressed=true]))::before,.chips__g:not(.chips__g--rk)::before{display:none}.chips .chip{z-index:1}.chips .chips__g--rk .chip[aria-pressed=true],.chips .chips__g--rk .chip[aria-pressed=true]:hover{background:transparent}.chips__g--rk .chip[aria-pressed=true]{anchor-name:--rank-on}}
+@supports (anchor-name:--a){.chips__g::before{display:none}}
 /* Category chips & accent gradients (verified >= 4.82:1 at both stops) */
 :root{--acc-grad:linear-gradient(135deg,#C44B00 0%,#8F2F00 100%);--acc-on:#FFFFFF}
 [data-theme="dark"]{--acc-grad:linear-gradient(135deg,#FF8C3B 0%,#FFB878 100%);--acc-on:#140B04}
@@ -330,6 +330,18 @@ html{scrollbar-width:thin;scrollbar-color:var(--sb-thumb) var(--sb-track)}
 .chips .chips__g:not(.chips__g--rk) .chip[data-room][aria-pressed="true"]:hover{background:var(--chip-grad);color:var(--chip-on);font-weight:600;box-shadow:none}
 .chips .chips__g:not(.chips__g--rk) .chip[data-room][aria-pressed="true"] .ico{color:currentColor}
 .chips .chips__g:not(.chips__g--rk) .chip[data-room]:focus-visible{outline:2px solid var(--chip-c);outline-offset:2px}
+/* Rank filter chips: softer muted 135deg pastel gradients (ink #1F1B16, >= 4.5:1 at both stops) */
+.chips .chips__g--rk .chip[data-rank]{--rk-grad:linear-gradient(135deg,#E6DFD3 0%,#D8CEC0 100%);--rk-on:#1F1B16;background:var(--raised);color:var(--t1);border-color:transparent;box-shadow:none}
+[data-theme="dark"] .chips .chips__g--rk .chip[data-rank="all"]{--rk-grad:linear-gradient(135deg,#D8D0C4 0%,#C5BBA9 100%)}
+.chips .chips__g--rk .chip[data-rank="platinum"]{--rk-grad:linear-gradient(135deg,#C9D6F2 0%,#DCE4F8 100%)}
+.chips .chips__g--rk .chip[data-rank="diamond"]{--rk-grad:linear-gradient(135deg,#BEEAF0 0%,#D8F3F7 100%)}
+.chips .chips__g--rk .chip[data-rank="gold"]{--rk-grad:linear-gradient(135deg,#F2DFA6 0%,#F8ECC8 100%)}
+.chips .chips__g--rk .chip[data-rank="silver"]{--rk-grad:linear-gradient(135deg,#D7DDE1 0%,#E6EBEE 100%)}
+.chips .chips__g--rk .chip[data-rank="bronze"]{--rk-grad:linear-gradient(135deg,#EACAB0 0%,#F3DEC9 100%)}
+.chips .chips__g--rk .chip[data-rank]:hover{background:var(--raised2)}
+.chips .chips__g--rk .chip[data-rank][aria-pressed="true"],
+.chips .chips__g--rk .chip[data-rank][aria-pressed="true"]:hover{background:var(--rk-grad);color:var(--rk-on);font-weight:600;box-shadow:none}
+.chips .chips__g--rk .chip[data-rank]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* Top bar & utility chrome: calm neutral at rest, gradient only on menu hover/open & badge */
 .tb [data-act="menu"],.tb [data-act="search"],.tb .thm{background:none;color:var(--t1);box-shadow:none}
 .tb [data-act="search"]:hover,.tb .thm:hover{background:var(--raised)}
