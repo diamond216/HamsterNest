@@ -391,8 +391,8 @@ export function Shell({ children }: { children: ReactNode }) {
     };
   }, [layout, closeDrawer, openSearch, showAbout, reopenAcct]);
 
-  const cur = ({ home: "home", devlogs: "logs" } as Record<string, string>)[page] || "";
-  const si = (k: "home" | "logs" | "folder", label: string, href: string) => (
+  const cur = ({ home: "home", "my-projects": "folder", profile: "user", settings: "gear" } as Record<string, string>)[page] || "";
+  const si = (k: "home" | "folder" | "user" | "gear", label: string, href: string) => (
     <Link className="si" href={href} aria-current={cur === k ? "page" : undefined}><Ico k={k} /><span>{t(label)}</span></Link>
   );
   const seen = seenIds.map((id) => works.find((w) => w.id === id)).filter((w) => !!w);
@@ -452,7 +452,12 @@ export function Shell({ children }: { children: ReactNode }) {
                 <hr />
               </div>
             )}
-            {si("home", "Home", Paths.home())}{si("logs", "Dev logs", Paths.devlogs())}{si("folder", "My projects", Paths.myProjects())}
+            {si("home", "Home", Paths.home())}
+            {si("folder", "My projects", Paths.myProjects())}
+            {signedIn ? si("user", "Profile", Paths.profile(user.handle)) : (
+              <a className="si" href="#" data-in=""><Ico k="user" /><span>{t("Profile")}</span></a>
+            )}
+            {si("gear", "Settings", Paths.settings())}
             <div className="full-only">
               <hr /><h4 id="side-hist" tabIndex={-1}>{t("Browsing history")}</h4>
               {seen.length ? seen.slice(0, 5).map((w) => (
@@ -486,7 +491,6 @@ export function Shell({ children }: { children: ReactNode }) {
                       <a key={k} href={href} {...(ext ? { target: "_blank", rel: "noopener" } : {})} aria-label={t(`${k}: ${v}${ext ? " (opens in a new tab)" : ""}`)}>{k === "Phone" ? v : k}</a>
                     ))}
                   </p>
-                  <p><Link href={Paths.settings()}>{t("Settings")}</Link></p>
                   <p>{t("Projects, names and numbers on this page are sample data.")}</p>
                 </section>
               </div>

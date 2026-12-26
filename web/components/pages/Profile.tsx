@@ -47,17 +47,17 @@ class ProfilePage {
     this.p = p;
     const own = p.name === ME.name && signedIn, m: MeData = own ? me : {};
     const pr: PersonProfile = { ...p.profile(), ...(m.name ? { full: String(m.name) } : {}), ...(typeof m.bio === "string" ? { about: m.bio } : {}) };
-    const ws = p.works(), ups = p.updates();
+    const ws = p.works();
     const ch = p.contact().filter(([k]) => k !== "phone").map(([k, l, v, h]): Row => (m[k] ? [k, l, String(m[k]), k === "email" ? `mailto:${m[k]}` : h] : [k, l, v, h]));
     this.pr = pr; this.own = own; this.ch = ch;
-    const tabs: [string, string, number | null][] = [["projects", "Projects", ws.length], ["devlogs", "Dev logs", ups.length], ["about", "About", null]];
+    const tabs: [string, string, number | null][] = [["projects", "Projects", ws.length], ["about", "About", null]];
     if (!tabs.some(([k]) => k === tab)) tab = "projects";
     this.tab = tab;
     const pic = own ? avatar(me, t(`Profile picture of ${pr.full}`)) : `<span class="av av--96 av--none" aria-hidden="true">${SIL}</span>`;
-    document.title = `${pr.full} · Hamster Nest`;
+    document.title = `${pr.full} - Hamster Nest`;
     this.plate?.destroy(); this.plate = null;
     this.root.innerHTML = `<div class="banner" aria-hidden="true">${draw(ws[0].w, 3)}</div>
-      <div class="phd">${pic}<div><h1${th(pr.full)}>${esc(pr.full)}</h1><div class="sub">${esc(t(`@${p.handle} · ${ws.length} projects · ${ups.length} dev logs`))}</div><div class="bio"${th(pr.about)}>${esc(t(pr.about))}</div>
+      <div class="phd">${pic}<div><h1${th(pr.full)}>${esc(pr.full)}</h1><div class="sub">${esc(`@${p.handle}, ${t(`${ws.length} projects`)}`)}</div><div class="bio"${th(pr.about)}>${esc(t(pr.about))}</div>
       <div class="acts">${own ? `<a class="btn btn--line" href="${esc(BASE + Paths.upload())}">${ic("plus")}${esc(t("Create"))}</a><button type="button" class="btn btn--line" data-act="edit" aria-haspopup="dialog">${esc(t("Edit profile"))}</button>` : ""}${ch.length ? `<button type="button" class="btn btn--line" data-act="contact" aria-haspopup="dialog" aria-expanded="false">${ic("mail")}${esc(t("Contact"))}</button>` : ""}</div></div></div>
       <nav class="tabs" role="tablist" aria-label="${esc(t(`${p.name}'s profile`))}">${tabs.map(([k, l, n]) => `<a role="tab" id="tab-${k}" href="${esc(BASE + Paths.profile(p.handle, k))}" aria-selected="${k === tab}" aria-controls="panel"${k === tab ? "" : ' tabindex="-1"'}>${esc(t(l))}${n === null ? "" : ` <span class="cnt">${n}</span>`}</a>`).join("")}</nav>
       <div id="panel" role="tabpanel" aria-labelledby="tab-${tab}"></div>`;
@@ -73,9 +73,6 @@ class ProfilePage {
       el.innerHTML = `<div class="sh" style="margin-top:16px"><h2 class="vh">${esc(t("Projects"))}</h2><span class="n">${esc(t(`${ws.length} projects · ${ws.filter((x) => x.lead).length} as lead`))}</span><span class="tools"><span>${esc(t("Sort"))}</span><select aria-label="${esc(t("Sort projects"))}">${SORTS.map(([v, l]) => `<option value="${v}"${v === this.sort ? " selected" : ""}>${esc(t(l))}</option>`).join("")}</select></span></div><div class="grid" style="--cols:${isPhone() ? 1 : 4}">${list.map((x, i) => cardHtml(x.w, i, t)).join("")}</div>`;
       const g = $(".grid", el);
       if (g) this.plate = wireCards(g);
-    } else if (this.tab === "devlogs") {
-      const ups = p.updates();
-      el.innerHTML = `<section class="ups" aria-labelledby="pl-h"><h2 id="pl-h" class="vh">${esc(t("Dev logs"))}</h2><ol>${ups.map((u, i) => `<li><span>${i ? "" : `<span class="new">${esc(t("new"))}</span>`}<time><span class="dd">${esc(t(dday(u.when)))}</span>${esc(t(u.when))}</time></span><div><b><a href="${esc(BASE + Paths.project(u.w.id, "updates"))}">${esc(t(u.what))}</a></b><p><span${th(u.w.name)}>${esc(u.w.name)}</span> · ${esc(t(u.more))}</p></div></li>`).join("")}</ol></section>`;
     } else {
       const aw = p.awards();
       el.innerHTML = `<div class="desc" style="max-width:720px"><h2 class="dh">${esc(t(`About ${p.name}`))}</h2><p${th(pr.about)}>${esc(t(pr.about))}</p><p><b>${esc(t("Into"))}</b> ${esc(t(pr.into))}</p><p><b>${esc(t("Tools"))}</b> ${esc(t(pr.tools))}</p><p><b>${esc(t("Open to"))}</b> ${esc(t(pr.open))}</p><p><b>${esc(t("Joined"))}</b> ${esc(t(pr.joined))}</p></div>${aw.length ? `<section class="box" style="max-width:720px;margin-top:24px;border:0"><h3>${esc(t("Awards"))}</h3>${aw.map(([a, s, , w]) => `<div class="tm" style="display:block"><b>${esc(t(a))}</b><br><span>${esc(t(s))} · <span${th(w.name)}>${esc(w.name)}</span></span></div>`).join("")}</section>` : ""}`;
