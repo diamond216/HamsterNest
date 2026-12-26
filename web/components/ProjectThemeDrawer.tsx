@@ -370,7 +370,7 @@ export default function ProjectThemeDrawer({
           {isTh ? "ดูแบบผู้เยี่ยมชม" : "Preview as visitor"}
         </button>
         <button type="button" className="pj-d-btn" onClick={onReset}>
-          {isTh ? "รีเซ็ตเป็นค่าเริ่มต้น" : "Reset to basic"}
+          {isTh ? "รีเซ็ตเป็นค่าเริ่มต้น" : "Reset to default"}
         </button>
       </div>
     </aside>
