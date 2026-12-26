@@ -55,7 +55,6 @@ const COPY = {
     saveChanges: "Save changes",
     savedBtn: "Saved",
     secDisplay: "Display",
-    secDisplayLead: "Choose how Hamster Nest looks on this device.",
     lblTheme: "Theme",
     descThemeDevice: (mode: string) => (mode === "dark" ? "Follows your device. Now dark." : "Follows your device. Now light."),
     descThemeSaved: "Saved for this browser.",
@@ -65,7 +64,6 @@ const COPY = {
     lblLang: "Language",
     descLang: "Menus, buttons and labels. Project names and texts stay as their makers wrote them.",
     secAcct: "Account",
-    secAcctLead: "Manage your profile and active session on this browser.",
     signedInBadge: "Signed in",
     editProfile: "Edit profile",
     logOut: "Log out",
@@ -73,7 +71,6 @@ const COPY = {
     loggedOutDesc: "Log in to share what you build and edit your profile.",
     logIn: "Log in",
     dangerTitle: "Session and local data",
-    dangerLead: "Reset browser preferences or clear your local sign-in on this device.",
     resetTitle: "Reset display preferences",
     resetDesc: "Restore Theme to Device and Language to English.",
     resetBtn: "Reset preferences",
@@ -108,7 +105,6 @@ const COPY = {
     saveChanges: "บันทึกการแก้ไข",
     savedBtn: "บันทึกแล้ว",
     secDisplay: "การแสดงผล",
-    secDisplayLead: "เลือกหน้าตาและภาษาของ Hamster Nest บนอุปกรณ์นี้",
     lblTheme: "ธีม",
     descThemeDevice: (mode: string) => (mode === "dark" ? "ตามการตั้งค่าของอุปกรณ์ ตอนนี้เป็นธีมมืด" : "ตามการตั้งค่าของอุปกรณ์ ตอนนี้เป็นธีมสว่าง"),
     descThemeSaved: "บันทึกไว้สำหรับเบราว์เซอร์นี้",
@@ -118,7 +114,6 @@ const COPY = {
     lblLang: "ภาษา",
     descLang: "เมนู ปุ่ม และป้ายกำกับ ชื่อและคำอธิบายผลงานจะแสดงตามภาษาที่ผู้สร้างเขียนไว้",
     secAcct: "บัญชี",
-    secAcctLead: "จัดการโปรไฟล์และการเข้าสู่ระบบบนเบราว์เซอร์นี้",
     signedInBadge: "เข้าสู่ระบบแล้ว",
     editProfile: "แก้ไขโปรไฟล์",
     logOut: "ออกจากระบบ",
@@ -126,7 +121,6 @@ const COPY = {
     loggedOutDesc: "เข้าสู่ระบบเพื่อแชร์ผลงานที่คุณสร้างและแก้ไขโปรไฟล์",
     logIn: "เข้าสู่ระบบ",
     dangerTitle: "เซสชันและข้อมูลในเครื่อง",
-    dangerLead: "รีเซ็ตค่าการแสดงผลหรือล้างการเข้าสู่ระบบบนเบราว์เซอร์นี้",
     resetTitle: "รีเซ็ตค่าการแสดงผล",
     resetDesc: "คืนค่าธีมเป็นตามอุปกรณ์และภาษาเป็น English",
     resetBtn: "รีเซ็ตการตั้งค่า",
@@ -319,7 +313,6 @@ export default function Settings() {
         <section className="st-sec" aria-labelledby="h-disp">
           <div className="st-sec__head">
             <h2 id="h-disp">{copy.secDisplay}</h2>
-            <p>{copy.secDisplayLead}</p>
           </div>
           <div className="st-list">
             <div className="st-row-card">
@@ -366,7 +359,6 @@ export default function Settings() {
         <section className="st-sec" aria-labelledby="h-acct">
           <div className="st-sec__head">
             <h2 id="h-acct">{copy.secAcct}</h2>
-            <p>{copy.secAcctLead}</p>
           </div>
           <div className="st-acct-card">
             {signedIn ? (
@@ -425,7 +417,6 @@ export default function Settings() {
         <section className="ed-danger" aria-labelledby="st-danger-h">
           <div className="ed-danger__head">
             <h2 id="st-danger-h">{copy.dangerTitle}</h2>
-            <p>{copy.dangerLead}</p>
           </div>
           <div className="ed-danger-list">
             <div className="ed-danger-row">

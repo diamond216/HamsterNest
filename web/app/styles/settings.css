@@ -54,12 +54,6 @@
   color: var(--t1);
 }
 
-.st-sec__head p {
-  margin: 4px 0 0;
-  font-size: 13.5px;
-  color: var(--t2);
-}
-
 .st-list {
   display: grid;
   gap: 10px;
