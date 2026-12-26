@@ -5,8 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useNest } from "@/lib/nest";
 import SelectDropdown, { type SelectGroup } from "@/components/SelectDropdown";
-import { theme, lang as langPref, motion, type ThemePick } from "@/lib/prefs";
-import { Store } from "@/lib/store";
+import { theme, lang as langPref, type ThemePick } from "@/lib/prefs";
 import { Session } from "@/lib/session";
 import { Paths } from "@/lib/paths";
 import { thaiLang, type Lang } from "@/lib/i18n";
@@ -15,7 +14,6 @@ import { Avatar, Ico } from "@/components/atoms";
 type PrefsDraft = {
   theme: ThemePick;
   lang: Lang;
-  animations: boolean;
 };
 
 const BackIcon = () => (
@@ -49,7 +47,6 @@ const COPY = {
   en: {
     pageTitle: "Settings - Hamster Nest",
     backLbl: "Back to Nest",
-    scopePill: "This browser",
     dirtyState: "Unsaved changes",
     savedState: "Saved just now",
     cleanState: "All changes saved",
@@ -59,7 +56,7 @@ const COPY = {
     saveChanges: "Save changes",
     savedBtn: "Saved",
     secDisplay: "Display",
-    secDisplayLead: "Choose how Hamster Nest looks and moves on this device.",
+    secDisplayLead: "Choose how Hamster Nest looks on this device.",
     lblTheme: "Theme",
     descThemeDevice: (mode: string) => (mode === "dark" ? "Follows your device. Now dark." : "Follows your device. Now light."),
     descThemeSaved: "Saved for this browser.",
@@ -68,11 +65,6 @@ const COPY = {
     themeDark: "Dark",
     lblLang: "Language",
     descLang: "Menus, buttons and labels. Project names and texts stay as their makers wrote them.",
-    lblAnim: "Animations",
-    descAnim: "Home video, video on project cards, and fades. Starts off when your device asks for less motion.",
-    descAnimDevice: "Your device asks for less motion, so this started off.",
-    animOn: "On",
-    animOff: "Off",
     secAcct: "Account",
     secAcctLead: "Manage your profile and active session on this browser.",
     signedInBadge: "Signed in",
@@ -84,7 +76,7 @@ const COPY = {
     dangerTitle: "Session and local data",
     dangerLead: "Reset browser preferences or clear your local sign-in on this device.",
     resetTitle: "Reset display preferences",
-    resetDesc: "Restore Theme to Device, Language to English, and Animations to On.",
+    resetDesc: "Restore Theme to Device and Language to English.",
     resetBtn: "Reset preferences",
     clearTitle: "Sign out and clear browser data",
     clearDesc: "Signs out on this browser and removes locally saved preferences.",
@@ -109,7 +101,6 @@ const COPY = {
   th: {
     pageTitle: "ตั้งค่า - Hamster Nest",
     backLbl: "กลับไปหน้าหลัก",
-    scopePill: "เบราว์เซอร์นี้",
     dirtyState: "มีการแก้ไขที่ยังไม่บันทึก",
     savedState: "บันทึกเมื่อสักครู่",
     cleanState: "บันทึกครบแล้ว",
@@ -119,7 +110,7 @@ const COPY = {
     saveChanges: "บันทึกการแก้ไข",
     savedBtn: "บันทึกแล้ว",
     secDisplay: "การแสดงผล",
-    secDisplayLead: "เลือกหน้าตา ภาษา และการเคลื่อนไหวของ Hamster Nest บนอุปกรณ์นี้",
+    secDisplayLead: "เลือกหน้าตาและภาษาของ Hamster Nest บนอุปกรณ์นี้",
     lblTheme: "ธีม",
     descThemeDevice: (mode: string) => (mode === "dark" ? "ตามการตั้งค่าของอุปกรณ์ ตอนนี้เป็นธีมมืด" : "ตามการตั้งค่าของอุปกรณ์ ตอนนี้เป็นธีมสว่าง"),
     descThemeSaved: "บันทึกไว้สำหรับเบราว์เซอร์นี้",
@@ -128,11 +119,6 @@ const COPY = {
     themeDark: "มืด",
     lblLang: "ภาษา",
     descLang: "เมนู ปุ่ม และป้ายกำกับ ชื่อและคำอธิบายผลงานจะแสดงตามภาษาที่ผู้สร้างเขียนไว้",
-    lblAnim: "ภาพเคลื่อนไหว",
-    descAnim: "วิดีโอหน้าแรก วิดีโอบนการ์ดผลงาน และแอนิเมชัน จะปิดอัตโนมัติหากอุปกรณ์ตั้งค่าลดการเคลื่อนไหว",
-    descAnimDevice: "อุปกรณ์ตั้งค่าลดการเคลื่อนไหว ตัวเลือกนี้จึงเริ่มแบบปิด",
-    animOn: "เปิด",
-    animOff: "ปิด",
     secAcct: "บัญชี",
     secAcctLead: "จัดการโปรไฟล์และการเข้าสู่ระบบบนเบราว์เซอร์นี้",
     signedInBadge: "เข้าสู่ระบบแล้ว",
@@ -144,7 +130,7 @@ const COPY = {
     dangerTitle: "เซสชันและข้อมูลในเครื่อง",
     dangerLead: "รีเซ็ตค่าการแสดงผลหรือล้างการเข้าสู่ระบบบนเบราว์เซอร์นี้",
     resetTitle: "รีเซ็ตค่าการแสดงผล",
-    resetDesc: "คืนค่าธีมเป็นตามอุปกรณ์ ภาษาเป็น English และเปิดภาพเคลื่อนไหว",
+    resetDesc: "คืนค่าธีมเป็นตามอุปกรณ์และภาษาเป็น English",
     resetBtn: "รีเซ็ตการตั้งค่า",
     clearTitle: "ออกจากระบบและล้างข้อมูลเบราว์เซอร์",
     clearDesc: "ออกจากระบบบนเบราว์เซอร์นี้และล้างค่าที่บันทึกไว้ในเครื่อง",
@@ -169,13 +155,13 @@ const COPY = {
 };
 
 export default function Settings() {
-  const { pick, device, lang, motionOn, reduced, signedIn, user, me } = useNest();
+  const { pick, device, lang, signedIn, user, me } = useNest();
   const router = useRouter();
   const copy = COPY[lang];
 
   const liveSnapshot: PrefsDraft = useMemo(
-    () => ({ theme: pick, lang, animations: motionOn }),
-    [pick, lang, motionOn],
+    () => ({ theme: pick, lang }),
+    [pick, lang],
   );
 
   const [draft, setDraft] = useState<PrefsDraft>(liveSnapshot);
@@ -186,15 +172,12 @@ export default function Settings() {
   const [toastOn, setToastOn] = useState(false);
   const toastTimerRef = useRef<number>(0);
 
-  // Sync draft when external header controls change theme/lang/motion while clean
-  const isDirty =
-    draft.theme !== liveSnapshot.theme ||
-    draft.lang !== liveSnapshot.lang ||
-    draft.animations !== liveSnapshot.animations;
+  // Sync draft when external header controls change theme/lang while clean
+  const isDirty = draft.theme !== liveSnapshot.theme || draft.lang !== liveSnapshot.lang;
 
   useEffect(() => {
     setDraft(liveSnapshot);
-  }, [liveSnapshot.theme, liveSnapshot.lang, liveSnapshot.animations]);
+  }, [liveSnapshot.theme, liveSnapshot.lang]);
 
   useEffect(() => {
     document.title = copy.pageTitle;
@@ -220,8 +203,6 @@ export default function Settings() {
   const applyPrefs = (next: PrefsDraft) => {
     theme.choose(next.theme);
     langPref.set(next.lang);
-    Store.set("nest-motion", next.animations ? "on" : "off");
-    motion.apply();
   };
 
   const handleSave = () => {
@@ -249,7 +230,7 @@ export default function Settings() {
   };
 
   const handleResetDisplay = () => {
-    const defaults: PrefsDraft = { theme: "device", lang: "en", animations: true };
+    const defaults: PrefsDraft = { theme: "device", lang: "en" };
     applyPrefs(defaults);
     setDraft(defaults);
     setJustSaved(true);
@@ -264,11 +245,9 @@ export default function Settings() {
     } catch {
       // ignore
     }
-    Store.drop("nest-motion");
     theme.choose("device");
     langPref.set("en");
-    motion.apply();
-    setDraft({ theme: "device", lang: "en", animations: motion.on });
+    setDraft({ theme: "device", lang: "en" });
     setConfirmClearOpen(false);
     setJustSaved(false);
     showToast(COPY.en.toastCleared);
@@ -299,7 +278,6 @@ export default function Settings() {
     [],
   );
 
-  const byDevice = reduced && Store.get("nest-motion") === null;
   const name = me.name || user.name;
 
   return (
@@ -316,10 +294,6 @@ export default function Settings() {
         <header className="ed-head">
           <div className="ed-head__copy">
             <div className="ed-status-row">
-              <span className="st-scope-pill">
-                <span className="st-scope-dot" aria-hidden="true" />
-                <span>{copy.scopePill}</span>
-              </span>
               <span className={`ed-dirty-pill${isDirty ? " is-dirty" : justSaved ? " is-saved" : ""}`}>
                 {isDirty ? copy.dirtyState : justSaved ? copy.savedState : copy.cleanState}
               </span>
@@ -386,31 +360,6 @@ export default function Settings() {
                     setDraft((prev) => ({ ...prev, lang: val as Lang }));
                   }}
                 />
-              </div>
-            </div>
-
-            <div className="st-row-card st-row-card--switch">
-              <div className="st-row__copy">
-                <h3 id="l-anim">{copy.lblAnim}</h3>
-                <p>{byDevice ? <b>{copy.descAnimDevice}</b> : copy.descAnim}</p>
-              </div>
-              <div className="st-row__ctl">
-                <div className="st-sw-wrap">
-                  <span className="st-sw-state">{draft.animations ? copy.animOn : copy.animOff}</span>
-                  <button
-                    type="button"
-                    className="st-sw"
-                    role="switch"
-                    aria-checked={draft.animations}
-                    aria-labelledby="l-anim"
-                    onClick={() => {
-                      setJustSaved(false);
-                      setDraft((prev) => ({ ...prev, animations: !prev.animations }));
-                    }}
-                  >
-                    <span className="st-sw__knob" aria-hidden="true" />
-                  </button>
-                </div>
               </div>
             </div>
           </div>
