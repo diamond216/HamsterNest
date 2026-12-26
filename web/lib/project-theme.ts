@@ -39,7 +39,6 @@ export const FONT_OPTIONS: readonly FontOption[] = [
   { id: "kanit", label: "Kanit", stack: '"Kanit","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Kanit:wght@400;500;600;700" },
   { id: "sarabun", label: "Sarabun", stack: '"Sarabun","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Sarabun:wght@400;500;600;700" },
   // itch.io creator & game fonts
-  { id: "lato", label: "Lato (itch.io default)", stack: '"Lato","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Lato:wght@400;700" },
   { id: "roboto", label: "Roboto", stack: '"Roboto","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Roboto:wght@400;500;700" },
   { id: "open-sans", label: "Open Sans", stack: '"Open Sans","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Open+Sans:wght@400;600;700" },
   { id: "source-sans", label: "Source Sans 3", stack: '"Source Sans 3","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Source+Sans+3:wght@400;600;700" },
