@@ -51,7 +51,6 @@ const COPY = {
     savedState: "Saved just now",
     cleanState: "All changes saved",
     heading: "Settings",
-    lead: "These settings are saved in this browser on this device.",
     discard: "Discard",
     saveChanges: "Save changes",
     savedBtn: "Saved",
@@ -105,7 +104,6 @@ const COPY = {
     savedState: "บันทึกเมื่อสักครู่",
     cleanState: "บันทึกครบแล้ว",
     heading: "ตั้งค่า",
-    lead: "การตั้งค่าเหล่านี้บันทึกไว้ในเบราว์เซอร์บนอุปกรณ์นี้",
     discard: "ยกเลิกการแก้",
     saveChanges: "บันทึกการแก้ไข",
     savedBtn: "บันทึกแล้ว",
@@ -299,7 +297,6 @@ export default function Settings() {
               </span>
             </div>
             <h1>{copy.heading}</h1>
-            <p className="st-head__lead">{copy.lead}</p>
           </div>
           <div className="ed-head__actions">
             {isDirty && (

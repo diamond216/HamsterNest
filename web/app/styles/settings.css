@@ -25,13 +25,6 @@
   padding: 48px 24px 36px;
 }
 
-.st-head__lead {
-  margin: 6px 0 0;
-  font-size: 14px;
-  color: var(--t2);
-  max-width: 58ch;
-}
-
 /* Hairline sections */
 .st-sec {
   margin-top: 32px;
