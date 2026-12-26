@@ -30,7 +30,7 @@ html.vt-theme::view-transition-new(nest-tb),html.vt-theme::view-transition-new(n
 
 :is(.btn,.ibtn,.backl,.heart,.chip){transition:background-color var(--dur-short) var(--ease-soft),border-color var(--dur-short) var(--ease-soft),color var(--dur-short) var(--ease-soft),scale var(--dur-short) var(--ease-move)}
 :is(.btn,.backl,.heart,.chip):not(:disabled):active{scale:.98}
-.chips .chip{transition:background-color var(--dur-short) var(--ease-soft),border-color var(--dur-short) var(--ease-soft),color var(--dur-medium) var(--ease-soft),scale var(--dur-short) var(--ease-move),translate var(--dur-short) var(--ease-move),box-shadow var(--dur-short) var(--ease-soft)}
+.chips .chip{transition:background-color var(--dur-short) var(--ease-soft),border-color var(--dur-short) var(--ease-soft),scale var(--dur-short) var(--ease-move),translate var(--dur-short) var(--ease-move),box-shadow var(--dur-short) var(--ease-soft)}
 .chips__g::before{transition:background-color var(--dur-short) var(--ease-soft),translate var(--dur-short) var(--ease-move),box-shadow var(--dur-short) var(--ease-soft)}
 @media (hover:hover) and (pointer:fine){
   .chips .chip:not(:disabled):hover{translate:0 calc(var(--nudge) / -2);box-shadow:var(--lift-shadow)}
