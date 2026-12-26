@@ -124,7 +124,7 @@ function AccountMenu({ btn, last, onClose }: { btn: HTMLElement; last: boolean; 
     return () => { removeEventListener("keydown", key, true); document.removeEventListener("click", click); removeEventListener("resize", resize); };
   }, [onClose]);
 
-  const row = (icon: "user" | "plus" | "gear", label: string, href: string) => (
+  const row = (icon: "user" | "folder" | "plus" | "gear", label: string, href: string) => (
     <Link className="am__it" role="menuitem" tabIndex={-1} href={href}><Ico k={icon} /><span>{t(label)}</span></Link>
   );
   const who = (
@@ -133,6 +133,7 @@ function AccountMenu({ btn, last, onClose }: { btn: HTMLElement; last: boolean; 
   const items = (
     <>
       {row("user", "Your profile", Paths.profile(user.handle))}
+      {row("folder", "My projects", Paths.myProjects())}
       {row("plus", "Create", Paths.upload())}
       {row("gear", "Settings", Paths.settings())}
       <div className="am__sep" role="separator" />
