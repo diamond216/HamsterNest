@@ -21,7 +21,7 @@ type Row = [string, string, string, string | null];
 const DAYS: Record<string, number> = { today: 0, yesterday: 1, "2 days ago": 2, "3 days ago": 3, "5 days ago": 5, "last week": 7, "1 week ago": 8, "2 weeks ago": 14, "3 weeks ago": 21, "last month": 30, "2 months ago": 60 };
 const ORDER = Object.keys(DAYS);
 const SORTS: [string, string][] = [["rank", "Best rank"], ["az", "Name A to Z"], ["new", "Newest update"]];
-const GENERIC = "Profile · Hamster Nest";
+const GENERIC = "Profile - Hamster Nest";
 
 const $ = <E extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as E | null;
 const $$ = <E extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll(s)] as E[];
@@ -70,12 +70,12 @@ class ProfilePage {
     this.plate?.destroy(); this.plate = null;
     if (this.tab === "projects") {
       const list = [...ws].sort(this.sort === "az" ? (a, b) => a.w.name.localeCompare(b.w.name) : this.sort === "new" ? (a, b) => ORDER.indexOf(a.w.update.when) - ORDER.indexOf(b.w.update.when) : () => 0);
-      el.innerHTML = `<div class="sh" style="margin-top:16px"><h2 class="vh">${esc(t("Projects"))}</h2><span class="n">${esc(t(`${ws.length} projects · ${ws.filter((x) => x.lead).length} as lead`))}</span><span class="tools"><span>${esc(t("Sort"))}</span><select aria-label="${esc(t("Sort projects"))}">${SORTS.map(([v, l]) => `<option value="${v}"${v === this.sort ? " selected" : ""}>${esc(t(l))}</option>`).join("")}</select></span></div><div class="grid" style="--cols:${isPhone() ? 1 : 4}">${list.map((x, i) => cardHtml(x.w, i, t)).join("")}</div>`;
+      el.innerHTML = `<div class="sh" style="margin-top:16px"><h2 class="vh">${esc(t("Projects"))}</h2><span class="n">${esc(t(`${ws.length} projects · ${ws.filter((x) => x.lead).length} as lead`).replace(/\s*·\s*/g, ", "))}</span><span class="tools"><span>${esc(t("Sort"))}</span><select aria-label="${esc(t("Sort projects"))}">${SORTS.map(([v, l]) => `<option value="${v}"${v === this.sort ? " selected" : ""}>${esc(t(l))}</option>`).join("")}</select></span></div><div class="grid" style="--cols:${isPhone() ? 1 : 4}">${list.map((x, i) => cardHtml(x.w, i, t)).join("")}</div>`;
       const g = $(".grid", el);
       if (g) this.plate = wireCards(g);
     } else {
       const aw = p.awards();
-      el.innerHTML = `<div class="desc" style="max-width:720px"><h2 class="dh">${esc(t(`About ${p.name}`))}</h2><p${th(pr.about)}>${esc(t(pr.about))}</p><p><b>${esc(t("Into"))}</b> ${esc(t(pr.into))}</p><p><b>${esc(t("Tools"))}</b> ${esc(t(pr.tools))}</p><p><b>${esc(t("Open to"))}</b> ${esc(t(pr.open))}</p><p><b>${esc(t("Joined"))}</b> ${esc(t(pr.joined))}</p></div>${aw.length ? `<section class="box" style="max-width:720px;margin-top:24px;border:0"><h3>${esc(t("Awards"))}</h3>${aw.map(([a, s, , w]) => `<div class="tm" style="display:block"><b>${esc(t(a))}</b><br><span>${esc(t(s))} · <span${th(w.name)}>${esc(w.name)}</span></span></div>`).join("")}</section>` : ""}`;
+      el.innerHTML = `<div class="desc" style="max-width:720px"><h2 class="dh">${esc(t(`About ${p.name}`))}</h2><p${th(pr.about)}>${esc(t(pr.about))}</p><p><b>${esc(t("Into"))}</b> ${esc(t(pr.into))}</p><p><b>${esc(t("Tools"))}</b> ${esc(t(pr.tools))}</p><p><b>${esc(t("Open to"))}</b> ${esc(t(pr.open))}</p><p><b>${esc(t("Joined"))}</b> ${esc(t(pr.joined))}</p></div>${aw.length ? `<section class="box" style="max-width:720px;margin-top:24px;border:0"><h3>${esc(t("Awards"))}</h3>${aw.map(([a, s, , w]) => `<div class="tm" style="display:block"><b>${esc(t(a))}</b><br><span>${esc(t(s))}, <span${th(w.name)}>${esc(w.name)}</span></span></div>`).join("")}</section>` : ""}`;
     }
   }
 
