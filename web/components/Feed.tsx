@@ -302,7 +302,13 @@ export function Feed<I = Work>(cfg: FeedConfig<I>) {
         </div>
         {!cfg.noRank && (
           <div className="chips__g chips__g--rk" role="group" aria-label={t("Ranks")}>
-            <button type="button" className="chip" data-rank="all" aria-pressed={!f.ranks.length} onClick={() => { if (f.ranks.length) { pillArm.current = true; change((x) => ({ ...x, ranks: [] })); } }}>{t("All ranks")}</button>
+            <button type="button" className="chip" data-rank="all" aria-pressed={!f.ranks.length} onClick={() => { if (f.ranks.length) { pillArm.current = true; change((x) => ({ ...x, ranks: [] })); } }}>
+              <svg className="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M6 9a6 6 0 0 0 12 0V4H6v5Z" />
+                <path d="M12 15v4M8 21h8M10 19h4" />
+              </svg>
+              <span>{t("All ranks")}</span>
+            </button>
             {tiers.map((x) => (
               <button key={x.id} type="button" className="chip" data-rank={x.id} aria-pressed={f.ranks.includes(x.id)}
                 onClick={() => { if (!(f.ranks.length === 1 && f.ranks[0] === x.id)) { pillArm.current = true; change((y) => ({ ...y, ranks: [x.id] })); } }}>
