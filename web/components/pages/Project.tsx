@@ -7,6 +7,7 @@ import ProjectThemeDrawer from "@/components/ProjectThemeDrawer";
 import {
   clearProjectTheme,
   defaultProjectTheme,
+  ensureGoogleFont,
   loadSavedProjectTheme,
   saveProjectTheme,
   themeToCssVars,
@@ -516,6 +517,12 @@ export default function Project() {
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     return () => obs.disconnect();
   }, [hasCustomTheme]);
+
+  useEffect(() => {
+    if (!hasCustomTheme) return;
+    ensureGoogleFont(theme.fontDisp);
+    ensureGoogleFont(theme.fontBody);
+  }, [hasCustomTheme, theme.fontDisp, theme.fontBody]);
 
   useEffect(() => {
     const onHash = () => {

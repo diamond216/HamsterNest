@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SelectDropdown from "@/components/SelectDropdown";
+import ColorPickerField from "@/components/ColorPickerField";
 import {
   FONT_OPTIONS,
   PATTERN_OPTIONS,
   contrastRatio,
+  ensureGoogleFont,
   type ProjectBgFit,
   type ProjectBgScroll,
   type ProjectTheme,
@@ -39,7 +41,18 @@ export default function ProjectThemeDrawer({
   const ratio = contrastRatio(theme.card, theme.t1);
   const aaPass = ratio >= 4.5;
 
-  const fontItems = FONT_OPTIONS.map((f) => ({ id: f.id, label: f.label }));
+  const fontItems = FONT_OPTIONS.map((f) => ({ id: f.id, label: f.label, fontFamily: f.stack }));
+
+  useEffect(() => {
+    ensureGoogleFont(theme.fontDisp);
+    ensureGoogleFont(theme.fontBody);
+  }, [theme.fontDisp, theme.fontBody]);
+
+  // Preload Google Fonts when opening the Font tab so options preview in their own typeface
+  useEffect(() => {
+    if (tab !== "type") return;
+    FONT_OPTIONS.forEach((f) => ensureGoogleFont(f.id));
+  }, [tab]);
 
   const handleImageFile = (file: File | undefined, key: "bgImg" | "bannerImg") => {
     if (!file) return;
@@ -205,7 +218,10 @@ export default function ProjectThemeDrawer({
                 value={theme.fontDisp}
                 placeholder="Bai Jamjuree"
                 groups={[{ items: fontItems }]}
-                onChange={(v) => onChange({ fontDisp: v })}
+                onChange={(v) => {
+                  ensureGoogleFont(v);
+                  onChange({ fontDisp: v });
+                }}
               />
             </div>
 
@@ -216,7 +232,10 @@ export default function ProjectThemeDrawer({
                 value={theme.fontBody}
                 placeholder="IBM Plex Sans Thai Looped"
                 groups={[{ items: fontItems }]}
-                onChange={(v) => onChange({ fontBody: v })}
+                onChange={(v) => {
+                  ensureGoogleFont(v);
+                  onChange({ fontBody: v });
+                }}
               />
             </div>
 
@@ -275,23 +294,53 @@ export default function ProjectThemeDrawer({
           <>
             <div className="pj-color-row">
               <span className="pj-d-lbl">{isTh ? "พื้นหลังหน้า" : "Page ground"}</span>
-              <input type="color" value={theme.page} onChange={(e) => onChange({ page: e.target.value })} />
+              <ColorPickerField
+                label={isTh ? "พื้นหลังหน้า" : "Page ground"}
+                value={theme.page}
+                compareWith={theme.t1}
+                lang={lang}
+                onChange={(hex) => onChange({ page: hex })}
+              />
             </div>
             <div className="pj-color-row">
               <span className="pj-d-lbl">{isTh ? "พื้นหลังกล่อง" : "Panel surface"}</span>
-              <input type="color" value={theme.card} onChange={(e) => onChange({ card: e.target.value })} />
+              <ColorPickerField
+                label={isTh ? "พื้นหลังกล่อง" : "Panel surface"}
+                value={theme.card}
+                compareWith={theme.t1}
+                lang={lang}
+                onChange={(hex) => onChange({ card: hex })}
+              />
             </div>
             <div className="pj-color-row">
               <span className="pj-d-lbl">{isTh ? "ตัวอักษรหลัก" : "Primary ink"}</span>
-              <input type="color" value={theme.t1} onChange={(e) => onChange({ t1: e.target.value })} />
+              <ColorPickerField
+                label={isTh ? "ตัวอักษรหลัก" : "Primary ink"}
+                value={theme.t1}
+                compareWith={theme.card}
+                lang={lang}
+                onChange={(hex) => onChange({ t1: hex })}
+              />
             </div>
             <div className="pj-color-row">
               <span className="pj-d-lbl">{isTh ? "ตัวอักษรรอง" : "Muted ink"}</span>
-              <input type="color" value={theme.t2} onChange={(e) => onChange({ t2: e.target.value })} />
+              <ColorPickerField
+                label={isTh ? "ตัวอักษรรอง" : "Muted ink"}
+                value={theme.t2}
+                compareWith={theme.card}
+                lang={lang}
+                onChange={(hex) => onChange({ t2: hex })}
+              />
             </div>
             <div className="pj-color-row">
               <span className="pj-d-lbl">{isTh ? "สีลิงก์และเน้น" : "Link / accent"}</span>
-              <input type="color" value={theme.acc} onChange={(e) => onChange({ acc: e.target.value })} />
+              <ColorPickerField
+                label={isTh ? "สีลิงก์และเน้น" : "Link / accent"}
+                value={theme.acc}
+                compareWith={theme.card}
+                lang={lang}
+                onChange={(hex) => onChange({ acc: hex })}
+              />
             </div>
 
             <div className="pj-wcag">

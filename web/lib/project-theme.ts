@@ -24,28 +24,58 @@ export type ProjectTheme = {
   maxw: number;
 };
 
-export const FONT_OPTIONS = [
-  {
-    id: "ibm",
-    label: "IBM Plex Sans Thai Looped",
-    stack: '"IBM Plex Sans Thai Looped","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif',
-  },
-  {
-    id: "bai",
-    label: "Bai Jamjuree",
-    stack: '"Bai Jamjuree","IBM Plex Sans Thai Looped","Noto Sans Thai",system-ui,sans-serif',
-  },
-  {
-    id: "noto",
-    label: "Noto Sans Thai",
-    stack: '"Noto Sans Thai","IBM Plex Sans Thai Looped",system-ui,-apple-system,sans-serif',
-  },
-  {
-    id: "mono",
-    label: "IBM Plex Mono",
-    stack: '"IBM Plex Mono","IBM Plex Sans Thai Looped",ui-monospace,SFMono-Regular,Menlo,monospace',
-  },
-] as const;
+export type FontOption = {
+  id: string;
+  label: string;
+  stack: string;
+  googleQuery?: string;
+};
+
+export const FONT_OPTIONS: readonly FontOption[] = [
+  // Default & Thai-safe fonts
+  { id: "ibm", label: "IBM Plex Sans Thai Looped", stack: '"IBM Plex Sans Thai Looped","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif' },
+  { id: "bai", label: "Bai Jamjuree", stack: '"Bai Jamjuree","IBM Plex Sans Thai Looped","Noto Sans Thai",system-ui,sans-serif' },
+  { id: "noto", label: "Noto Sans Thai", stack: '"Noto Sans Thai","IBM Plex Sans Thai Looped",system-ui,-apple-system,sans-serif', googleQuery: "Noto+Sans+Thai:wght@400;500;600;700" },
+  { id: "kanit", label: "Kanit", stack: '"Kanit","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Kanit:wght@400;500;600;700" },
+  { id: "sarabun", label: "Sarabun", stack: '"Sarabun","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Sarabun:wght@400;500;600;700" },
+  // itch.io creator & game fonts
+  { id: "lato", label: "Lato (itch.io default)", stack: '"Lato","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Lato:wght@400;700" },
+  { id: "roboto", label: "Roboto", stack: '"Roboto","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Roboto:wght@400;500;700" },
+  { id: "open-sans", label: "Open Sans", stack: '"Open Sans","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Open+Sans:wght@400;600;700" },
+  { id: "source-sans", label: "Source Sans 3", stack: '"Source Sans 3","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Source+Sans+3:wght@400;600;700" },
+  { id: "raleway", label: "Raleway", stack: '"Raleway","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Raleway:wght@400;600;700" },
+  { id: "montserrat", label: "Montserrat", stack: '"Montserrat","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Montserrat:wght@400;600;700" },
+  { id: "ubuntu", label: "Ubuntu", stack: '"Ubuntu","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Ubuntu:wght@400;500;700" },
+  { id: "space-grotesk", label: "Space Grotesk", stack: '"Space Grotesk","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Space+Grotesk:wght@400;500;700" },
+  { id: "fredoka", label: "Fredoka", stack: '"Fredoka","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Fredoka:wght@400;500;600;700" },
+  { id: "chakra-petch", label: "Chakra Petch", stack: '"Chakra Petch","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Chakra+Petch:wght@400;600;700" },
+  { id: "orbitron", label: "Orbitron", stack: '"Orbitron","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Orbitron:wght@500;700" },
+  { id: "bangers", label: "Bangers", stack: '"Bangers","IBM Plex Sans Thai Looped",system-ui,sans-serif', googleQuery: "Bangers" },
+  { id: "merriweather", label: "Merriweather", stack: '"Merriweather","IBM Plex Sans Thai Looped",Georgia,serif', googleQuery: "Merriweather:wght@400;700" },
+  { id: "lora", label: "Lora", stack: '"Lora","IBM Plex Sans Thai Looped",Georgia,serif', googleQuery: "Lora:wght@400;600;700" },
+  { id: "eb-garamond", label: "EB Garamond", stack: '"EB Garamond","IBM Plex Sans Thai Looped",Georgia,serif', googleQuery: "EB+Garamond:wght@400;600;700" },
+  { id: "playfair", label: "Playfair Display", stack: '"Playfair Display","IBM Plex Sans Thai Looped",Georgia,serif', googleQuery: "Playfair+Display:wght@500;700" },
+  { id: "mono", label: "IBM Plex Mono", stack: '"IBM Plex Mono","IBM Plex Sans Thai Looped",ui-monospace,SFMono-Regular,Menlo,monospace' },
+  { id: "anonymous-pro", label: "Anonymous Pro", stack: '"Anonymous Pro","IBM Plex Sans Thai Looped",ui-monospace,monospace', googleQuery: "Anonymous+Pro:wght@400;700" },
+  { id: "inconsolata", label: "Inconsolata", stack: '"Inconsolata","IBM Plex Sans Thai Looped",ui-monospace,monospace', googleQuery: "Inconsolata:wght@400;600;700" },
+  { id: "pixelify", label: "Pixelify Sans", stack: '"Pixelify Sans","IBM Plex Sans Thai Looped",monospace', googleQuery: "Pixelify+Sans:wght@400;600;700" },
+  { id: "press-start", label: "Press Start 2P", stack: '"Press Start 2P","IBM Plex Sans Thai Looped",monospace', googleQuery: "Press+Start+2P" },
+  { id: "silkscreen", label: "Silkscreen", stack: '"Silkscreen","IBM Plex Sans Thai Looped",monospace', googleQuery: "Silkscreen:wght@400;700" },
+  { id: "vt323", label: "VT323", stack: '"VT323","IBM Plex Sans Thai Looped",monospace', googleQuery: "VT323" },
+];
+
+export function ensureGoogleFont(id: string): void {
+  if (typeof document === "undefined") return;
+  const font = FONT_OPTIONS.find((f) => f.id === id);
+  if (!font?.googleQuery) return;
+  const linkId = `hn-gfont-${font.id}`;
+  if (document.getElementById(linkId)) return;
+  const link = document.createElement("link");
+  link.id = linkId;
+  link.rel = "stylesheet";
+  link.href = `https://fonts.googleapis.com/css2?family=${font.googleQuery}&display=swap`;
+  document.head.appendChild(link);
+}
 
 export const PATTERN_OPTIONS: { id: ProjectPattern; labelEn: string; labelTh: string; css: string; size: string; repeat: string }[] = [
   { id: "none", labelEn: "None", labelTh: "ไม่มี", css: "none", size: "auto", repeat: "no-repeat" },

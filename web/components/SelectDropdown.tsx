@@ -8,6 +8,7 @@ export type SelectOption = {
   badge?: string;
   dot?: string;
   icon?: ReactNode;
+  fontFamily?: string;
 };
 
 export type SelectGroup = {
@@ -249,7 +250,7 @@ export default function SelectDropdown({
                             ) : it.dot ? (
                               <span className="up-rdot" style={{ background: it.dot }} aria-hidden="true" />
                             ) : null}
-                            <span>{it.label}</span>
+                            <span style={it.fontFamily ? { fontFamily: it.fontFamily } : undefined}>{it.label}</span>
                             {it.badge && <span className="up-org-opt__now">{it.badge}</span>}
                           </span>
                           {selected && (
