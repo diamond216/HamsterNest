@@ -430,6 +430,18 @@ html.theme-swap .pj-v6 *::after {
   box-shadow: var(--pj-panel-shadow);
 }
 
+.pj-v6 .pj-shell {
+  font-family: var(--pj-f);
+}
+
+.pj-v6 .pj-shell :is(.phead-v2 .wt h1, .desc-head h2, .desc-body h3, .desc-body h4, .callout__title, .rail .box h2, .more-sec .sh h2, .pj-title) {
+  font-family: var(--pj-disp);
+}
+
+.pj-v6 .pj-shell :is(.phead-v2 .pitch, .meta-strip, .desc-body, .src-text b, .team-name, .tm-lead, .rail .cbox .crow b, .more-sec .sh a, .backl) {
+  font-family: var(--pj-f);
+}
+
 /* Remove legacy 4-sided borders inside .pj-v6 */
 .pj-v6 .btn,
 .pj-v6 .btn--line,

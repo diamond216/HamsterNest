@@ -90,8 +90,10 @@
   transform: scale(.97);
 }
 
-.cp-trig[aria-expanded="true"],
-.cp-trig:focus-visible {
+:root .cp-trig[aria-expanded="true"],
+:root .cp-trig:focus-visible,
+:root:not([data-theme="dark"]) .cp-trig[aria-expanded="true"],
+:root:not([data-theme="dark"]) .cp-trig:focus-visible {
   background: var(--cp-card);
   box-shadow: inset 0 0 0 1.5px var(--cp-acc), 0 0 0 3px var(--cp-acc-tint);
   outline: none;
@@ -549,7 +551,8 @@
   }
 
   .cp-sw {
-    height: 36px;
+    min-height: 44px;
+    height: 44px;
   }
 
   .cp-btn {
