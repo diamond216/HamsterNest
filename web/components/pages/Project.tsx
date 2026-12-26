@@ -688,7 +688,10 @@ export default function Project() {
         <button
           type="button"
           className="pj-exit-pv"
-          onClick={() => setVisitorPreview(false)}
+          onClick={() => {
+            setVisitorPreview(false);
+            setDrawerOpen(true);
+          }}
         >
           {isTh ? "ออกจากมุมมองผู้เยี่ยมชม" : "Exit preview"}
         </button>
