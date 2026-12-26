@@ -333,11 +333,11 @@ html{scrollbar-width:thin;scrollbar-color:var(--sb-thumb) var(--sb-track)}
 /* Rank filter chips: softer muted 135deg pastel gradients (ink #1F1B16, >= 4.5:1 at both stops) */
 .chips .chips__g--rk .chip[data-rank]{--rk-grad:linear-gradient(135deg,#E6DFD3 0%,#D8CEC0 100%);--rk-on:#1F1B16;background:var(--raised);color:var(--t1);border-color:transparent;box-shadow:none}
 [data-theme="dark"] .chips .chips__g--rk .chip[data-rank="all"]{--rk-grad:linear-gradient(135deg,#D8D0C4 0%,#C5BBA9 100%)}
-.chips .chips__g--rk .chip[data-rank="platinum"]{--rk-grad:linear-gradient(135deg,#C9D6F2 0%,#DCE4F8 100%)}
-.chips .chips__g--rk .chip[data-rank="diamond"]{--rk-grad:linear-gradient(135deg,#BEEAF0 0%,#D8F3F7 100%)}
-.chips .chips__g--rk .chip[data-rank="gold"]{--rk-grad:linear-gradient(135deg,#F2DFA6 0%,#F8ECC8 100%)}
-.chips .chips__g--rk .chip[data-rank="silver"]{--rk-grad:linear-gradient(135deg,#D7DDE1 0%,#E6EBEE 100%)}
-.chips .chips__g--rk .chip[data-rank="bronze"]{--rk-grad:linear-gradient(135deg,#EACAB0 0%,#F3DEC9 100%)}
+.chips .chips__g--rk .chip[data-rank="platinum"]{--rk-grad:linear-gradient(135deg,#D4DFF5 0%,#E6ECFA 100%)}
+.chips .chips__g--rk .chip[data-rank="diamond"]{--rk-grad:linear-gradient(135deg,#D2F0F5 0%,#E6F7FA 100%)}
+.chips .chips__g--rk .chip[data-rank="gold"]{--rk-grad:linear-gradient(135deg,#F4E6BE 0%,#FAF3DC 100%)}
+.chips .chips__g--rk .chip[data-rank="silver"]{--rk-grad:linear-gradient(135deg,#E0E5E9 0%,#EEF1F3 100%)}
+.chips .chips__g--rk .chip[data-rank="bronze"]{--rk-grad:linear-gradient(135deg,#EFD6C2 0%,#F7E9DD 100%)}
 .chips .chips__g--rk .chip[data-rank]:hover{background:var(--raised2)}
 .chips .chips__g--rk .chip[data-rank][aria-pressed="true"],
 .chips .chips__g--rk .chip[data-rank][aria-pressed="true"]:hover{background:var(--rk-grad);color:var(--rk-on);font-weight:600;box-shadow:none}
