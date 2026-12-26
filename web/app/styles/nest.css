@@ -312,33 +312,35 @@ html{scrollbar-width:thin;scrollbar-color:var(--sb-thumb) var(--sb-track)}
 .chip[aria-pressed=true]{background:var(--t1);font-weight:500;color:var(--on-ink)}
 .chips .chip[aria-pressed=true]{border-color:transparent}
 @supports (anchor-name:--a){.chips__g::before{content:"";position:absolute;z-index:0;position-anchor:--chip-on;top:anchor(top);bottom:anchor(bottom);left:anchor(left);right:anchor(right);border:1px solid transparent;border-radius:6px;background:var(--t1);pointer-events:none}.chips__g--rk::before{position-anchor:--rank-on}.chips__g:not(:has(.chip[aria-pressed=true]))::before,.chips__g:not(.chips__g--rk)::before{display:none}.chips .chip{z-index:1}.chips .chips__g--rk .chip[aria-pressed=true],.chips .chips__g--rk .chip[aria-pressed=true]:hover{background:transparent}.chips__g--rk .chip[aria-pressed=true]{anchor-name:--rank-on}}
-/* Category chips: quiet resting icon, solid active fill (Light/Dark >= 4.5:1) */
-.chips .chip[data-room]{--chip-c:#A63B00;--chip-on:#FFFFFF}
-.chips .chip[data-room="Game"]{--chip-c:#7A0BB5;--chip-on:#FFFFFF}
-.chips .chip[data-room="IoT"]{--chip-c:#3E6614;--chip-on:#FFFFFF}
-.chips .chip[data-room="Web"]{--chip-c:#006B82;--chip-on:#FFFFFF}
-[data-theme="dark"] .chips .chip[data-room]{--chip-c:#FF9248;--chip-on:#140B04}
-[data-theme="dark"] .chips .chip[data-room="Game"]{--chip-c:#D494F9;--chip-on:#140B04}
-[data-theme="dark"] .chips .chip[data-room="IoT"]{--chip-c:#B3D468;--chip-on:#140B04}
-[data-theme="dark"] .chips .chip[data-room="Web"]{--chip-c:#5CD4EC;--chip-on:#140B04}
-.chips .chips__g:not(.chips__g--rk) .chip[data-room]{background:var(--raised);color:var(--t1);box-shadow:none}
+/* Category chips & accent gradients (verified >= 4.82:1 at both stops) */
+:root{--acc-grad:linear-gradient(135deg,#C44B00 0%,#8F2F00 100%);--acc-on:#FFFFFF}
+[data-theme="dark"]{--acc-grad:linear-gradient(135deg,#FF8C3B 0%,#FFB878 100%);--acc-on:#140B04}
+.chips .chip[data-room]{--chip-c:#A63B00;--chip-grad:linear-gradient(135deg,#C44B00 0%,#8F2F00 100%);--chip-on:#FFFFFF}
+.chips .chip[data-room="Game"]{--chip-c:#7A0BB5;--chip-grad:linear-gradient(135deg,#7E22B8 0%,#58128A 100%);--chip-on:#FFFFFF}
+.chips .chip[data-room="IoT"]{--chip-c:#2F6E52;--chip-grad:linear-gradient(135deg,#2F6E52 0%,#1F4F39 100%);--chip-on:#FFFFFF}
+.chips .chip[data-room="Web"]{--chip-c:#006B82;--chip-grad:linear-gradient(135deg,#007396 0%,#00516E 100%);--chip-on:#FFFFFF}
+[data-theme="dark"] .chips .chip[data-room]{--chip-c:#FF9248;--chip-grad:linear-gradient(135deg,#FF8C3B 0%,#FFB878 100%);--chip-on:#140B04}
+[data-theme="dark"] .chips .chip[data-room="Game"]{--chip-c:#D494F9;--chip-grad:linear-gradient(135deg,#A87EC2 0%,#DEC5EC 100%);--chip-on:#1F1B16}
+[data-theme="dark"] .chips .chip[data-room="IoT"]{--chip-c:#8EC7A4;--chip-grad:linear-gradient(135deg,#6CB192 0%,#B9DFC4 100%);--chip-on:#1F1B16}
+[data-theme="dark"] .chips .chip[data-room="Web"]{--chip-c:#74C4E4;--chip-grad:linear-gradient(135deg,#55B6DC 0%,#9CD7F0 100%);--chip-on:#1F1B16}
+.chips .chips__g:not(.chips__g--rk) .chip[data-room]{background:var(--raised);color:var(--t1);border-color:transparent;box-shadow:none}
 .chips .chips__g:not(.chips__g--rk) .chip[data-room] .ico{color:var(--chip-c);flex:none}
 .chips .chips__g:not(.chips__g--rk) .chip[data-room]:hover{background:var(--raised2)}
 .chips .chips__g:not(.chips__g--rk) .chip[data-room][aria-pressed="true"],
-.chips .chips__g:not(.chips__g--rk) .chip[data-room][aria-pressed="true"]:hover{background:var(--chip-c);color:var(--chip-on);font-weight:600;box-shadow:none}
+.chips .chips__g:not(.chips__g--rk) .chip[data-room][aria-pressed="true"]:hover{background:var(--chip-grad);color:var(--chip-on);font-weight:600;box-shadow:none}
 .chips .chips__g:not(.chips__g--rk) .chip[data-room][aria-pressed="true"] .ico{color:currentColor}
 .chips .chips__g:not(.chips__g--rk) .chip[data-room]:focus-visible{outline:2px solid var(--chip-c);outline-offset:2px}
-/* Top bar & utility chrome: calm neutral at rest, one orange touch on menu hover/open */
+/* Top bar & utility chrome: calm neutral at rest, gradient only on menu hover/open & badge */
 .tb [data-act="menu"],.tb [data-act="search"],.tb .thm{background:none;color:var(--t1);box-shadow:none}
 .tb [data-act="search"]:hover,.tb .thm:hover{background:var(--raised)}
-.tb [data-act="menu"]:hover,.tb [data-act="menu"][aria-expanded="true"]{background:var(--raised);color:var(--acc-text);box-shadow:none}
+.tb [data-act="menu"]:hover,.tb [data-act="menu"][aria-expanded="true"]{background:var(--acc-grad);color:var(--acc-on);box-shadow:none}
 .tb .thm[aria-pressed="true"]{background:none;color:var(--t1);box-shadow:none}
 .tb .thm[aria-pressed="true"]:hover{background:var(--raised)}
 .fbtn{background:var(--raised);color:var(--t1);box-shadow:none}
 .fbtn .ico{color:var(--t2)}
 .chips--open .fbtn{background:var(--raised2);box-shadow:none}
 @media (hover:hover){.fbtn:hover{background:var(--raised2);box-shadow:none}}
-.fbtn__n{background:var(--acc);color:var(--on-acc)}
+.fbtn__n{background:var(--acc-grad);color:var(--acc-on)}
 .sortd__btn{background:var(--raised);box-shadow:none}
 .sortd__btn .sortd__chev{color:var(--t2)}
 .sortd__btn:hover,.sortd__btn[aria-expanded="true"]{background:var(--raised2);box-shadow:none}
